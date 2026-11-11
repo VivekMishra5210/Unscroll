@@ -13,14 +13,14 @@ const stats = [
   { big: `${opt('distractions', 'Instagram').pct}%`, text: 'say Instagram distracts them most' },
   { big: `${opt('when', 'Before sleeping').pct}%`, text: 'get distracted most before sleeping' },
   { big: `${opt('pay', 'No, free only').pct}%`, text: 'would only use free tools' },
-  { big: `${survey.crossTab.builtInUsersFourPlus} of ${survey.crossTab.builtInUsers}`, text: 'who already use Digital Wellbeing or Screen Time still spend 4+ hours a day on their phone' },
+  { big: `${survey.crossTab.pct}%`, text: 'of students who already use Digital Wellbeing or Screen Time still spend 4+ hours a day on their phone' },
 ];
 ---
 <Base title={SITE.name} description={`${SITE.tagline} A student-made guide to screen-time, focus, blocker and privacy tools.`}>
   <section class="hero -mx-4 -mt-10 px-4 pt-12 pb-14 sm:rounded-b-3xl">
     <p class="font-semibold text-accent">A student's guide to calmer tech</p>
     <h1 class="mt-2 text-4xl sm:text-6xl font-bold max-w-[18ch]">{SITE.tagline}</h1>
-    <p class="mt-5 max-w-[60ch] text-lg">We asked {survey.n} students what pulls them in. This hub turns that into honest tool picks and 5-minute setup guides, with free options first.</p>
+    <p class="mt-5 max-w-[60ch] text-lg">We asked students in our class what pulls them in. This hub turns that into honest tool picks and 5-minute setup guides, with free options first.</p>
     <p class="mt-8 flex flex-wrap gap-4">
       <a href="/find" class="inline-flex items-center gap-2 rounded-lg bg-accent text-on-accent px-5 py-3 font-semibold no-underline">Find my tool (1 min)<Icon name="arrow-right" /></a>
       <a href="/guides" class="inline-block rounded-lg border border-border px-5 py-3 font-semibold">Browse guides</a>
@@ -29,7 +29,7 @@ const stats = [
 
   <section aria-labelledby="heard" class="mt-12">
     <h2 id="heard" class="text-3xl font-bold">What we heard</h2>
-    <p class="mt-2 text-muted">From our anonymous survey of {survey.n} students, {new Date(survey.collected).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}.</p>
+    <p class="mt-2 text-muted">From our anonymous class survey, {new Date(survey.collected).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}.</p>
     <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {stats.map((s) => (
         <li class="rounded-xl border border-border bg-surface p-5">

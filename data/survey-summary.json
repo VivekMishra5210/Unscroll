@@ -1,7 +1,7 @@
 {
   "n": 16,
   "collected": "2026-11-11",
-  "method": "Anonymous Google Form (13 questions) shared in a class group. No names or emails collected. Timestamps removed; respondents labelled R01–R16.",
+  "method": "Anonymous Google Form (13 questions) shared in a class group. No names or emails collected. Timestamps removed; respondents labelled with codes (R01, R02, …).",
   "cleaningNotes": [
     "One open answer (R04) contained unsolicited promotional text for a third-party survey site. That text was removed; the rest of the answer was kept.",
     "One respondent (R05) ticked both \"Password manager\" and \"None of these\". Kept as given."
@@ -496,7 +496,8 @@
   "crossTab": {
     "label": "Students who already use Digital Wellbeing / Screen Time and still spend 4+ hours a day on their phone",
     "builtInUsers": 11,
-    "builtInUsersFourPlus": 8
+    "builtInUsersFourPlus": 8,
+    "pct": 73
   },
   "openAnswers": [
     {

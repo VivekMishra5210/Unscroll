@@ -8,16 +8,16 @@ import survey from '../../data/survey-summary.json';
 const q = (id: string) => survey.questions.find((x) => x.id === id)!;
 const d = survey.derived;
 const charts: { id: string; note?: string }[] = [
-  { id: 'devices', note: `Any laptop: ${d.anyLaptop.count} (${d.anyLaptop.pct}%).` },
-  { id: 'browser', note: `Chromium-based (Chrome, Brave, Edge): ${d.chromium.count} (${d.chromium.pct}%).` },
-  { id: 'hours', note: `4 hours or more: ${d.fourPlusHours.count} (${d.fourPlusHours.pct}%).` },
-  { id: 'distractions', note: '"Other" is one write-in answer.' },
-  { id: 'when', note: '"Other" is one write-in answer.' },
-  { id: 'bed', note: `Every or most nights: ${d.bedEveryOrMostNights.count} (${d.bedEveryOrMostNights.pct}%).` },
+  { id: 'devices', note: `Any laptop: ${d.anyLaptop.pct}%.` },
+  { id: 'browser', note: `Chromium-based (Chrome, Brave, Edge): ${d.chromium.pct}%.` },
+  { id: 'hours', note: `4 hours or more: ${d.fourPlusHours.pct}%.` },
+  { id: 'distractions', note: '"Other" is a write-in answer.' },
+  { id: 'when', note: '"Other" is a write-in answer.' },
+  { id: 'bed', note: `Every or most nights: ${d.bedEveryOrMostNights.pct}%.` },
   { id: 'toolsUsed' },
   { id: 'pay' },
   { id: 'matters' },
-  { id: 'worry', note: `Mean ${d.worryMean}. Worried (4–5): ${d.worried4or5.count} (${d.worried4or5.pct}%).` },
+  { id: 'worry', note: `Mean ${d.worryMean}. Worried (4–5): ${d.worried4or5.pct}%.` },
   { id: 'features' },
   { id: 'year' },
 ];
@@ -46,7 +46,7 @@ const criteria = [
   ['Sources', 'Every fact links to where it came from, its type (official site, store listing, or checked by us on our own device) and the date checked.'],
 ];
 ---
-<Base title="About and method" description="Who this hub is for, what our survey of 16 students found, and how we picked and compared the tools.">
+<Base title="About and method" description="Who this hub is for, what our class survey found, and how we picked and compared the tools.">
   <h1 class="text-4xl font-bold">About and method</h1>
   <p class="mt-3 max-w-[70ch]">This hub was made for a university Digital Wellness project. It's for undergraduate students in India who mostly use an Android phone, a Windows laptop and Chrome. The aim: help you choose a tool and actually set it up, not just hand you a list of links.</p>
 
@@ -59,7 +59,7 @@ const criteria = [
 
   <section aria-labelledby="survey" class="mt-12">
     <h2 id="survey" class="text-3xl font-bold">Survey method</h2>
-    <p class="mt-3 max-w-[70ch]">{survey.method} n = {survey.n}, collected {formatDate(survey.collected)}.</p>
+    <p class="mt-3 max-w-[70ch]">{survey.method} Collected {formatDate(survey.collected)}. All results are shown as percentages of respondents, rounded.</p>
     <h3 class="mt-4 text-xl font-bold">Data cleaning</h3>
     <ul class="mt-2 list-disc pl-5 max-w-[70ch]">{survey.cleaningNotes.map((c) => <li>{c}</li>)}</ul>
   </section>
@@ -67,11 +67,11 @@ const criteria = [
   <section aria-labelledby="findings" class="mt-12">
     <h2 id="findings" class="text-3xl font-bold">What we found</h2>
     <div class="mt-4 rounded-2xl border-2 border-accent bg-surface p-6 max-w-[70ch]">
-      <p class="font-display text-2xl font-bold">{survey.crossTab.builtInUsersFourPlus} of the {survey.crossTab.builtInUsers} students who already use Digital Wellbeing or Screen Time still spend 4+ hours a day on their phone.</p>
+      <p class="font-display text-2xl font-bold">{survey.crossTab.pct}% of students who already use Digital Wellbeing or Screen Time still spend 4+ hours a day on their phone.</p>
       <p class="mt-2">Knowing about a tool isn't the problem; making it stick is. So every tool and guide here has "Make it stick" tips: stricter settings, combining tools, removing the easy way out.</p>
     </div>
     <div class="mt-6 grid gap-4 lg:grid-cols-2">
-      {charts.map((c) => { const x = q(c.id); return <BarChart title={x.title} n={survey.n} options={x.options} note={[x.multi ? 'Students could pick more than one, so totals add up to more than 100%.' : '', c.note ?? ''].filter(Boolean).join(' ')} />; })}
+      {charts.map((c) => { const x = q(c.id); return <BarChart title={x.title} options={x.options} note={[x.multi ? 'Students could pick more than one, so totals add up to more than 100%.' : '', c.note ?? ''].filter(Boolean).join(' ')} />; })}
     </div>
     <h3 class="mt-8 text-xl font-bold">In their own words</h3>
     <p class="mt-1 text-muted">Optional open answers, quoted exactly.</p>
@@ -128,7 +128,7 @@ const criteria = [
   <section aria-labelledby="limits" class="mt-12">
     <h2 id="limits" class="text-3xl font-bold">Limitations of our study</h2>
     <ul class="mt-3 list-disc pl-5 space-y-1 max-w-[70ch]">
-      <li>Small sample: {survey.n} students from one class, so the numbers show a pattern, not the whole student population.</li>
+      <li>Small sample from one class, so the numbers show a pattern, not the whole student population.</li>
       <li>Self-reported: phone hours are estimates, not measured screen time.</li>
       <li>Tool features and prices change often. Every fact shows the date we checked it.</li>
       <li>We tested on one Android phone (Redmi Note 13 5G) plus an OPPO phone. Menus differ by brand, so we show where to find things and give a Plan B.</li>

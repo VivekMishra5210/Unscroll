@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1794424834.5648048,
-    "seen": 1794424896.1761954,
-    "ast_hash": "c45a6df6f40a0a2ddc8a705f5294d0de",
+    "mtime": 1794427250.11371,
+    "seen": 1794427701.2771857,
+    "ast_hash": "7629acc3a72ecc851df0b2d7c413312d",
     "semantic_hash": ""
   },
   "scripts/check-contrast.mjs": {
@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "src/layouts/Base.astro": {
-    "mtime": 1794423053.1791615,
-    "seen": 1794423982.9760258,
-    "ast_hash": "8bd612d9b24f605ad6ccf93d9cc3c21c",
+    "mtime": 1794427225.5108123,
+    "seen": 1794427701.2771857,
+    "ast_hash": "4710c83f054c63989b539cf6edb2a75c",
     "semantic_hash": ""
   },
   "src/lib/site.ts": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "src/pages/index.astro": {
-    "mtime": 1794422898.0054028,
-    "seen": 1794423982.9760258,
-    "ast_hash": "be7c0ac8ced0fdd2cb695d2941c9ba66",
+    "mtime": 1794426432.6581388,
+    "seen": 1794427701.2771857,
+    "ast_hash": "9fb7a6cca120c655ca9a1fb64705bf28",
     "semantic_hash": ""
   },
   "tsconfig.json": {
@@ -66,15 +66,15 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1794424882.9248083,
-    "seen": 1794424896.1761954,
-    "ast_hash": "6f2556d1eac911c7788537f3f5ed15f8",
+    "mtime": 1794427433.2702212,
+    "seen": 1794427701.2771857,
+    "ast_hash": "e2cd88b21eaa15a892aa79b54c46d144",
     "semantic_hash": ""
   },
   "evidence/contrast-report.md": {
-    "mtime": 1794422946.6913497,
-    "seen": 1794423982.9760258,
-    "ast_hash": "b04deb0072f6a5380f10b5a22c62963a",
+    "mtime": 1794427397.5085926,
+    "seen": 1794427701.2771857,
+    "ast_hash": "0b88d13713582757dd4fd74d81dbb062",
     "semantic_hash": ""
   },
   "inputs/evidence/verification-log.md": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "data/tools.json": {
-    "mtime": 1794424862.022195,
-    "seen": 1794424896.1761954,
-    "ast_hash": "4c2c18b5aa71fd49749e068505ba29dc",
+    "mtime": 1794427242.8024888,
+    "seen": 1794427701.2771857,
+    "ast_hash": "424be1f2b89c2d49855dd7aaf664f5a6",
     "semantic_hash": ""
   },
   "scripts/survey.mjs": {
@@ -312,9 +312,9 @@
     "semantic_hash": ""
   },
   "src/lib/types.ts": {
-    "mtime": 1794424585.3382423,
-    "seen": 1794424896.1761954,
-    "ast_hash": "298c75aea3638328f02e9f778cb148eb",
+    "mtime": 1794425847.0930269,
+    "seen": 1794427701.2771857,
+    "ast_hash": "84dd799d151804e2f2cd5ce9b3c3510c",
     "semantic_hash": ""
   },
   "tests/survey.test.mjs": {
@@ -329,10 +329,154 @@
     "ast_hash": "3a9cb72fe24c862929e34922ae650d1c",
     "semantic_hash": ""
   },
+  "scripts/check-a11y.mjs": {
+    "mtime": 1794427067.478917,
+    "seen": 1794427701.2771857,
+    "ast_hash": "9320c0c1449ab5c3210847042562b41c",
+    "semantic_hash": ""
+  },
+  "scripts/export-comparison.mjs": {
+    "mtime": 1794427244.2741785,
+    "seen": 1794427701.2771857,
+    "ast_hash": "f1b10ed3c6dd7ea0fc97525b5bb457e1",
+    "semantic_hash": ""
+  },
+  "src/components/BarChart.astro": {
+    "mtime": 1794426395.6409285,
+    "seen": 1794427701.2771857,
+    "ast_hash": "206fde6ec7a1e0fc0a4ac8d6aa711a9d",
+    "semantic_hash": ""
+  },
+  "src/components/ComparePicker.tsx": {
+    "mtime": 1794426517.6041646,
+    "seen": 1794427701.2771857,
+    "ast_hash": "8e54b2101dde179c1f4cb32fa3a989c0",
+    "semantic_hash": ""
+  },
+  "src/components/CostBadge.astro": {
+    "mtime": 1794426278.49732,
+    "seen": 1794427701.2771857,
+    "ast_hash": "b57e08835fb1bc46e86b3bf76132b259",
+    "semantic_hash": ""
+  },
+  "src/components/ExternalLink.astro": {
+    "mtime": 1794426279.9128323,
+    "seen": 1794427701.2771857,
+    "ast_hash": "1ecf124c13996e8da177d80ac8dd2ece",
+    "semantic_hash": ""
+  },
+  "src/components/Icon.astro": {
+    "mtime": 1794426302.775642,
+    "seen": 1794427701.2771857,
+    "ast_hash": "3c1c9d93df5196d6e71312cfbd5ebdeb",
+    "semantic_hash": ""
+  },
+  "src/components/ToolCard.astro": {
+    "mtime": 1794426376.4292133,
+    "seen": 1794427701.2771857,
+    "ast_hash": "10c90db4a4d1b27ca098bb9962fb7102",
+    "semantic_hash": ""
+  },
+  "src/components/Unverified.astro": {
+    "mtime": 1794426281.7648137,
+    "seen": 1794427701.2771857,
+    "ast_hash": "92de2b4805fccd8522d809170d04a1c3",
+    "semantic_hash": ""
+  },
+  "src/lib/comparison.ts": {
+    "mtime": 1794426515.584724,
+    "seen": 1794427701.2771857,
+    "ast_hash": "a58739e101318d3439b0928650707c82",
+    "semantic_hash": ""
+  },
+  "src/lib/data.ts": {
+    "mtime": 1794426275.916591,
+    "seen": 1794427701.2771857,
+    "ast_hash": "f41023679c9d0cbdfd2c7e917d86681f",
+    "semantic_hash": ""
+  },
+  "src/lib/habits.ts": {
+    "mtime": 1794426379.2868187,
+    "seen": 1794427701.2771857,
+    "ast_hash": "97ebe0e3f8ebd83f6367a2c50a438cf7",
+    "semantic_hash": ""
+  },
+  "src/lib/labels.ts": {
+    "mtime": 1794426301.5017936,
+    "seen": 1794427701.2771857,
+    "ast_hash": "ee14080a57966b8a401a131ca4f864f4",
+    "semantic_hash": ""
+  },
+  "src/pages/about.astro": {
+    "mtime": 1794426680.213209,
+    "seen": 1794427701.2771857,
+    "ast_hash": "3b4502d2044bed45e76ad367fa3b1a10",
+    "semantic_hash": ""
+  },
+  "src/pages/compare.astro": {
+    "mtime": 1794426582.5889223,
+    "seen": 1794427701.2771857,
+    "ast_hash": "b499e2b6a4149f8e274be38c450cc41c",
+    "semantic_hash": ""
+  },
+  "src/pages/downloads/comparison.csv.ts": {
+    "mtime": 1794426552.1953695,
+    "seen": 1794427701.2771857,
+    "ast_hash": "541e555614d45f4b570b9228074c7c19",
+    "semantic_hash": ""
+  },
+  "src/pages/evidence/sources.astro": {
+    "mtime": 1794426703.8757548,
+    "seen": 1794427701.2771857,
+    "ast_hash": "2bc941960d5a10ef4403a92563139d16",
+    "semantic_hash": ""
+  },
+  "src/pages/guides/index.astro": {
+    "mtime": 1794426702.5779119,
+    "seen": 1794427701.2771857,
+    "ast_hash": "457fe871ed0ff843bf0034d8cfacb532",
+    "semantic_hash": ""
+  },
+  "src/pages/habits.astro": {
+    "mtime": 1794426907.9653516,
+    "seen": 1794427701.2771857,
+    "ast_hash": "7a1909dd46218b529b1c649c3bb121f7",
+    "semantic_hash": ""
+  },
+  "src/pages/privacy.astro": {
+    "mtime": 1794426683.083525,
+    "seen": 1794427701.2771857,
+    "ast_hash": "bfba54cc3a6e531f92bf6ed496e8d713",
+    "semantic_hash": ""
+  },
+  "src/pages/tools/[id].astro": {
+    "mtime": 1794426482.5750842,
+    "seen": 1794427701.2771857,
+    "ast_hash": "0bb876fc4f84897addcde8704ea4dab3",
+    "semantic_hash": ""
+  },
+  "src/pages/tools/index.astro": {
+    "mtime": 1794426908.0550728,
+    "seen": 1794427701.2771857,
+    "ast_hash": "c1404b015599d9c59bb7c195cc79bc93",
+    "semantic_hash": ""
+  },
+  "evidence/accessibility-axe-report.md": {
+    "mtime": 1794427396.4068215,
+    "seen": 1794427701.2771857,
+    "ast_hash": "20d0a399cece499ea16c96327862319d",
+    "semantic_hash": ""
+  },
+  "evidence/resource-comparison.md": {
+    "mtime": 1794427270.8015993,
+    "seen": 1794427701.2771857,
+    "ast_hash": "77c747f73316d076e0fbd35c1f7e3ebb",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1794424834.8038733,
-    "seen": 1794424896.1761954,
-    "ast_hash": "5a0c65129ad67d776bdd9ebd51215f7f",
+    "mtime": 1794426012.3558424,
+    "seen": 1794427701.2771857,
+    "ast_hash": "b2ceaaebc2ab013244e68f4223e8197c",
     "semantic_hash": ""
   }
 }

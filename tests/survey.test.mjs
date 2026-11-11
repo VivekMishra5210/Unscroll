@@ -48,6 +48,7 @@ test('§2.1 derived figures and cross-tab', () => {
   assert.equal(d.worryMean, 3.3);
   assert.equal(s.crossTab.builtInUsers, 11);
   assert.equal(s.crossTab.builtInUsersFourPlus, 8);
+  assert.equal(s.crossTab.pct, 73); // 8/11 shown on the site as 73%
 });
 
 test('open answers come from the respondents listed in §2.1', () => {
