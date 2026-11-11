@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+---
+<Base title={SITE.name}>
+  <h1 class="text-4xl sm:text-5xl font-bold max-w-[20ch]">{SITE.tagline}</h1>
+  <p class="mt-4 max-w-[70ch] text-muted">A student's guide to calmer tech. This is the setup preview; the full hub is on its way.</p>
+  <p class="mt-8 flex flex-wrap gap-4">
+    <a href="/find" class="inline-block rounded-lg bg-accent text-on-accent px-5 py-3 font-semibold no-underline">Find my tool (1 min)</a>
+    <a href="/guides" class="inline-block rounded-lg border border-border px-5 py-3 font-semibold">Browse guides</a>
+  </p>
+</Base>

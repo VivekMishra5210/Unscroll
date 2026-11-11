@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+@import '@fontsource-variable/bricolage-grotesque';
+
+/* Design tokens as light-dark(light, dark). Theme follows the system unless data-theme is set.
+   scripts/check-contrast.mjs parses these pairs, so keep the light-dark(#hex, #hex) form. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f3ea, #0f1724);
+  --surface: light-dark(#fffdf8, #172133);
+  --text: light-dark(#1a2233, #f3eee4);
+  --muted: light-dark(#4f5866, #b8b2a7);
+  --border: light-dark(#8a8272, #64748f);
+  --accent: light-dark(#1f6f62, #6cc4b0);
+  --on-accent: light-dark(#ffffff, #0f1724);
+  --focus: light-dark(#1f6f62, #f2b64c);
+  --free: light-dark(#1f7a3d, #6fd08c);
+  --freemium: light-dark(#8a5a00, #f2b64c);
+  --paid: light-dark(#b23a2a, #ff8a7a);
+  --builtin: light-dark(#4a5668, #a9b8cc);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+:root[data-size='1'] { font-size: 112.5%; }
+:root[data-size='2'] { font-size: 125%; }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-free: var(--free);
+  --color-freemium: var(--freemium);
+  --color-paid: var(--paid);
+  --color-builtin: var(--builtin);
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  /* Keeps anchored/focused items clear of the sticky header (WCAG 2.4.11). */
+  html { scroll-padding-top: 8rem; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; }
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
