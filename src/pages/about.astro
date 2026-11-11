@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import BarChart from '../components/BarChart.astro';
+import CostBadge from '../components/CostBadge.astro';
+import { COST, formatDate } from '../lib/labels';
+import survey from '../../data/survey-summary.json';
+
+const q = (id: string) => survey.questions.find((x) => x.id === id)!;
+const d = survey.derived;
+const charts: { id: string; note?: string }[] = [
+  { id: 'devices', note: `Any laptop: ${d.anyLaptop.count} (${d.anyLaptop.pct}%).` },
+  { id: 'browser', note: `Chromium-based (Chrome, Brave, Edge): ${d.chromium.count} (${d.chromium.pct}%).` },
+  { id: 'hours', note: `4 hours or more: ${d.fourPlusHours.count} (${d.fourPlusHours.pct}%).` },
+  { id: 'distractions', note: '"Other" is one write-in answer.' },
+  { id: 'when', note: '"Other" is one write-in answer.' },
+  { id: 'bed', note: `Every or most nights: ${d.bedEveryOrMostNights.count} (${d.bedEveryOrMostNights.pct}%).` },
+  { id: 'toolsUsed' },
+  { id: 'pay' },
+  { id: 'matters' },
+  { id: 'worry', note: `Mean ${d.worryMean}. Worried (4–5): ${d.worried4or5.count} (${d.worried4or5.pct}%).` },
+  { id: 'features' },
+  { id: 'year' },
+];
+const themes: Record<string, string> = { R02: 'Overuse', R03: 'Overuse', R04: 'Balancing screen time with study', R08: 'Concentration and time', R12: 'Eye strain', R14: 'Algorithms and dopamine', R16: 'Attention span and social life' };
+const design = [
+  ['88% Android, 94% Chromium browsers', 'Android-first guides; browser guides for Chrome (also work in Brave/Edge); iPhone and Firefox given as alternatives'],
+  ['88% Instagram, 31% Reels/Shorts, 44% YouTube', 'A dedicated Instagram guide; ScreenZen (a pause before opening); Unhook (hide YouTube Shorts and recommendations)'],
+  ['63% distracted before sleep, 88% phone in bed most nights', 'A bedtime section on the home page; Digital Wellbeing Bedtime mode in Guide 1; Instagram Sleep mode in Guide 2'],
+  ['56% free-only, 0% would subscribe monthly', 'Honest cost labels; free path first; paid tools shown with a clear "only if…"'],
+  ['50% value privacy, 31% want no account', '"Account needed?" and "Data collected" are main columns and filters'],
+  ['94% use dark mode, 13% screen readers, 6% larger text', 'Dark mode by default (follows your system), a text-size control, screen-reader tested'],
+  ['69% already tried built-in tools but problems persist', '"Make it stick" tips on every tool and guide'],
+  ['Eye strain mentioned', 'Healthy habits page: the 20-20-20 rule, Night light, grayscale at night'],
+];
+const criteria = [
+  ['Purpose', 'What the tool does, in one or two sentences.'],
+  ['Platforms', 'The exact phones, computers and browsers it works on.'],
+  ['Cost', 'One of the five labels below, plus what is free, what is paid and the price as officially listed.'],
+  ['Open source', 'Whether the code is public, and under which licence.'],
+  ['Account', 'Whether you must sign up, can skip it, or need none.'],
+  ['Data collected and permissions', 'What it collects according to its privacy policy or store listing, and what it can access on your device.'],
+  ['Accessibility', "The developer's own statement, plus our own check for tools with a guide."],
+  ['Strictness', '1 = gentle reminder, 2 = a pause or friction, 3 = a hard block.'],
+  ['Limitations, best for, skip if', 'Honest downsides, who it suits, and who should pick something else.'],
+  ['Make it stick', 'Settings or habits that stop you undoing it the moment you get bored.'],
+  ['Sources', 'Every fact links to where it came from, its type (official site, store listing, or checked by us on our own device) and the date checked.'],
+];
+---
+<Base title="About and method" description="Who this hub is for, what our survey of 16 students found, and how we picked and compared the tools.">
+  <h1 class="text-4xl font-bold">About and method</h1>
+  <p class="mt-3 max-w-[70ch]">This hub was made for a university Digital Wellness project. It's for undergraduate students in India who mostly use an Android phone, a Windows laptop and Chrome. The aim: help you choose a tool and actually set it up, not just hand you a list of links.</p>
+
+  <nav aria-label="On this page" class="mt-6 rounded-xl border border-border bg-surface p-4">
+    <ul class="flex flex-wrap gap-x-5 gap-y-1">
+      <li><a href="#survey">Survey method</a></li><li><a href="#findings">Findings</a></li><li><a href="#design">Findings → design</a></li>
+      <li><a href="#criteria">Criteria</a></li><li><a href="#cost">Cost labels</a></li><li><a href="#selection">Why these 12</a></li><li><a href="#limits">Limitations</a></li><li><a href="/evidence">Evidence for assessors</a></li>
+    </ul>
+  </nav>
+
+  <section aria-labelledby="survey" class="mt-12">
+    <h2 id="survey" class="text-3xl font-bold">Survey method</h2>
+    <p class="mt-3 max-w-[70ch]">{survey.method} n = {survey.n}, collected {formatDate(survey.collected)}.</p>
+    <h3 class="mt-4 text-xl font-bold">Data cleaning</h3>
+    <ul class="mt-2 list-disc pl-5 max-w-[70ch]">{survey.cleaningNotes.map((c) => <li>{c}</li>)}</ul>
+  </section>
+
+  <section aria-labelledby="findings" class="mt-12">
+    <h2 id="findings" class="text-3xl font-bold">What we found</h2>
+    <div class="mt-4 rounded-2xl border-2 border-accent bg-surface p-6 max-w-[70ch]">
+      <p class="font-display text-2xl font-bold">{survey.crossTab.builtInUsersFourPlus} of the {survey.crossTab.builtInUsers} students who already use Digital Wellbeing or Screen Time still spend 4+ hours a day on their phone.</p>
+      <p class="mt-2">Knowing about a tool isn't the problem; making it stick is. So every tool and guide here has "Make it stick" tips: stricter settings, combining tools, removing the easy way out.</p>
+    </div>
+    <div class="mt-6 grid gap-4 lg:grid-cols-2">
+      {charts.map((c) => { const x = q(c.id); return <BarChart title={x.title} n={survey.n} options={x.options} note={[x.multi ? 'Students could pick more than one, so totals add up to more than 100%.' : '', c.note ?? ''].filter(Boolean).join(' ')} />; })}
+    </div>
+    <h3 class="mt-8 text-xl font-bold">In their own words</h3>
+    <p class="mt-1 text-muted">Optional open answers, quoted exactly.</p>
+    <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+      {survey.openAnswers.map((a) => (
+        <li class="rounded-xl border border-border bg-surface p-4">
+          <p class="text-sm font-semibold text-muted">{a.respondent} · {themes[a.respondent]}</p>
+          <blockquote class="mt-1">"{a.text}"</blockquote>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="design" class="mt-12">
+    <h2 id="design" class="text-3xl font-bold">How the findings shaped the hub</h2>
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full text-left text-base">
+        <caption class="sr-only">Survey findings and the design decisions they led to</caption>
+        <thead><tr class="border-b-2 border-border"><th scope="col" class="py-2 pr-4">Finding</th><th scope="col" class="py-2">What we did</th></tr></thead>
+        <tbody>{design.map(([f, dd]) => <tr class="border-b border-border align-top"><th scope="row" class="py-2 pr-4 font-normal">{f}</th><td class="py-2">{dd}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="criteria" class="mt-12">
+    <h2 id="criteria" class="text-3xl font-bold">How we compare tools</h2>
+    <p class="mt-3 max-w-[70ch]">Every tool is described with the same criteria, so you can compare them fairly.</p>
+    <dl class="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-[14rem_1fr] max-w-[80ch]">
+      {criteria.map(([k, v]) => <><dt class="font-bold">{k}</dt><dd>{v}</dd></>)}
+    </dl>
+  </section>
+
+  <section aria-labelledby="cost" class="mt-12">
+    <h2 id="cost" class="text-3xl font-bold">Cost labels</h2>
+    <dl class="mt-4 grid gap-3 sm:grid-cols-2">
+      {Object.entries(COST).map(([k, v]) => <div class="rounded-lg border border-border bg-surface p-3"><dt><CostBadge type={k as keyof typeof COST} /></dt><dd class="mt-1">{v.meaning}</dd></div>)}
+    </dl>
+    <p class="mt-3 max-w-[70ch]">Rule: if a key feature a student would expect (scheduling, locking, blocking several apps) needs payment, the label is Freemium, never Free.</p>
+  </section>
+
+  <section aria-labelledby="selection" class="mt-12">
+    <h2 id="selection" class="text-3xl font-bold">Why these 12 tools</h2>
+    <p class="mt-3 max-w-[70ch]">We covered the five problems the brief and our survey point to: phone screen time, focus, laptop and browser distractions, notifications and bedtime, and privacy. Within each, we preferred built-in, free and open-source options, because 56% of our respondents only want free tools. We kept one paid tool, Freedom, as an honest reference point.</p>
+    <h3 class="mt-6 text-xl font-bold">Considered but not included</h3>
+    <ul class="mt-2 list-disc pl-5 space-y-1 max-w-[70ch]">
+      <li><strong>StayFocusd, BlockSite:</strong> overlap with LeechBlock NG, which is open source with no data collection.</li>
+      <li><strong>one sec:</strong> the free tier is limited to one app; ScreenZen covers this use for free.</li>
+      <li><strong>f.lux:</strong> Windows Night light is built in; covered on the <a href="/habits">Habits page</a>.</li>
+      <li><strong>Instagram and YouTube "teen account" controls:</strong> our audience is adults.</li>
+      <li><strong>Paid-only blockers (FocusMe and others):</strong> none of our respondents would pay a monthly subscription.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="limits" class="mt-12">
+    <h2 id="limits" class="text-3xl font-bold">Limitations of our study</h2>
+    <ul class="mt-3 list-disc pl-5 space-y-1 max-w-[70ch]">
+      <li>Small sample: {survey.n} students from one class, so the numbers show a pattern, not the whole student population.</li>
+      <li>Self-reported: phone hours are estimates, not measured screen time.</li>
+      <li>Tool features and prices change often. Every fact shows the date we checked it.</li>
+      <li>We tested on one Android phone (Redmi Note 13 5G) plus an OPPO phone. Menus differ by brand, so we show where to find things and give a Plan B.</li>
+    </ul>
+  </section>
+</Base>

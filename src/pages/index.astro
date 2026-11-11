@@ -1,12 +1,93 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import { SITE } from '../lib/site';
+import { GUIDES } from '../lib/labels';
+import { getTools, getCategories } from '../lib/data';
+import survey from '../../data/survey-summary.json';
+
+const tools = await getTools();
+const categories = await getCategories();
+const opt = (q: string, v: string) => survey.questions.find((x) => x.id === q)!.options.find((o) => o.value === v)!;
+const stats = [
+  { big: `${opt('distractions', 'Instagram').pct}%`, text: 'say Instagram distracts them most' },
+  { big: `${opt('when', 'Before sleeping').pct}%`, text: 'get distracted most before sleeping' },
+  { big: `${opt('pay', 'No, free only').pct}%`, text: 'would only use free tools' },
+  { big: `${survey.crossTab.builtInUsersFourPlus} of ${survey.crossTab.builtInUsers}`, text: 'who already use Digital Wellbeing or Screen Time still spend 4+ hours a day on their phone' },
+];
 ---
-<Base title={SITE.name}>
-  <h1 class="text-4xl sm:text-5xl font-bold max-w-[20ch]">{SITE.tagline}</h1>
-  <p class="mt-4 max-w-[70ch] text-muted">A student's guide to calmer tech. This is the setup preview; the full hub is on its way.</p>
-  <p class="mt-8 flex flex-wrap gap-4">
-    <a href="/find" class="inline-block rounded-lg bg-accent text-on-accent px-5 py-3 font-semibold no-underline">Find my tool (1 min)</a>
-    <a href="/guides" class="inline-block rounded-lg border border-border px-5 py-3 font-semibold">Browse guides</a>
-  </p>
+<Base title={SITE.name} description={`${SITE.tagline} A student-made guide to screen-time, focus, blocker and privacy tools.`}>
+  <section class="hero -mx-4 -mt-10 px-4 pt-12 pb-14 sm:rounded-b-3xl">
+    <p class="font-semibold text-accent">A student's guide to calmer tech</p>
+    <h1 class="mt-2 text-4xl sm:text-6xl font-bold max-w-[18ch]">{SITE.tagline}</h1>
+    <p class="mt-5 max-w-[60ch] text-lg">We asked {survey.n} students what pulls them in. This hub turns that into honest tool picks and 5-minute setup guides, with free options first.</p>
+    <p class="mt-8 flex flex-wrap gap-4">
+      <a href="/find" class="inline-flex items-center gap-2 rounded-lg bg-accent text-on-accent px-5 py-3 font-semibold no-underline">Find my tool (1 min)<Icon name="arrow-right" /></a>
+      <a href="/guides" class="inline-block rounded-lg border border-border px-5 py-3 font-semibold">Browse guides</a>
+    </p>
+  </section>
+
+  <section aria-labelledby="heard" class="mt-12">
+    <h2 id="heard" class="text-3xl font-bold">What we heard</h2>
+    <p class="mt-2 text-muted">From our anonymous survey of {survey.n} students, {new Date(survey.collected).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}.</p>
+    <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {stats.map((s) => (
+        <li class="rounded-xl border border-border bg-surface p-5">
+          <p class="font-display text-4xl font-bold text-accent">{s.big}</p>
+          <p class="mt-1">{s.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-4"><a href="/about#findings">See all survey findings</a></p>
+  </section>
+
+  <section aria-labelledby="cats" class="mt-14">
+    <h2 id="cats" class="text-3xl font-bold">What's the problem?</h2>
+    <ul class="bento mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {categories.map((c, i) => {
+        const count = tools.filter((t) => t.category === c.id).length;
+        return (
+          <li class={`rounded-xl border border-border bg-surface p-5 ${i === 0 ? 'lg:row-span-2' : ''}`}>
+            <Icon name={c.icon} class="size-8 text-accent" />
+            <h3 class="mt-3 text-xl font-bold"><a href={`/tools?category=${c.id}`} class="text-text">{c.name}</a></h3>
+            <p class="mt-1">{c.problem}</p>
+            <p class="mt-2 text-sm text-muted">{count} {count === 1 ? 'tool' : 'tools'}</p>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <aside aria-labelledby="late" class="mt-14 rounded-2xl border-2 border-accent bg-surface p-6 flex flex-wrap items-center gap-4">
+    <Icon name="moon" class="size-10 text-accent" />
+    <div class="flex-1 min-w-[16rem]">
+      <h2 id="late" class="text-2xl font-bold">It's late? Do this one thing</h2>
+      <p class="mt-1">Turn on Bedtime mode: your phone goes grey and quiet at the time you pick. It's already on your Android phone.</p>
+    </div>
+    {/* shortcut: links to the tool page until Guide 1 is published in Phase 4, then link to /guides/g1#bedtime */}
+    <a href="/tools/digital-wellbeing" class="inline-flex items-center gap-2 rounded-lg bg-accent text-on-accent px-5 py-3 font-semibold no-underline">Set up Bedtime mode<Icon name="arrow-right" /></a>
+  </aside>
+
+  <section aria-labelledby="guides" class="mt-14">
+    <h2 id="guides" class="text-3xl font-bold">Setup guides</h2>
+    <p class="mt-2 text-muted">Written by a student, tested on real phones and laptops, with screenshots.</p>
+    <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {GUIDES.map((g, i) => (
+        <li class="rounded-xl border border-border bg-surface p-5">
+          <p class="text-sm font-semibold text-muted">Guide {i + 1}</p>
+          <h3 class="mt-1 text-lg font-bold">{g.title}</h3>
+          <p class="mt-3 inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5 text-sm"><Icon name="smartphone" class="size-4" />{g.device}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-4"><a href="/guides">All guides</a></p>
+  </section>
 </Base>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(60rem 30rem at 0% 0%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%),
+      radial-gradient(40rem 25rem at 100% 20%, color-mix(in oklab, var(--freemium) 12%, transparent), transparent 70%);
+  }
+</style>

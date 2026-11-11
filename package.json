@@ -7,16 +7,17 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "test": "node scripts/todo.mjs 2 test",
-    "survey": "node scripts/todo.mjs 1 survey",
-    "export:comparison": "node scripts/todo.mjs 2 export:comparison",
+    "survey": "node scripts/survey.mjs",
+    "export:comparison": "node scripts/export-comparison.mjs",
     "export:sources": "node scripts/todo.mjs 2 export:sources",
     "check:links": "node scripts/todo.mjs 5 check:links",
-    "check:a11y": "node scripts/todo.mjs 5 check:a11y",
+    "check:a11y": "node scripts/check-a11y.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "snap": "node scripts/todo.mjs 5 snap",
     "sus": "node scripts/todo.mjs 7 sus",
     "screenshots": "node scripts/todo.mjs 4 screenshots",
-    "evidence": "node scripts/todo.mjs 5 evidence"
+    "evidence": "node scripts/todo.mjs 5 evidence",
+    "test:unit": "node --test \"tests/**/*.test.mjs\""
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.14",
@@ -25,11 +26,15 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^5.18.2",
+    "lucide-static": "^1.72.0",
     "preact": "^10.29.8",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^22.20.5",
     "typescript": "^5.9.3"
   }
 }

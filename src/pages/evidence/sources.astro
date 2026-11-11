@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
+import { getTools } from '../../lib/data';
+import { HABIT_SOURCES } from '../../lib/habits';
+import { SOURCE_TYPE, formatDate } from '../../lib/labels';
+import type { Source } from '../../lib/types';
+
+const tools = await getTools();
+const groups: { id: string; name: string; href: string; sources: Source[] }[] = [
+  ...tools.map((t) => ({ id: t.id, name: t.name, href: `/tools/${t.id}`, sources: t.sources })),
+  { id: 'habits', name: 'Healthy habits page', href: '/habits', sources: Object.values(HABIT_SOURCES) },
+];
+const total = groups.reduce((n, g) => n + g.sources.length, 0);
+const byType = Object.keys(SOURCE_TYPE).map((k) => [SOURCE_TYPE[k as keyof typeof SOURCE_TYPE], groups.flatMap((g) => g.sources).filter((s) => s.type === k).length] as const);
+---
+<Base title="Sources and dates checked" description="Every source behind the tool facts on this site, with its type and the date we checked it.">
+  <h1 class="text-4xl font-bold">Sources and dates checked</h1>
+  <p class="mt-3 max-w-[70ch]">Every fact on this site comes from one of these {total} sources. "Checked by us" means the student checked it on their own phone or laptop; a screenshot is kept as evidence.</p>
+  <ul class="mt-3 flex flex-wrap gap-x-5 text-base">{byType.map(([label, n]) => <li>{label}: <strong>{n}</strong></li>)}</ul>
+
+  {groups.map((g) => (
+    <section class="mt-10" aria-labelledby={`h-${g.id}`}>
+      <h2 id={`h-${g.id}`} class="text-2xl font-bold"><a href={g.href}>{g.name}</a></h2>
+      <div class="mt-3 overflow-x-auto">
+        <table class="w-full text-left text-base">
+          <caption class="sr-only">Sources for {g.name}</caption>
+          <thead><tr class="border-b border-border"><th scope="col" class="py-2 pr-4">Source</th><th scope="col" class="py-2 pr-4">Type</th><th scope="col" class="py-2">Checked</th></tr></thead>
+          <tbody>
+            {g.sources.map((s) => (
+              <tr class="border-b border-border align-top">
+                <td class="py-2 pr-4">{s.url ? <ExternalLink href={s.url}>{s.label}</ExternalLink> : s.label}</td>
+                <td class="py-2 pr-4 whitespace-nowrap">{SOURCE_TYPE[s.type]}</td>
+                <td class="py-2 whitespace-nowrap"><time datetime={s.checked}>{formatDate(s.checked)}</time></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+</Base>

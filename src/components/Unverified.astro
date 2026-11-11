@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+interface Props { what?: string }
+---
+<span class="inline-flex items-center gap-1 rounded-md border border-freemium px-2 py-0.5 text-sm text-freemium">
+  <Icon name="triangle-alert" class="size-4" />Unverified{Astro.props.what ? `: ${Astro.props.what}` : ''}
+</span>

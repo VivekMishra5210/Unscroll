@@ -1,6 +1,6 @@
 # CLAUDE.md — Unscroll (Digital Wellness Resource Hub)
 
-**Current phase: 1 — Data** (Phase 0 done 12 Nov 2026) (see checklist below). `spec.md` is the single source of truth; read the relevant section before each phase.
+**Current phase: 3 — Finder** (Phases 0–2 done 12 Nov 2026) (see checklist below). `spec.md` is the single source of truth; read the relevant section before each phase.
 
 ## Summary
 Unscroll is a static website for Indian college students (mostly Android + Windows + Chrome) that helps them **choose** and **set up** digital wellness tools: screen-time controls, focus apps, browser blockers, bedtime routines and privacy tools. It guides decisions (Tool Finder quiz, honest comparison, 5 screenshot guides) rather than listing links. Graded university project; every evidence item in spec §12 must exist and be linked from `/evidence`.
@@ -11,7 +11,7 @@ Unscroll is a static website for Indian college students (mostly Android + Windo
 
 ## Non-negotiables
 a. **Never fabricate** survey data, tester feedback, quotes, screenshots or "date checked" values. Real data only comes from `inputs/`.
-b. Every tool fact needs a **source + type + date checked**; otherwise set `verify: true` (UI shows "⚠️ Unverified"). No verify flags may remain at v1.0.
+b. Every tool fact needs a **source + type + date checked**; otherwise list the field name in that tool's `verify` array in `data/tools.json` (UI shows "⚠️ Unverified" for it). No verify entries may remain at v1.0. Schema: `src/lib/types.ts`, enforced at build by `src/content.config.ts`. The student's verification log is `inputs/evidence/verification-log.md`.
 c. **Never label Freemium as Free.** If a key feature (scheduling, locking, multi-app blocking) is paid, it's Freemium (spec §4.2).
 d. Guides keep the **student's wording and voice**. Tidy, don't invent steps. Unconfirmed guides stay `draft: true`.
 e. **No trackers, cookies, analytics, external CDNs or Google Fonts.** Fonts self-hosted via Fontsource. The /privacy page must stay true.
@@ -30,6 +30,7 @@ Package manager: **npm** (pnpm not installed). Node 22.
 | `npm run build` | Type-check + static build to `dist/` |
 | `npm run preview` | Serve `dist/` |
 | `npm test` | Playwright e2e (`tests/`) |
+| `npm run test:unit` | Node unit tests (`tests/*.test.mjs`; survey numbers vs spec §2.1) |
 | `npm run survey` | CSV → `data/survey-summary.json` + `evidence/survey-summary.md` |
 | `npm run export:comparison` / `export:sources` | Comparison CSV/MD, sources-and-dates |
 | `npm run check:links` / `check:a11y` / `check:contrast` | Link record, axe report, contrast report |
@@ -54,8 +55,8 @@ tools/       create_tester_form.gs
 
 ## Phase checklist (spec §14)
 - [x] **0 Setup** — scaffold, tokens, layout, nav, theme + text-size toggles, script skeleton, "hello" preview deployed, Lighthouse a11y 100
-- [ ] **1 Data** — `tools.json` (12, Zod-validated, build fails on missing fields), `survey` script matches §2.1 exactly, categories
-- [ ] **2 Core pages** — Home, Tools (filters), Tool detail ×12, Compare (+pick 3, CSV), About/Method, Habits, Privacy, 404; keyboard walkthrough; 0 axe serious/critical
+- [x] **1 Data** — `tools.json` (12, Zod-validated, build fails on missing fields), `survey` script matches §2.1 exactly, categories
+- [x] **2 Core pages** — Home, Tools (filters), Tool detail ×12, Compare (+pick 3, CSV), About/Method, Habits, Privacy, 404; keyboard walkthrough; 0 axe serious/critical
 - [ ] **3 Finder** — quiz island, `recommend.ts`, URL state, "why this fits", Plan B, no-JS fallback, unit tests (6 personas)
 - [ ] **4 Guides** — screenshot pipeline + privacy log, 5 MDX guides from student notes, highlights, checkboxes, print CSS; student confirms steps
 - [ ] **5 QA + v1.0** — run evidence scripts, 0 broken links, 0 axe serious/critical, contrast pass, tag `v1.0-pre-testing`, snap

@@ -1,0 +1,1091 @@
+[
+  {
+    "id": "digital-wellbeing",
+    "name": "Android Digital Wellbeing",
+    "category": "screen-time",
+    "oneLiner": "Android's built-in app timers, Bedtime mode and Focus mode.",
+    "purpose": "See how you use your phone, set daily app timers, turn on Bedtime mode (grayscale and Do Not Disturb on a schedule) and Focus mode (pause chosen apps).",
+    "platforms": [
+      "android"
+    ],
+    "platformNotes": "Android 10 and later. Some features need newer versions, and menu names vary by phone brand.",
+    "costType": "built-in",
+    "costDetails": "Part of Android. No download, no cost.",
+    "openSource": false,
+    "accountRequired": "no",
+    "accountNote": "Uses the Google account already on your phone; no separate sign-up.",
+    "dataCollected": "Bedtime mode's sleep insights ask to use daily app usage, motion and light detection during bedtime, and time zone history. Motion/light and time zone history can be switched off on the permission screen.",
+    "permissions": [
+      "Daily app usage",
+      "Motion and light detection during bedtime (optional)",
+      "Time zone history (optional)"
+    ],
+    "accessibility": {
+      "developer": "Not stated by developer",
+      "ourCheck": null
+    },
+    "strictness": [
+      1,
+      2
+    ],
+    "limitations": [
+      "Very easy to bypass: you can delete or change a timer any time.",
+      "Bedtime mode can be paused for 30 minutes or switched off.",
+      "Hidden by default on many phones, so you may have it and never find it.",
+      "Some work or school accounts may not work with app timers."
+    ],
+    "bestFor": "Anyone on Android, as the free first step.",
+    "skipIf": "You need a hard block you can't undo.",
+    "makeItStick": [
+      "Set the timer below your current daily average.",
+      "Add Bedtime mode with grayscale.",
+      "Move the distracting app off your home screen."
+    ],
+    "deviceNotes": [
+      "No app icon by default. Go to Settings → Digital Wellbeing & parental controls. Turning on \"Show icon in the app list\" adds an icon, but it just opens the same Settings page (that's normal).",
+      "On our Redmi it first looked broken (crash or blank screen when we tried to open it); it worked once we reached it through Settings.",
+      "When an app timer runs out, the app icon turns grey. Tapping it shows \"App paused: Your Instagram timer ran out. It'll start again tomorrow, or you can update the app timer in the Digital Wellbeing app.\" Timers reset at midnight.",
+      "At bedtime the whole screen turns grey."
+    ],
+    "guideId": "g1",
+    "problems": [
+      "instagram",
+      "notifications",
+      "late-night",
+      "everything"
+    ],
+    "sources": [
+      {
+        "label": "Google Android Help: Manage how you spend time on your Android phone with Digital Wellbeing",
+        "type": "official",
+        "url": "https://support.google.com/android/answer/9346420",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "Checked by us on a Redmi Note 13 5G (HyperOS 3.0.4.0, Android 15) and an OPPO phone: app timer",
+        "type": "device",
+        "checked": "2026-11-11",
+        "screenshot": "v01a-dw-app-paused.png"
+      },
+      {
+        "label": "Checked by us on a Redmi Note 13 5G: Bedtime mode permission screen",
+        "type": "device",
+        "checked": "2026-11-11",
+        "screenshot": "v01b-dw-bedtime-permission.png"
+      },
+      {
+        "label": "Checked by us on a Redmi Note 13 5G: Focus mode",
+        "type": "device",
+        "checked": "2026-11-11",
+        "screenshot": "v01c-dw-focus-mode.png"
+      },
+      {
+        "label": "Google Android Help: Digital Wellbeing page, checked for an accessibility statement (none found)",
+        "type": "official",
+        "url": "https://support.google.com/android/answer/9346420",
+        "checked": "2026-11-12"
+      }
+    ],
+    "checked": "2026-11-11",
+    "verify": [
+      "setupMinutes",
+      "accessibility.ourCheck"
+    ]
+  },
+  {
+    "id": "ios-screen-time",
+    "name": "iPhone Screen Time",
+    "category": "screen-time",
+    "oneLiner": "iPhone's built-in App Limits, Downtime and Screen Time passcode.",
+    "purpose": "Usage reports, App Limits (per app or category), scheduled Downtime, Always Allowed apps and a Screen Time passcode.",
+    "platforms": [
+      "ios",
+      "ipados"
+    ],
+    "costType": "built-in",
+    "costDetails": "Part of iOS and iPadOS. No download, no cost.",
+    "openSource": false,
+    "accountRequired": "no",
+    "accountNote": "An Apple Account is only needed to share Screen Time across devices.",
+    "dataCollected": "Apple lists Screen Time among iCloud data that is end-to-end encrypted, with the keys kept on your trusted devices.",
+    "permissions": [
+      "None to grant: it is built into iOS, so there is no app to install."
+    ],
+    "accessibility": {
+      "developer": "Not stated by developer",
+      "ourCheck": null
+    },
+    "strictness": [
+      1,
+      2,
+      3
+    ],
+    "limitations": [
+      "Without a Screen Time passcode, limits are one tap to ignore.",
+      "App Limits reset every day at midnight.",
+      "We had no iPhone, so we couldn't check this on a device ourselves."
+    ],
+    "bestFor": "Students on iPhone (13% of our survey).",
+    "skipIf": "You're on Android; use Digital Wellbeing instead.",
+    "makeItStick": [
+      "Ask a friend to set the Screen Time passcode, so you can't just tap \"Ignore limit\".",
+      "With a passcode set, turn on \"Block at Downtime\"."
+    ],
+    "guideId": null,
+    "problems": [
+      "instagram",
+      "notifications",
+      "late-night",
+      "everything"
+    ],
+    "sources": [
+      {
+        "label": "Apple Support: Use Screen Time on your iPhone or iPad",
+        "type": "official",
+        "url": "https://support.apple.com/108806",
+        "checked": "2026-11-11",
+        "note": "App Limits reset at midnight; Downtime blocks apps and notifications on a schedule except allowed apps and calls; with a passcode, Downtime offers Block at Downtime."
+      },
+      {
+        "label": "iPhone User Guide: Set up Screen Time for yourself",
+        "type": "official",
+        "url": "https://support.apple.com/en-in/guide/iphone/iphbfa595995/ios",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "Apple Support: iCloud data security overview (Screen Time: end-to-end encrypted)",
+        "type": "official",
+        "url": "https://support.apple.com/en-us/102651",
+        "checked": "2026-11-12"
+      },
+      {
+        "label": "Apple Support: Screen Time page, checked for an accessibility statement (none found)",
+        "type": "official",
+        "url": "https://support.apple.com/108806",
+        "checked": "2026-11-12"
+      }
+    ],
+    "checked": "2026-11-11",
+    "verify": []
+  },
+  {
+    "id": "screenzen",
+    "name": "ScreenZen",
+    "category": "screen-time",
+    "oneLiner": "Adds a pause screen before you open Instagram or other apps you choose.",
+    "purpose": "Shows a pause/wait screen and an intention prompt before opening chosen apps or sites. Also daily limits, scheduled blocks and a limit on how many times you open an app.",
+    "platforms": [
+      "ios",
+      "android",
+      "macos",
+      "windows"
+    ],
+    "costType": "free",
+    "costDetails": "Free and donation-supported, no subscription. The App Store shows optional tip in-app purchases.",
+    "openSource": false,
+    "accountRequired": "optional",
+    "accountNote": "Not needed for blocking. Optional sign-in (Apple ID or Google) only for social features.",
+    "dataCollected": "The core app collects no personal information, and blocking settings stay on your device. Usage analytics go to OpenPanel, which ScreenZen hosts itself (actions, device details, in-app choices, daily time and opens for blocked apps). It doesn't sell data or use ad networks; de-identified analytics may be shared with non-commercial academic researchers. Optional features collect more: sign-in (email, username, profile picture), friends (shared screen time, streaks), bug reports (diagnostics, plus a screen recording only if you attach one). App Store label: Data Not Linked to You.",
+    "permissions": [
+      "Android Accessibility service: reads app names and web addresses so it can block them. Not sent to ScreenZen unless you send a bug report or diagnostics."
+    ],
+    "accessibility": {
+      "developer": "The developer has not stated any accessibility features on the App Store.",
+      "ourCheck": null
+    },
+    "strictness": [
+      2
+    ],
+    "limitations": [
+      "The pause can be dismissed: it's a nudge, not a lock, unless you use the strict options.",
+      "Not open source.",
+      "Very laggy on our test phone (Redmi Note 13 5G)."
+    ],
+    "bestFor": "The Instagram or Reels habit where your thumb opens the app before your brain decides.",
+    "skipIf": "It lags on your phone too; use Digital Wellbeing app timers instead.",
+    "makeItStick": [
+      "Add only your 1–2 worst apps, so the pause stays meaningful.",
+      "Use the limit on daily opens, not just the pause."
+    ],
+    "deviceNotes": [
+      "Very laggy on our Redmi Note 13 5G, so we couldn't finish the in-app check. We'll ask testers if it lags on their phones."
+    ],
+    "guideId": null,
+    "problems": [
+      "instagram",
+      "youtube",
+      "everything"
+    ],
+    "sources": [
+      {
+        "label": "ScreenZen official site",
+        "type": "official",
+        "url": "https://screenzen.co/",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "ScreenZen privacy policy (updated 5 Nov 2026)",
+        "type": "official",
+        "url": "https://screenzen.co/privacy",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "ScreenZen on the App Store",
+        "type": "store",
+        "url": "https://apps.apple.com/app/screenzen-screen-time-control/id1541027222",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "Checked by us on a Redmi Note 13 5G: terms say an account is optional; app very laggy",
+        "type": "device",
+        "checked": "2026-11-11",
+        "screenshot": "v04-screenzen-terms-account-optional.png"
+      }
+    ],
+    "checked": "2026-11-11",
+    "verify": []
+  },
+  {
+    "id": "forest",
+    "name": "Forest",
+    "category": "focus",
+    "oneLiner": "A focus timer where a virtual tree grows while you stay off your phone.",
+    "purpose": "Focus timer: a virtual tree grows while you stay off your phone. Group sessions (\"Plant Together\"). Browser extension brings Deep Focus and the timer to desktop browsing.",
+    "platforms": [
+      "android",
+      "ios",
+      "ipados",
+      "chrome",
+      "firefox"
+    ],
+    "platformNotes": "Phone apps for Android and iPhone/iPad; browser extension for Chrome and Firefox.",
+    "costType": "freemium",
+    "costDetails": "Free: Focus Timer, with occasional ads (never during a focus session); you can watch optional 10-second ads after a session to double your coins. One-time Forest Pro is no longer sold; people who bought it before keep it.",
+    "paidTier": {
+      "name": "Forest Plus",
+      "price": "₹1,299/year (shown as ₹108.25/month billed yearly; \"Limited-Time Early Bird Offer\", 48% off ₹2,499)",
+      "adds": [
+        "Block distracting apps (custom app allow list)",
+        "Focus performance insights",
+        "Custom focus experience",
+        "Seasonal crystal trees",
+        "3× focus coins",
+        "Planting real trees",
+        "No ads"
+      ],
+      "trial": "7-day free trial, then it charges ₹1,299/year unless you cancel. Set a reminder before day 7."
+    },
+    "openSource": false,
+    "accountRequired": "optional",
+    "accountNote": "First launch shows \"Create an account to track your focus hours\"; tapping ✕ skips it and the app still works.",
+    "dataCollected": "Per Forest's FAQ, session data is stored with your account and not sold. The core timer works offline.",
+    "permissions": [
+      "Browser extension (Firefox Add-ons listing): display notifications, access browser tabs, access your data for all websites.",
+      "Phone app permissions: not listed on the official pages we checked."
+    ],
+    "accessibility": {
+      "developer": "Not stated by developer (App Store: \"The developer has not yet indicated which accessibility features this app supports.\")",
+      "ourCheck": null
+    },
+    "strictness": [
+      1,
+      2
+    ],
+    "limitations": [
+      "Phone-focused.",
+      "Easy to stop a session.",
+      "Ads in the free version.",
+      "Real-tree planting is Plus-only.",
+      "The free trial turns into a yearly charge unless cancelled."
+    ],
+    "bestFor": "Students motivated by streaks and visuals.",
+    "skipIf": "You need to block things on your laptop.",
+    "makeItStick": [
+      "Use Plant Together with a friend during study sessions.",
+      "If you start the Plus trial, set a reminder before day 7."
+    ],
+    "deviceNotes": [
+      "The in-app \"Free vs Plus\" screen (Android, India) showed the prices and benefits listed here."
+    ],
+    "guideId": null,
+    "problems": [
+      "everything"
+    ],
+    "sources": [
+      {
+        "label": "Forest official site and FAQ",
+        "type": "official",
+        "url": "https://forestapp.cc/#faq",
+        "checked": "2026-11-11",
+        "note": "Browser extension for Chrome and Firefox; Pro no longer sold; ads policy; session data not sold.",
+        "screenshot": "v07-forest-faq-browser-extension.png"
+      },
+      {
+        "label": "Checked by us on Android (India): Forest Plus price",
+        "type": "device",
+        "checked": "2026-11-11",
+        "screenshot": "v05a-forest-plus-price.png"
+      },
+      {
+        "label": "Checked by us on Android: Free vs Plus screen",
+        "type": "device",
+        "checked": "2026-11-11",
+        "screenshot": "v05b-forest-free-vs-plus.png"
+      },
+      {
+        "label": "Checked by us on Android: Plus benefits",
+        "type": "device",
+        "checked": "2026-11-11",
+        "screenshot": "v05c-forest-plus-benefits.png"
+      },
+      {
+        "label": "Checked by us on Android: 7-day trial terms",
+        "type": "device",
+        "checked": "2026-11-11",
+        "screenshot": "v05d-forest-plus-trial.png"
+      },
+      {
+        "label": "Checked by us on Android: account prompt can be skipped",
+        "type": "device",
+        "checked": "2026-11-11",
+        "screenshot": "v05e-forest-account-prompt.png"
+      },
+      {
+        "label": "Forest browser extension on Firefox Add-ons (v6.6.1, Mozilla Public License 2.0): permissions",
+        "type": "store",
+        "url": "https://addons.mozilla.org/en-US/firefox/addon/forest-stay-focused-be-present/",
+        "checked": "2026-11-12"
+      },
+      {
+        "label": "Forest on the App Store: accessibility section",
+        "type": "store",
+        "url": "https://apps.apple.com/us/app/forest-focus-for-productivity/id866450515",
+        "checked": "2026-11-12"
+      }
+    ],
+    "checked": "2026-11-11",
+    "verify": []
+  },
+  {
+    "id": "freedom",
+    "name": "Freedom",
+    "category": "focus",
+    "oneLiner": "One blocker for your phone and laptop. The useful parts are paid.",
+    "purpose": "Blocks sites, apps or the whole internet across devices. Scheduled and recurring sessions and Locked Mode on Premium.",
+    "platforms": [
+      "macos",
+      "windows",
+      "ios",
+      "android",
+      "chromeos"
+    ],
+    "platformNotes": "Chromebook: no app blocking. iOS and Android: no website exceptions.",
+    "costType": "freemium",
+    "costDetails": "Free plan: blocking, unlimited devices and custom blocklists, but Start Now sessions only, max 2 hours, no recurring or scheduled sessions, no Locked Mode.",
+    "paidTier": {
+      "name": "Freedom Premium",
+      "price": "$8.99/month, or $39.99/year (shown as $3.33/month), or Forever $99.50 one-time (discounted from $199). USD, before tax.",
+      "adds": [
+        "Scheduled and recurring sessions",
+        "Sessions longer than 2 hours",
+        "Locked Mode"
+      ],
+      "trial": "7-day free trial on the yearly plan."
+    },
+    "openSource": false,
+    "accountRequired": "yes",
+    "dataCollected": "Per its privacy policy: contact and billing details for your account; log data such as IP address and browser type; on Android it reads your list of installed apps but sends only the apps you choose to block. It says it does not track, store or transmit your app or website use, and does not sell or trade personal information. It uses Google Analytics, Microsoft Clarity (session replays and heatmaps) and the Meta Pixel for marketing.",
+    "permissions": [
+      "Android: Accessibility permission (required to block apps and websites).",
+      "Android: Device Admin (optional; stops Freedom being removed from the home screen, but not uninstalled from Settings)."
+    ],
+    "accessibility": {
+      "developer": "Not stated by developer (App Store: \"The developer has not yet indicated which accessibility features this app supports.\")",
+      "ourCheck": null
+    },
+    "strictness": [
+      2,
+      3
+    ],
+    "limitations": [
+      "The useful \"can't quit\" features are paid.",
+      "Account required."
+    ],
+    "bestFor": "Someone who really needs one blocker across phone and laptop and is willing to pay.",
+    "skipIf": "You want free only (that's 56% of our survey).",
+    "makeItStick": [
+      "If you pay, use Locked Mode on a recurring schedule for your study hours."
+    ],
+    "guideId": null,
+    "problems": [
+      "instagram",
+      "youtube",
+      "everything"
+    ],
+    "sources": [
+      {
+        "label": "Freedom pricing",
+        "type": "official",
+        "url": "https://freedom.to/pricing",
+        "checked": "2026-11-11",
+        "screenshot": "v09a-freedom-pricing-yearly.png"
+      },
+      {
+        "label": "Freedom Forever (one-time plan)",
+        "type": "official",
+        "url": "https://freedom.to/forever",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "Freedom Help: What's included in Free and Premium plans",
+        "type": "official",
+        "url": "https://support.freedom.to/en/articles/13764747-what-s-included-in-free-and-premium-plans",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "Freedom sign-up: account required",
+        "type": "official",
+        "url": "https://freedom.to/",
+        "checked": "2026-11-11",
+        "screenshot": "v10b-freedom-signup.png"
+      },
+      {
+        "label": "Freedom privacy policy",
+        "type": "official",
+        "url": "https://freedom.to/privacy",
+        "checked": "2026-11-12"
+      },
+      {
+        "label": "Freedom Help: How to install Freedom for Android (permissions)",
+        "type": "official",
+        "url": "https://support.freedom.to/en/articles/4523583-how-to-install-freedom-for-android",
+        "checked": "2026-11-12"
+      },
+      {
+        "label": "Freedom on the App Store: accessibility section",
+        "type": "store",
+        "url": "https://apps.apple.com/us/app/freedom-screen-time-control/id1269788228",
+        "checked": "2026-11-12"
+      }
+    ],
+    "checked": "2026-11-11",
+    "verify": []
+  },
+  {
+    "id": "leechblock-ng",
+    "name": "LeechBlock NG",
+    "category": "browser",
+    "oneLiner": "Free, open-source site blocker for study hours in Chrome, Brave, Edge or Firefox.",
+    "purpose": "Block or limit sites by schedule or time allowance. Up to 30 block sets, Lockdown, a delay countdown, a password or random code to change settings, and keyword and wildcard rules.",
+    "platforms": [
+      "chrome",
+      "brave",
+      "edge",
+      "firefox",
+      "firefox-android"
+    ],
+    "platformNotes": "Works in Chromium browsers such as Brave, and in Firefox for Android.",
+    "costType": "free-open-source",
+    "costDetails": "Completely free. No paid version.",
+    "openSource": true,
+    "licence": "Mozilla Public License 2.0",
+    "accountRequired": "no",
+    "dataCollected": "The developer states on the Chrome Web Store that it does not collect or use your data.",
+    "permissions": [
+      "Read your tabs",
+      "Browsing activity",
+      "Access to the sites you block (needed to block them)"
+    ],
+    "accessibility": {
+      "developer": "Not stated by developer",
+      "ourCheck": null
+    },
+    "strictness": [
+      2,
+      3
+    ],
+    "limitations": [
+      "Only works inside the browser where it's installed.",
+      "Can be switched off at chrome://extensions unless you turn on the advanced protection below."
+    ],
+    "bestFor": "Laptop study sessions and assignments.",
+    "skipIf": "Your distraction is mainly on your phone.",
+    "makeItStick": [
+      "Options → Show full options → Show advanced options → tick \"Prevent access to Extensions page at times when these sites are blocked\".",
+      "In the same section you can also block the browser's Settings page and LeechBlock's own options during blocked times, so you can't undo it mid-study.",
+      "Use Lockdown for a 2-hour study session."
+    ],
+    "deviceNotes": [
+      "We found the advanced \"Prevent access to Extensions page…\" setting in Chrome on our own laptop."
+    ],
+    "guideId": "g3",
+    "problems": [
+      "instagram",
+      "youtube",
+      "everything"
+    ],
+    "sources": [
+      {
+        "label": "LeechBlock NG on the Chrome Web Store (v1.8, updated 12 Oct 2026, about 100,000 users)",
+        "type": "store",
+        "url": "https://chromewebstore.google.com/detail/blaaajhemilngeeffpbfkdjjoefldkok",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "LeechBlock official site",
+        "type": "official",
+        "url": "https://www.proginosko.com/leechblock/",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "LeechBlock NG on Firefox Add-ons",
+        "type": "store",
+        "url": "https://addons.mozilla.org/firefox/addon/leechblock-ng/",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "LeechBlock NG source code on GitHub (MPL 2.0)",
+        "type": "official",
+        "url": "https://github.com/proginosko/LeechBlockNG",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "Checked by us in Chrome on Windows: advanced options",
+        "type": "device",
+        "checked": "2026-11-11",
+        "screenshot": "v11-leechblock-advanced-options.png"
+      },
+      {
+        "label": "LeechBlock official site, checked for an accessibility statement (none found)",
+        "type": "official",
+        "url": "https://www.proginosko.com/leechblock/",
+        "checked": "2026-11-12"
+      }
+    ],
+    "checked": "2026-11-11",
+    "verify": [
+      "setupMinutes",
+      "accessibility.ourCheck"
+    ]
+  },
+  {
+    "id": "unhook",
+    "name": "Unhook",
+    "category": "browser",
+    "oneLiner": "Hides YouTube Shorts, recommendations and the homepage feed.",
+    "purpose": "Hides YouTube distractions: homepage feed, recommendations sidebar, Shorts, end-screen wall and comments. Can turn off autoplay.",
+    "platforms": [
+      "chrome",
+      "edge",
+      "firefox",
+      "firefox-android"
+    ],
+    "platformNotes": "Firefox for Android works on m.youtube.com. Doesn't affect the YouTube phone app.",
+    "costType": "free",
+    "costDetails": "Free; donations welcome.",
+    "openSource": false,
+    "accountRequired": "no",
+    "dataCollected": "The developer states on the Chrome Web Store that it will not collect or use your data.",
+    "permissions": [
+      "Access your data for www.youtube.com and m.youtube.com only."
+    ],
+    "accessibility": {
+      "developer": "Not stated by developer",
+      "ourCheck": null
+    },
+    "strictness": [
+      1,
+      2
+    ],
+    "limitations": [
+      "YouTube only.",
+      "Doesn't affect the YouTube phone app.",
+      "YouTube layout changes can break features until the extension updates."
+    ],
+    "bestFor": "\"I open YouTube for one lecture and lose an hour.\"",
+    "skipIf": "You mostly watch YouTube in the phone app.",
+    "makeItStick": [
+      "Turn on Hide Shorts, Hide Homepage Feed and Hide Recommended together, plus Disable Autoplay."
+    ],
+    "guideId": "g4",
+    "problems": [
+      "youtube"
+    ],
+    "sources": [
+      {
+        "label": "Unhook on the Chrome Web Store (v1.6.9, updated 22 Mar 2026, about 1,000,000 users)",
+        "type": "store",
+        "url": "https://chromewebstore.google.com/detail/khncfooichmfjbepaaaebmommgaepoid",
+        "checked": "2026-11-11",
+        "screenshot": "v14a-unhook-store-listing.png"
+      },
+      {
+        "label": "Unhook Chrome Web Store privacy section",
+        "type": "store",
+        "url": "https://chromewebstore.google.com/detail/khncfooichmfjbepaaaebmommgaepoid",
+        "checked": "2026-11-11",
+        "screenshot": "v14b-unhook-store-privacy.png"
+      },
+      {
+        "label": "Unhook official site",
+        "type": "official",
+        "url": "https://unhook.app/",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "Unhook on Firefox Add-ons (v1.6.9, licence: All Rights Reserved): permissions",
+        "type": "store",
+        "url": "https://addons.mozilla.org/en-US/firefox/addon/youtube-recommended-videos/",
+        "checked": "2026-11-12"
+      },
+      {
+        "label": "Unhook official site, checked for an accessibility statement (none found)",
+        "type": "official",
+        "url": "https://unhook.app/",
+        "checked": "2026-11-12"
+      }
+    ],
+    "checked": "2026-11-11",
+    "verify": [
+      "setupMinutes",
+      "accessibility.ourCheck"
+    ]
+  },
+  {
+    "id": "cold-turkey",
+    "name": "Cold Turkey Blocker",
+    "category": "browser",
+    "oneLiner": "A strict Windows/Mac blocker that's hard to undo once locked.",
+    "purpose": "Strict desktop blocker for websites (Free) and apps or games, schedules and locks (Pro). Locks are hard to bypass.",
+    "platforms": [
+      "windows",
+      "macos"
+    ],
+    "platformNotes": "Windows and macOS only. No Linux, ChromeOS, Android or iOS.",
+    "costType": "freemium",
+    "costDetails": "Free: block websites, exceptions, timed blocks and statistics.",
+    "paidTier": {
+      "name": "Cold Turkey Blocker Pro",
+      "price": "₹2,499 one-time, including GST (₹2,117.80 + ₹381.20 GST), lifetime licence. Students can request 20% off.",
+      "adds": [
+        "App and game blocking",
+        "Scheduled blocks",
+        "All locking features",
+        "Breaks and allowances"
+      ],
+      "trial": "7-day Pro trial from inside the app; 30-day refund."
+    },
+    "openSource": false,
+    "accountRequired": "no",
+    "dataCollected": "Per its privacy policy: your email address and purchase/licence records when you buy; security logs that may include your IP address (kept up to 2 months); the app may contact its server to check for updates; the block page sends your software version and purchase status. Extension usage data is used to calculate breaks and is never sent off your device. It says it does not collect your software settings, web history or search history.",
+    "permissions": [
+      "Browser extension: site access on all sites and access in private/InPrivate windows (required to block websites).",
+      "Optional: access to file URLs, only if you turned that on in the app.",
+      "The browser extension only works together with the desktop app."
+    ],
+    "accessibility": {
+      "developer": "Not stated by developer",
+      "ourCheck": null
+    },
+    "strictness": [
+      3
+    ],
+    "limitations": [
+      "Strict locks can trap you if you set them carelessly.",
+      "Desktop only.",
+      "The price isn't printed on the pricing page; we found it on the checkout page."
+    ],
+    "bestFor": "Students who want something hard to bypass (19% of our survey).",
+    "skipIf": "You need it on your phone, or you only want a gentle nudge.",
+    "makeItStick": [
+      "Start with a short timed block before trying a long lock."
+    ],
+    "guideId": null,
+    "problems": [
+      "youtube",
+      "everything"
+    ],
+    "sources": [
+      {
+        "label": "Cold Turkey pricing page",
+        "type": "official",
+        "url": "https://getcoldturkey.com/pricing/",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "Cold Turkey checkout page (Pro price in ₹ incl. GST)",
+        "type": "official",
+        "url": "https://getcoldturkey.com/pricing/",
+        "checked": "2026-11-11",
+        "screenshot": "v12-coldturkey-checkout.png",
+        "note": "Reached via Purchase on the pricing page."
+      },
+      {
+        "label": "Cold Turkey privacy policy",
+        "type": "official",
+        "url": "https://getcoldturkey.com/privacy/",
+        "checked": "2026-11-12"
+      },
+      {
+        "label": "Cold Turkey user guide (install, product key; no account or accessibility statement)",
+        "type": "official",
+        "url": "https://getcoldturkey.com/support/user-guide",
+        "checked": "2026-11-12"
+      },
+      {
+        "label": "Cold Turkey Help: Install Edge extension (permissions)",
+        "type": "official",
+        "url": "https://getcoldturkey.com/support/extensions/edge",
+        "checked": "2026-11-12"
+      }
+    ],
+    "checked": "2026-11-11",
+    "verify": [],
+    "accountNote": "No account or sign-in: you install the free app, and Pro is unlocked by pasting a product key. Cold Turkey stores your email address when you buy Pro."
+  },
+  {
+    "id": "instagram-time-tools",
+    "name": "Instagram's built-in time tools",
+    "category": "notifications-bedtime",
+    "oneLiner": "Instagram's own daily limit reminder and Sleep mode.",
+    "purpose": "Daily limit reminder, break reminders, Sleep mode (formerly Quiet mode: pauses Instagram notifications during set hours, shows a moon on your status and auto-replies to DMs) and notification controls.",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "platformNotes": "Inside the Instagram app. Instagram's help centre says the daily limit isn't available on computers.",
+    "costType": "built-in",
+    "costDetails": "Part of the Instagram app. No cost.",
+    "openSource": false,
+    "accountRequired": "yes",
+    "accountNote": "Uses the Instagram account you already have.",
+    "dataCollected": "The time tools are part of the Instagram app, so Instagram's own data practices apply. Its Google Play Data safety label says it may collect personal info, app activity (including installed apps and in-app searches), approximate location, device IDs, web browsing history and more, and may share some data, including device IDs for advertising. Data is sent over a secure connection, and you can request deletion.",
+    "permissions": [],
+    "accessibility": {
+      "developer": "Not stated by developer (App Store: \"The developer has not yet indicated which accessibility features this app supports.\")",
+      "ourCheck": null
+    },
+    "strictness": [
+      1
+    ],
+    "limitations": [
+      "The daily limit is a reminder, not a block: Instagram reminds you to close the app.",
+      "Reminders are easy to dismiss. Pair it with a Digital Wellbeing app timer for a hard daily stop.",
+      "Meta moves these menus often."
+    ],
+    "bestFor": "Anyone distracted by Instagram (88% of our survey).",
+    "skipIf": "You need Instagram to actually stop; use a Digital Wellbeing app timer.",
+    "makeItStick": [
+      "Pair the daily limit with a Digital Wellbeing app timer (Guide 1) for a hard stop.",
+      "Turn on Sleep mode for every night, not just weekdays."
+    ],
+    "deviceNotes": [
+      "Path in our app (Android): Profile → ☰ Settings and activity → Time management → Daily limit and Sleep mode.",
+      "Daily limit options on our phone: 15 min, 30 min, 45 min, 1 hour, 2 hours, Off.",
+      "Sleep mode: toggle, start time, end time, choose days, Save. The screen says notifications are muted and people will see you're in sleep mode.",
+      "Instagram's help centre describes an older path via Your activity → Time spent."
+    ],
+    "guideId": "g2",
+    "problems": [
+      "instagram",
+      "notifications",
+      "late-night"
+    ],
+    "sources": [
+      {
+        "label": "Instagram Help Centre: Set a daily time limit on Instagram",
+        "type": "official",
+        "url": "https://help.instagram.com/2049425491975359",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "Instagram Help Centre: Turn sleep mode on or off",
+        "type": "official",
+        "url": "https://help.instagram.com/688407339404755/",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "Checked by us in the Instagram app on Android: Daily limit",
+        "type": "device",
+        "checked": "2026-11-11",
+        "screenshot": "v03a-instagram-daily-limit.png"
+      },
+      {
+        "label": "Checked by us in the Instagram app on Android: Sleep mode",
+        "type": "device",
+        "checked": "2026-11-11",
+        "screenshot": "v03b-instagram-sleep-mode.png"
+      },
+      {
+        "label": "Instagram on Google Play: Data safety",
+        "type": "store",
+        "url": "https://play.google.com/store/apps/datasafety?id=com.instagram.android",
+        "checked": "2026-11-12"
+      },
+      {
+        "label": "Instagram on the App Store: accessibility section",
+        "type": "store",
+        "url": "https://apps.apple.com/us/app/instagram/id389801252",
+        "checked": "2026-11-12"
+      }
+    ],
+    "checked": "2026-11-11",
+    "verify": [
+      "setupMinutes",
+      "accessibility.ourCheck"
+    ]
+  },
+  {
+    "id": "bitwarden",
+    "name": "Bitwarden",
+    "category": "privacy",
+    "oneLiner": "Open-source password manager. The free plan covers what students need.",
+    "purpose": "Password manager: unique strong passwords, autofill and sync across devices.",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux",
+      "android",
+      "ios",
+      "web",
+      "chrome",
+      "edge",
+      "firefox",
+      "safari",
+      "brave",
+      "opera"
+    ],
+    "platformNotes": "Browser extensions also for DuckDuckGo, Vivaldi and Tor. Also a command-line tool, a separate free Bitwarden Authenticator app and an F-Droid build.",
+    "costType": "freemium",
+    "costDetails": "Free plan: unlimited items, sync across devices and two-step login. That covers most students' needs, so we recommend the free plan.",
+    "paidTier": {
+      "name": "Bitwarden Premium",
+      "price": "$19.80/year (shown as $1.65/month billed yearly). USD, taxes extra.",
+      "adds": [
+        "Integrated authenticator (TOTP codes)",
+        "5 GB file attachments",
+        "Emergency access",
+        "Security and vault health reports"
+      ]
+    },
+    "openSource": true,
+    "licence": "GNU GPL v3.0 by default; a small part (only the bitwarden_license folder) is under the Bitwarden License v1.0.",
+    "accountRequired": "yes",
+    "accountNote": "You create a master password. If you forget it, Bitwarden can't recover it.",
+    "dataCollected": "Your vault is encrypted on your device (AES-256) before it is sent, and Bitwarden says it cannot access vault data. It collects account details (name, email, contact info), payment details for paid plans, and uses Google Analytics on its website. It says it does not sell personal information.",
+    "permissions": [
+      "Browser extension (Firefox Add-ons listing), required: read and write the clipboard, show notifications, access browser tabs, access browser activity during navigation, access your data for all websites (needed for autofill).",
+      "Optional: exchange messages with other programs, read and modify privacy settings."
+    ],
+    "accessibility": {
+      "developer": "Bitwarden says it follows WCAG AA guidelines, aligns where possible with native accessibility features on mobile, desktop and browser, and that its font, text and icon sizes meet or exceed WCAG minimums, with text scaling to 200%.",
+      "ourCheck": null
+    },
+    "strictness": [
+      1
+    ],
+    "limitations": [
+      "Initial setup takes some effort.",
+      "Forget your master password and Bitwarden can't recover it.",
+      "The free plan has no built-in authenticator (TOTP) codes."
+    ],
+    "bestFor": "Anyone who reuses passwords.",
+    "skipIf": "You already use a password manager you trust.",
+    "makeItStick": [
+      "After a breach check on Have I Been Pwned, change those passwords first and save the new ones in Bitwarden."
+    ],
+    "guideId": null,
+    "problems": [
+      "privacy"
+    ],
+    "sources": [
+      {
+        "label": "Bitwarden downloads (all platforms)",
+        "type": "official",
+        "url": "https://bitwarden.com/download/",
+        "checked": "2026-11-11",
+        "screenshot": "v13a-bitwarden-overview.png"
+      },
+      {
+        "label": "Bitwarden pricing",
+        "type": "official",
+        "url": "https://bitwarden.com/pricing/",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "Bitwarden Help: Password Manager plans",
+        "type": "official",
+        "url": "https://bitwarden.com/help/password-manager-plans/",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "Bitwarden licence file on GitHub (GPL v3.0 + Bitwarden License)",
+        "type": "official",
+        "url": "https://github.com/bitwarden/clients/blob/main/LICENSE.txt",
+        "checked": "2026-11-12"
+      },
+      {
+        "label": "Bitwarden privacy policy",
+        "type": "official",
+        "url": "https://bitwarden.com/privacy/",
+        "checked": "2026-11-12"
+      },
+      {
+        "label": "Bitwarden extension on Firefox Add-ons: permissions",
+        "type": "store",
+        "url": "https://addons.mozilla.org/en-US/firefox/addon/bitwarden-password-manager/",
+        "checked": "2026-11-12"
+      },
+      {
+        "label": "Accessibility on Bitwarden",
+        "type": "official",
+        "url": "https://bitwarden.com/resources/accessibility-on-bitwarden/",
+        "checked": "2026-11-12"
+      }
+    ],
+    "checked": "2026-11-11",
+    "verify": []
+  },
+  {
+    "id": "google-checkups",
+    "name": "Google Security Checkup & Privacy Checkup",
+    "category": "privacy",
+    "oneLiner": "Google's step-by-step review of who can get into your account and what it saves.",
+    "purpose": "Security Checkup: review sign-in devices, recent security events, third-party access and 2-Step Verification. Privacy Checkup: activity controls, auto-delete and ad personalisation.",
+    "platforms": [
+      "web",
+      "android"
+    ],
+    "platformNotes": "Any browser, or on Android: Settings → Google.",
+    "costType": "built-in",
+    "costDetails": "Free; part of your Google account.",
+    "openSource": false,
+    "accountRequired": "yes",
+    "accountNote": "Needs the Google account you already have.",
+    "dataCollected": "These are settings pages for your own Google account; they don't install anything.",
+    "permissions": [],
+    "accessibility": {
+      "developer": "Not stated by developer",
+      "ourCheck": null
+    },
+    "strictness": [
+      1
+    ],
+    "limitations": [
+      "Covers your Google account only."
+    ],
+    "bestFor": "Everyone with an Android phone (88% of our survey).",
+    "skipIf": "You don't use a Google account.",
+    "makeItStick": [
+      "Turn on 2-Step Verification and set activity auto-delete, so the checkup keeps working after you close it."
+    ],
+    "guideId": "g5",
+    "problems": [
+      "privacy"
+    ],
+    "sources": [
+      {
+        "label": "Google Security Checkup",
+        "type": "official",
+        "url": "https://myaccount.google.com/security-checkup",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "Google Privacy Checkup",
+        "type": "official",
+        "url": "https://myaccount.google.com/privacycheckup",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "Google Safety Center",
+        "type": "official",
+        "url": "https://safety.google/",
+        "checked": "2026-11-11"
+      },
+      {
+        "label": "Google Safety Center, checked for an accessibility statement about the checkups (none found)",
+        "type": "official",
+        "url": "https://safety.google/",
+        "checked": "2026-11-12"
+      }
+    ],
+    "checked": "2026-11-11",
+    "verify": [
+      "setupMinutes",
+      "accessibility.ourCheck"
+    ]
+  },
+  {
+    "id": "hibp",
+    "name": "Have I Been Pwned",
+    "category": "privacy",
+    "oneLiner": "Check if your email showed up in a known data breach.",
+    "purpose": "Check whether your email appeared in known data breaches, sign up for free \"Notify me\" alerts for future breaches, and check passwords with Pwned Passwords.",
+    "platforms": [
+      "web"
+    ],
+    "costType": "free",
+    "costDetails": "Free; donations welcome.",
+    "openSource": false,
+    "accountRequired": "no",
+    "accountNote": "The email check needs no account. Notify me needs your email and a verification link.",
+    "dataCollected": "Per its FAQs: searches are not logged, but the site uses Google Analytics, Application Insights performance monitoring and error diagnostics. Notify me stores only your email address, the date you subscribed and a random verification token.",
+    "permissions": [],
+    "accessibility": {
+      "developer": "Not stated by developer",
+      "ourCheck": null
+    },
+    "strictness": [
+      1
+    ],
+    "limitations": [
+      "Only covers known breaches.",
+      "It tells you what leaked; you still have to act (change passwords)."
+    ],
+    "bestFor": "A quick check of whether your passwords need changing.",
+    "skipIf": "Never; it takes two minutes.",
+    "makeItStick": [
+      "Turn on Notify me so you hear about future breaches."
+    ],
+    "deviceNotes": [
+      "Our test email check worked without an account (0 breaches). Notify me sent a verification email."
+    ],
+    "guideId": "g5",
+    "problems": [
+      "privacy"
+    ],
+    "sources": [
+      {
+        "label": "Have I Been Pwned",
+        "type": "official",
+        "url": "https://haveibeenpwned.com/",
+        "checked": "2026-11-11",
+        "screenshot": "v15a-hibp-check-no-account.png"
+      },
+      {
+        "label": "Have I Been Pwned: Notify me",
+        "type": "official",
+        "url": "https://haveibeenpwned.com/NotifyMe",
+        "checked": "2026-11-11",
+        "screenshot": "v15b-hibp-notify-signup.png"
+      },
+      {
+        "label": "Have I Been Pwned FAQs (data handling)",
+        "type": "official",
+        "url": "https://haveibeenpwned.com/FAQs",
+        "checked": "2026-11-12"
+      },
+      {
+        "label": "Have I Been Pwned About page: mentions the service's \"open source components\" but no licence for the site as a whole; no accessibility statement",
+        "type": "official",
+        "url": "https://haveibeenpwned.com/About",
+        "checked": "2026-11-12"
+      }
+    ],
+    "checked": "2026-11-11",
+    "verify": [
+      "setupMinutes",
+      "accessibility.ourCheck"
+    ]
+  }
+]

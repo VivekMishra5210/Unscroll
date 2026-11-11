@@ -1,0 +1,10 @@
+---
+// Cost label: colour + icon + text (never colour alone).
+import Icon from './Icon.astro';
+import { COST } from '../lib/labels';
+interface Props { type: keyof typeof COST }
+const c = COST[Astro.props.type];
+---
+<span class={`inline-flex items-center gap-1 rounded-full border border-current px-2.5 py-0.5 text-sm font-semibold ${c.cls}`}>
+  <Icon name={c.icon} class="size-4" />{c.label}
+</span>

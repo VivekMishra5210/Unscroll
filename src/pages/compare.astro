@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CostBadge from '../components/CostBadge.astro';
+import ComparePicker from '../components/ComparePicker';
+import { getTools, getCategories } from '../lib/data';
+import { criteria } from '../lib/comparison';
+import { COST } from '../lib/labels';
+import survey from '../../data/survey-summary.json';
+
+const tools = await getTools();
+const categories = await getCategories();
+const all = criteria(categories);
+const cols = all.filter((c) => c.short);
+const pickRows = all.filter((c) => !['mainLimitation', 'checked', 'category'].includes(c.key))
+  .map((c) => ({ label: c.label, values: Object.fromEntries(tools.map((t) => [t.id, c.value(t)])) }));
+const paid = tools.filter((t) => t.paidTier);
+const pay = (v: string) => survey.questions.find((q) => q.id === 'pay')!.options.find((o) => o.value === v);
+const sortValue = (key: string, t: (typeof tools)[number]) =>
+  key === 'cost' ? String(Object.keys(COST).indexOf(t.costType)) : key === 'strictness' ? String(Math.max(...t.strictness)) : '';
+---
+<Base title="Compare tools" description="All 12 tools side by side: cost, platforms, account, privacy, strictness and limitations.">
+  <h1 class="text-4xl font-bold">Compare tools</h1>
+  <p class="mt-3 max-w-[70ch]">All 12 tools against the same criteria. Pick up to 3 to see the differences side by side, or download the full table.</p>
+  <p class="mt-4 flex flex-wrap gap-3 print:hidden">
+    <a href="/downloads/comparison.csv" download class="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 font-semibold"><Icon name="download" />Download comparison (CSV)</a>
+    <button type="button" id="print" class="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 font-semibold"><Icon name="printer" />Print view</button>
+  </p>
+
+  <section aria-labelledby="legend" class="mt-8">
+    <h2 id="legend" class="text-2xl font-bold">What the cost labels mean</h2>
+    <dl class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {Object.entries(COST).map(([k, v]) => (
+        <div class="rounded-lg border border-border bg-surface p-3">
+          <dt><CostBadge type={k as keyof typeof COST} /></dt>
+          <dd class="mt-1 text-base">{v.meaning}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-3 text-base">Our rule: if a feature you'd expect (scheduling, locking, blocking several apps) needs payment, the tool is <strong>Freemium</strong>, never Free.</p>
+  </section>
+
+  <section aria-labelledby="pick" class="mt-12 print:hidden">
+    <h2 id="pick" class="text-2xl font-bold">Compare up to 3</h2>
+    <div class="mt-3"><ComparePicker client:visible tools={tools.map((t) => ({ id: t.id, name: t.name }))} rows={pickRows} /></div>
+    <noscript><p>The side-by-side picker needs JavaScript. The full table below works without it.</p></noscript>
+  </section>
+
+  <section aria-labelledby="table" class="mt-12">
+    <h2 id="table" class="text-2xl font-bold">Full comparison</h2>
+    <div class="mt-3 flex flex-wrap items-center gap-2 print:hidden" role="group" aria-label="Show cost types" id="chips" hidden>
+      <span class="font-semibold mr-1">Show:</span>
+      {Object.entries(COST).filter(([k]) => tools.some((t) => t.costType === k)).map(([k, v]) => (
+        <button type="button" data-cost={k} aria-pressed="true" class="chip inline-flex min-h-11 sm:min-h-9 items-center gap-1 rounded-full border border-border px-3 font-semibold">
+          <Icon name="check" class="size-4 chip-on" />{v.label}
+        </button>
+      ))}
+    </div>
+    <p id="table-count" class="mt-2 text-base" aria-live="polite"></p>
+
+    {/* Desktop: table with sticky header and first column. */}
+    <div class="table-wrap mt-3 hidden md:block overflow-auto max-h-[80vh] rounded-xl border border-border" tabindex="0" role="region" aria-label="Comparison table, scrollable">
+      <table id="cmp" class="w-full min-w-[64rem] text-left text-base">
+        <caption class="sr-only">Comparison of all {tools.length} tools. Column headers are buttons that sort the table.</caption>
+        <thead class="sticky top-0 z-10 bg-surface">
+          <tr>
+            <th scope="col" class="sticky left-0 z-20 bg-surface p-3" aria-sort="none"><button type="button" class="sort font-bold" data-col="0">Tool</button></th>
+            {cols.map((c, i) => <th scope="col" class="p-3" aria-sort="none"><button type="button" class="sort font-bold text-left" data-col={i + 1}>{c.label}</button></th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {tools.map((t) => (
+            <tr class="border-t border-border align-top" data-cost={t.costType}>
+              <th scope="row" class="sticky left-0 bg-bg p-3"><a href={`/tools/${t.id}`}>{t.name}</a></th>
+              {cols.map((c) => (
+                <td class="p-3" data-sort={sortValue(c.key, t) || undefined}>
+                  {c.key === 'cost' ? <CostBadge type={t.costType} /> : c.value(t)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    {/* Mobile: stacked cards, no sideways scrolling. */}
+    <ul class="mt-3 grid gap-4 md:hidden">
+      {tools.map((t) => (
+        <li class="cmp-card rounded-xl border border-border bg-surface p-4" data-cost={t.costType}>
+          <h3 class="text-lg font-bold"><a href={`/tools/${t.id}`}>{t.name}</a></h3>
+          <dl class="mt-2 grid grid-cols-[8rem_1fr] gap-x-3 gap-y-1 text-base">
+            {cols.map((c) => <><dt class="font-semibold">{c.label}</dt><dd>{c.key === 'cost' ? <CostBadge type={t.costType} /> : c.value(t)}</dd></>)}
+          </dl>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="price" class="mt-12">
+    <h2 id="price" class="text-2xl font-bold">Price reality check</h2>
+    <p class="mt-3 max-w-[70ch]">Every paid upgrade we found costs far more than what students told us they'd pay: {pay('Yes, under ₹100 one-time')?.pct}% said "under ₹100 one-time", and nobody chose a monthly subscription. So every recommendation here starts with a free path.</p>
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full text-left text-base">
+        <caption class="sr-only">Paid options and their prices</caption>
+        <thead><tr class="border-b border-border"><th scope="col" class="py-2 pr-4">Paid option</th><th scope="col" class="py-2">Price as checked</th></tr></thead>
+        <tbody>
+          {paid.map((t) => (
+            <tr class="border-b border-border align-top">
+              <th scope="row" class="py-2 pr-4 font-normal"><a href={`/tools/${t.id}`}>{t.paidTier!.name}</a></th>
+              <td class="py-2">{t.paidTier!.price}{t.paidTier!.trial && <span class="block text-muted">{t.paidTier!.trial}</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .chip[aria-pressed='false'] { text-decoration: line-through; }
+  .chip[aria-pressed='false'] .chip-on { visibility: hidden; }
+  @media print {
+    .table-wrap { display: block !important; max-height: none; overflow: visible; }
+    .cmp-card { display: none; }
+    table { min-width: 0 !important; font-size: 10pt; }
+    thead { position: static !important; }
+  }
+</style>
+
+<script>
+  function setup() {
+    const table = document.querySelector<HTMLTableElement>('#cmp');
+    if (!table) return;
+    document.querySelector('#print')?.addEventListener('click', () => window.print());
+
+    // Sort: click a header button; toggles ascending/descending.
+    const tbody = table.tBodies[0];
+    table.querySelectorAll<HTMLButtonElement>('button.sort').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const col = Number(btn.dataset.col);
+        const th = btn.closest('th')!;
+        const dir = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+        table.querySelectorAll('th[aria-sort]').forEach((h) => h.setAttribute('aria-sort', 'none'));
+        th.setAttribute('aria-sort', dir);
+        const key = (r: HTMLTableRowElement) => { const c = r.cells[col]; return c.dataset.sort ?? c.textContent!.trim(); };
+        const rows = [...tbody.rows].sort((a, b) => key(a).localeCompare(key(b), 'en', { numeric: true }) * (dir === 'ascending' ? 1 : -1));
+        tbody.append(...rows);
+      });
+    });
+
+    // Cost filter chips: hide rows and mobile cards whose cost type is switched off.
+    const chips = document.querySelector<HTMLElement>('#chips')!;
+    const count = document.querySelector('#table-count')!;
+    const items = [...document.querySelectorAll<HTMLElement>('#cmp tbody tr, .cmp-card')];
+    const update = () => {
+      const on = [...chips.querySelectorAll<HTMLButtonElement>('.chip[aria-pressed="true"]')].map((c) => c.dataset.cost);
+      items.forEach((el) => (el.hidden = !on.includes(el.dataset.cost)));
+      const shown = tbody.querySelectorAll('tr:not([hidden])').length;
+      count.textContent = `Showing ${shown} of ${tbody.rows.length} tools`;
+    };
+    chips.querySelectorAll<HTMLButtonElement>('.chip').forEach((chip) =>
+      chip.addEventListener('click', () => { chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true')); update(); }));
+    chips.hidden = false;
+    update();
+  }
+  document.addEventListener('astro:page-load', setup);
+</script>

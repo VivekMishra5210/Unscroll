@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import CostBadge from '../../components/CostBadge.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
+import Unverified from '../../components/Unverified.astro';
+import { getTools, getCategories } from '../../lib/data';
+import { COST, ACCOUNT, SOURCE_TYPE, GUIDES, formatDate, lastChecked, platformsText, strictnessText, isUnverified } from '../../lib/labels';
+import type { Tool } from '../../lib/types';
+
+export async function getStaticPaths() {
+  return (await getTools()).map((tool) => ({ params: { id: tool.id }, props: { tool } }));
+}
+const { tool: t } = Astro.props as { tool: Tool };
+const category = (await getCategories()).find((c) => c.id === t.category)!;
+const guideIndex = GUIDES.findIndex((g) => g.id === t.guideId);
+const guide = GUIDES[guideIndex];
+const officialLinks = t.sources.filter((s) => s.url && (s.type === 'official' || s.type === 'store'))
+  .filter((s, i, all) => all.findIndex((x) => x.url === s.url) === i);
+const deviceSources = t.sources.filter((s) => s.type === 'device');
+---
+<Base title={t.name} description={t.oneLiner}>
+  <p class="text-sm"><a href="/tools">All tools</a> <span aria-hidden="true">/</span> {category.name}</p>
+  <h1 class="mt-2 text-4xl font-bold">{t.name}</h1>
+  <p class="mt-3 text-xl max-w-[60ch]">{t.oneLiner}</p>
+  <div class="mt-4 flex flex-wrap items-center gap-3">
+    <CostBadge type={t.costType} />
+    <span class="text-sm text-muted">Last checked <time datetime={lastChecked(t)}>{formatDate(lastChecked(t))}</time></span>
+    <a href={`/compare?pick=${t.id}`} class="inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 font-semibold"><Icon name="columns-3" class="size-4" />Compare with…</a>
+  </div>
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-3">
+    <section aria-labelledby="best" class="rounded-xl border border-border bg-surface p-5">
+      <h2 id="best" class="flex items-center gap-2 text-xl font-bold"><Icon name="thumbs-up" class="text-free" />Best for</h2>
+      <p class="mt-2">{t.bestFor}</p>
+    </section>
+    <section aria-labelledby="skip" class="rounded-xl border border-border bg-surface p-5">
+      <h2 id="skip" class="flex items-center gap-2 text-xl font-bold"><Icon name="circle-slash" class="text-paid" />Skip if</h2>
+      <p class="mt-2">{t.skipIf}</p>
+    </section>
+    <section aria-labelledby="stick" class="rounded-xl border border-border bg-surface p-5">
+      <h2 id="stick" class="flex items-center gap-2 text-xl font-bold"><Icon name="pin" class="text-accent" />Make it stick</h2>
+      <ul class="mt-2 list-disc pl-5 space-y-1">{t.makeItStick.map((m) => <li>{m}</li>)}</ul>
+    </section>
+  </div>
+
+  {guide && (
+    <p class="mt-6 rounded-xl border-2 border-accent bg-surface p-4">
+      <strong>Guide {guideIndex + 1}:</strong> {guide.title}. <span class="text-muted">Coming soon: the student is writing and testing it.</span>
+    </p>
+  )}
+
+  <section aria-labelledby="facts" class="mt-10">
+    <h2 id="facts" class="text-2xl font-bold">The details</h2>
+    <dl class="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-[12rem_1fr] max-w-[80ch]">
+      <dt class="font-bold">What it does</dt><dd>{t.purpose}</dd>
+      <dt class="font-bold">Category</dt><dd>{category.name}</dd>
+      <dt class="font-bold">Works on</dt><dd>{platformsText(t.platforms)}{t.platformNotes && <p class="mt-1 text-muted">{t.platformNotes}</p>}</dd>
+      <dt class="font-bold">Cost</dt>
+      <dd>
+        <p><strong>{COST[t.costType].label}.</strong> {t.costDetails}</p>
+        {t.paidTier && (
+          <div class="mt-3 rounded-lg border border-freemium p-4">
+            <p class="font-bold">{t.paidTier.name}: {t.paidTier.price}</p>
+            <p class="mt-1">Only the paid version has:</p>
+            <ul class="mt-1 list-disc pl-5">{t.paidTier.adds.map((a) => <li>{a}</li>)}</ul>
+            {t.paidTier.trial && <p class="mt-2 flex gap-2"><Icon name="triangle-alert" class="text-freemium mt-1" /><span><strong>Trial:</strong> {t.paidTier.trial}</span></p>}
+          </div>
+        )}
+      </dd>
+      <dt class="font-bold">Open source</dt><dd>{t.openSource ? `Yes. ${t.licence}` : 'No'}</dd>
+      <dt class="font-bold">Account</dt><dd>{ACCOUNT[t.accountRequired]}.{t.accountNote && ` ${t.accountNote}`}</dd>
+      <dt class="font-bold">Data collected</dt><dd>{t.dataCollected}</dd>
+      <dt class="font-bold">Permissions</dt>
+      <dd>{t.permissions.length ? <ul class="list-disc pl-5">{t.permissions.map((p) => <li>{p}</li>)}</ul> : 'None needed (no app or extension to install).'}</dd>
+      <dt class="font-bold">Accessibility</dt>
+      <dd>
+        <p><strong>Developer:</strong> {t.accessibility.developer}</p>
+        <p class="mt-1"><strong>Our check:</strong> {t.accessibility.ourCheck ?? (isUnverified(t, 'accessibility') ? <Unverified what="we'll check this while writing the guide" /> : 'Not checked by us (no guide for this tool).')}</p>
+      </dd>
+      <dt class="font-bold">How strict</dt><dd>{strictnessText(t.strictness)}</dd>
+      {(t.setupMinutes || isUnverified(t, 'setupMinutes')) && (
+        <>
+          <dt class="font-bold">Setup time</dt>
+          <dd>{t.setupMinutes ? `About ${t.setupMinutes} minutes (timed by us)` : <Unverified what="we'll time this while writing the guide" />}</dd>
+        </>
+      )}
+    </dl>
+  </section>
+
+  <section aria-labelledby="limits" class="mt-10">
+    <h2 id="limits" class="text-2xl font-bold">Limitations</h2>
+    <ul class="mt-3 list-disc pl-5 space-y-1 max-w-[70ch]">{t.limitations.map((l) => <li>{l}</li>)}</ul>
+  </section>
+
+  {t.deviceNotes && (
+    <section aria-labelledby="ours" class="mt-10">
+      <h2 id="ours" class="text-2xl font-bold">What we saw on our own devices</h2>
+      <p class="mt-1 text-muted">{deviceSources[0]?.label.replace(/:.*$/, '') ?? 'Checked by us'}, {formatDate(deviceSources[0]?.checked ?? t.checked)}.</p>
+      <ul class="mt-3 list-disc pl-5 space-y-2 max-w-[70ch]">{t.deviceNotes.map((n) => <li>{n}</li>)}</ul>
+    </section>
+  )}
+
+  <section aria-labelledby="links" class="mt-10">
+    <h2 id="links" class="text-2xl font-bold">Official links</h2>
+    <ul class="mt-3 space-y-2">{officialLinks.map((s) => <li><ExternalLink href={s.url!}>{s.label}</ExternalLink></li>)}</ul>
+  </section>
+
+  <section aria-labelledby="sources" class="mt-10">
+    <h2 id="sources" class="text-2xl font-bold">Sources and dates checked</h2>
+    <div class="mt-3 overflow-x-auto">
+      <table class="w-full text-left text-base">
+        <caption class="sr-only">Sources for {t.name}</caption>
+        <thead><tr class="border-b border-border"><th scope="col" class="py-2 pr-4">Source</th><th scope="col" class="py-2 pr-4">Type</th><th scope="col" class="py-2">Checked</th></tr></thead>
+        <tbody>
+          {t.sources.map((s) => (
+            <tr class="border-b border-border align-top">
+              <td class="py-2 pr-4">{s.url ? <ExternalLink href={s.url} official={s.type !== 'third-party'}>{s.label}</ExternalLink> : s.label}{s.screenshot && <span class="block text-sm text-muted">Screenshot kept as evidence</span>}</td>
+              <td class="py-2 pr-4 whitespace-nowrap">{SOURCE_TYPE[s.type]}</td>
+              <td class="py-2 whitespace-nowrap"><time datetime={s.checked}>{formatDate(s.checked)}</time></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>

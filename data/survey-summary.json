@@ -1,0 +1,531 @@
+{
+  "n": 16,
+  "collected": "2026-11-11",
+  "method": "Anonymous Google Form (13 questions) shared in a class group. No names or emails collected. Timestamps removed; respondents labelled R01–R16.",
+  "cleaningNotes": [
+    "One open answer (R04) contained unsolicited promotional text for a third-party survey site. That text was removed; the rest of the answer was kept.",
+    "One respondent (R05) ticked both \"Password manager\" and \"None of these\". Kept as given."
+  ],
+  "questions": [
+    {
+      "id": "year",
+      "title": "Year of study",
+      "multi": false,
+      "options": [
+        {
+          "value": "3rd year",
+          "label": "3rd year",
+          "count": 10,
+          "pct": 63
+        },
+        {
+          "value": "2nd year",
+          "label": "2nd year",
+          "count": 3,
+          "pct": 19
+        },
+        {
+          "value": "4th year",
+          "label": "4th year",
+          "count": 2,
+          "pct": 13
+        },
+        {
+          "value": "Graduate",
+          "label": "Graduate",
+          "count": 1,
+          "pct": 6
+        }
+      ]
+    },
+    {
+      "id": "devices",
+      "title": "Devices used regularly",
+      "multi": true,
+      "options": [
+        {
+          "value": "Android phone",
+          "label": "Android",
+          "count": 14,
+          "pct": 88
+        },
+        {
+          "value": "Windows laptop",
+          "label": "Windows laptop",
+          "count": 11,
+          "pct": 69
+        },
+        {
+          "value": "Tablet",
+          "label": "Tablet",
+          "count": 3,
+          "pct": 19
+        },
+        {
+          "value": "iPhone",
+          "label": "iPhone",
+          "count": 2,
+          "pct": 13
+        },
+        {
+          "value": "MacBook",
+          "label": "MacBook",
+          "count": 2,
+          "pct": 13
+        }
+      ]
+    },
+    {
+      "id": "browser",
+      "title": "Main browser",
+      "multi": false,
+      "options": [
+        {
+          "value": "Chrome",
+          "label": "Chrome",
+          "count": 12,
+          "pct": 75
+        },
+        {
+          "value": "Brave",
+          "label": "Brave",
+          "count": 2,
+          "pct": 13
+        },
+        {
+          "value": "Safari",
+          "label": "Safari",
+          "count": 1,
+          "pct": 6
+        },
+        {
+          "value": "Edge",
+          "label": "Edge",
+          "count": 1,
+          "pct": 6
+        }
+      ]
+    },
+    {
+      "id": "hours",
+      "title": "Phone hours a day (not study)",
+      "multi": false,
+      "options": [
+        {
+          "value": "Less than 2",
+          "label": "<2h",
+          "count": 2,
+          "pct": 13
+        },
+        {
+          "value": "2–4",
+          "label": "2–4h",
+          "count": 4,
+          "pct": 25
+        },
+        {
+          "value": "4–6",
+          "label": "4–6h",
+          "count": 7,
+          "pct": 44
+        },
+        {
+          "value": "6–8",
+          "label": "6–8h",
+          "count": 1,
+          "pct": 6
+        },
+        {
+          "value": "More than 8",
+          "label": ">8h",
+          "count": 2,
+          "pct": 13
+        }
+      ]
+    },
+    {
+      "id": "distractions",
+      "title": "Top distractions (up to 3)",
+      "multi": true,
+      "options": [
+        {
+          "value": "Instagram",
+          "label": "Instagram",
+          "count": 14,
+          "pct": 88
+        },
+        {
+          "value": "YouTube",
+          "label": "YouTube",
+          "count": 7,
+          "pct": 44
+        },
+        {
+          "value": "Notifications in general",
+          "label": "Notifications",
+          "count": 5,
+          "pct": 31
+        },
+        {
+          "value": "Reels / Shorts",
+          "label": "Reels / Shorts",
+          "count": 5,
+          "pct": 31
+        },
+        {
+          "value": "WhatsApp",
+          "label": "WhatsApp",
+          "count": 4,
+          "pct": 25
+        },
+        {
+          "value": "Games",
+          "label": "Games",
+          "count": 3,
+          "pct": 19
+        },
+        {
+          "value": "Snapchat",
+          "label": "Snapchat",
+          "count": 2,
+          "pct": 13
+        },
+        {
+          "value": "Netflix / OTT apps",
+          "label": "Netflix/OTT",
+          "count": 2,
+          "pct": 13
+        },
+        {
+          "value": "Other",
+          "label": "Other",
+          "count": 1,
+          "pct": 6
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "title": "When distracted most",
+      "multi": true,
+      "options": [
+        {
+          "value": "Before sleeping",
+          "label": "Before sleeping",
+          "count": 10,
+          "pct": 63
+        },
+        {
+          "value": "While studying",
+          "label": "While studying",
+          "count": 9,
+          "pct": 56
+        },
+        {
+          "value": "While doing assignments on a laptop",
+          "label": "Laptop assignments",
+          "count": 4,
+          "pct": 25
+        },
+        {
+          "value": "During online classes",
+          "label": "Online classes",
+          "count": 3,
+          "pct": 19
+        },
+        {
+          "value": "Other",
+          "label": "Other",
+          "count": 1,
+          "pct": 6
+        }
+      ]
+    },
+    {
+      "id": "bed",
+      "title": "Phone in bed before sleep",
+      "multi": false,
+      "options": [
+        {
+          "value": "Every night",
+          "label": "Every night",
+          "count": 10,
+          "pct": 63
+        },
+        {
+          "value": "Most nights",
+          "label": "Most nights",
+          "count": 4,
+          "pct": 25
+        },
+        {
+          "value": "Sometimes",
+          "label": "Sometimes",
+          "count": 2,
+          "pct": 13
+        },
+        {
+          "value": "Rarely",
+          "label": "Rarely",
+          "count": 0,
+          "pct": 0
+        },
+        {
+          "value": "Never",
+          "label": "Never",
+          "count": 0,
+          "pct": 0
+        }
+      ]
+    },
+    {
+      "id": "toolsUsed",
+      "title": "Tools used before",
+      "multi": true,
+      "options": [
+        {
+          "value": "Digital Wellbeing / Screen Time",
+          "label": "Digital Wellbeing / Screen Time",
+          "count": 11,
+          "pct": 69
+        },
+        {
+          "value": "Focus or Do Not Disturb mode",
+          "label": "Focus / DND",
+          "count": 8,
+          "pct": 50
+        },
+        {
+          "value": "Password manager",
+          "label": "Password manager",
+          "count": 6,
+          "pct": 38
+        },
+        {
+          "value": "Website-blocker browser extension",
+          "label": "Website blocker",
+          "count": 5,
+          "pct": 31
+        },
+        {
+          "value": "Forest or a similar focus app",
+          "label": "Forest-type app",
+          "count": 3,
+          "pct": 19
+        },
+        {
+          "value": "None of these",
+          "label": "None",
+          "count": 2,
+          "pct": 13
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "title": "Willing to pay",
+      "multi": false,
+      "options": [
+        {
+          "value": "No, free only",
+          "label": "Free only",
+          "count": 9,
+          "pct": 56
+        },
+        {
+          "value": "Yes, under ₹100 one-time",
+          "label": "Under ₹100 one-time",
+          "count": 5,
+          "pct": 31
+        },
+        {
+          "value": "Not sure",
+          "label": "Not sure",
+          "count": 2,
+          "pct": 13
+        }
+      ]
+    },
+    {
+      "id": "matters",
+      "title": "What matters most (up to 3)",
+      "multi": true,
+      "options": [
+        {
+          "value": "Free",
+          "label": "Free",
+          "count": 10,
+          "pct": 63
+        },
+        {
+          "value": "Protects my privacy",
+          "label": "Privacy",
+          "count": 8,
+          "pct": 50
+        },
+        {
+          "value": "Easy to set up",
+          "label": "Easy setup",
+          "count": 8,
+          "pct": 50
+        },
+        {
+          "value": "Works on all my devices",
+          "label": "Works on all devices",
+          "count": 5,
+          "pct": 31
+        },
+        {
+          "value": "Doesn't need an account",
+          "label": "No account needed",
+          "count": 5,
+          "pct": 31
+        },
+        {
+          "value": "Looks good",
+          "label": "Looks good",
+          "count": 3,
+          "pct": 19
+        },
+        {
+          "value": "Hard to bypass",
+          "label": "Hard to bypass",
+          "count": 3,
+          "pct": 19
+        }
+      ]
+    },
+    {
+      "id": "worry",
+      "title": "Data-collection worry (1 = not worried, 5 = very)",
+      "multi": false,
+      "options": [
+        {
+          "value": "1",
+          "label": "1",
+          "count": 2,
+          "pct": 13
+        },
+        {
+          "value": "2",
+          "label": "2",
+          "count": 2,
+          "pct": 13
+        },
+        {
+          "value": "3",
+          "label": "3",
+          "count": 5,
+          "pct": 31
+        },
+        {
+          "value": "4",
+          "label": "4",
+          "count": 3,
+          "pct": 19
+        },
+        {
+          "value": "5",
+          "label": "5",
+          "count": 4,
+          "pct": 25
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "title": "Features used",
+      "multi": true,
+      "options": [
+        {
+          "value": "Dark mode",
+          "label": "Dark mode",
+          "count": 15,
+          "pct": 94
+        },
+        {
+          "value": "Voice typing",
+          "label": "Voice typing",
+          "count": 4,
+          "pct": 25
+        },
+        {
+          "value": "Screen reader",
+          "label": "Screen reader",
+          "count": 2,
+          "pct": 13
+        },
+        {
+          "value": "Larger text",
+          "label": "Larger text",
+          "count": 1,
+          "pct": 6
+        },
+        {
+          "value": "None",
+          "label": "None",
+          "count": 1,
+          "pct": 6
+        }
+      ]
+    }
+  ],
+  "derived": {
+    "anyLaptop": {
+      "count": 13,
+      "pct": 81
+    },
+    "chromium": {
+      "count": 15,
+      "pct": 94
+    },
+    "fourPlusHours": {
+      "count": 10,
+      "pct": 63
+    },
+    "bedEveryOrMostNights": {
+      "count": 14,
+      "pct": 88
+    },
+    "worried4or5": {
+      "count": 7,
+      "pct": 44
+    },
+    "worryMean": 3.3
+  },
+  "crossTab": {
+    "label": "Students who already use Digital Wellbeing / Screen Time and still spend 4+ hours a day on their phone",
+    "builtInUsers": 11,
+    "builtInUsersFourPlus": 8
+  },
+  "openAnswers": [
+    {
+      "respondent": "R02",
+      "text": "overuse ^-^"
+    },
+    {
+      "respondent": "R03",
+      "text": "overuse"
+    },
+    {
+      "respondent": "R04",
+      "text": "I often find it hard to balance my screen time with studying and other activities. [promotional third-party text removed]"
+    },
+    {
+      "respondent": "R08",
+      "text": "My biggest concern about technology is it draining my concentration energy and precious time."
+    },
+    {
+      "respondent": "R12",
+      "text": "Makes eyes weak and is very distracting"
+    },
+    {
+      "respondent": "R14",
+      "text": "Maybe the way algorithm and the way it has rewired my brain for constant dopamine hit"
+    },
+    {
+      "respondent": "R16",
+      "text": "Shorter attention span that might lead to poor social interactions"
+    }
+  ]
+}

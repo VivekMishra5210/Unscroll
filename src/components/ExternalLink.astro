@@ -1,0 +1,7 @@
+---
+// External link: meaningful text, an icon and hidden "(opens official site)". Never forces a new tab.
+import Icon from './Icon.astro';
+interface Props { href: string; official?: boolean; class?: string }
+const { href, official = true, class: cls } = Astro.props;
+---
+<a href={href} class={cls} rel="noopener"><slot /><Icon name="external-link" class="size-4 ml-1 align-[-2px]" /><span class="sr-only">{official ? ' (opens official site)' : ' (opens external site)'}</span></a>

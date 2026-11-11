@@ -1,0 +1,13 @@
+---
+// Inline Lucide icon. Decorative by default (aria-hidden); always pair with visible text or pass a label.
+import * as icons from 'lucide-static';
+
+interface Props { name: string; label?: string; class?: string }
+const { name, label, class: cls = 'size-5' } = Astro.props;
+const key = name.replace(/(^|-)(\w)/g, (_m: string, _p: string, c: string) => c.toUpperCase()) as keyof typeof icons;
+const svg = icons[key];
+if (typeof svg !== 'string') throw new Error(`Unknown Lucide icon: ${name}`);
+const attrs = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
+const html = svg.replace(/\sclass="lucide[^"]*"/, '').replace('<svg', `<svg class="${cls} inline-block shrink-0" ${attrs}`);
+---
+<Fragment set:html={html} />

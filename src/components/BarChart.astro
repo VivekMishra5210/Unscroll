@@ -1,0 +1,31 @@
+---
+// Accessible bar chart. Bars are HTML, not SVG text, so labels stay readable at 360px and with text zoom (WCAG 1.4.4/1.4.10).
+// Screen readers get one summary (role="img" + aria-label); the full data table is in <details> (works without JS).
+interface Props { title: string; n: number; options: { label: string; count: number; pct: number }[]; note?: string }
+const { title, n, options, note } = Astro.props;
+const max = Math.max(...options.map((o) => o.count), 1);
+const summary = `${title}, n = ${n}. ` + options.map((o) => `${o.label}: ${o.count} (${o.pct}%)`).join('; ');
+---
+<figure class="rounded-xl border border-border bg-surface p-4">
+  <figcaption class="font-display text-lg font-bold mb-3">{title}</figcaption>
+  <div role="img" aria-label={summary} class="grid grid-cols-[minmax(7rem,auto)_1fr] gap-x-3 gap-y-1.5 text-base">
+    {options.map((o) => (
+      <>
+        <span aria-hidden="true" class="text-right">{o.label}</span>
+        <span aria-hidden="true" class="flex items-center gap-2">
+          <span class="h-5 rounded bg-accent" style={`width:${Math.max((o.count / max) * 75, o.count ? 1 : 0)}%`}></span>
+          <span class="whitespace-nowrap">{o.count} ({o.pct}%)</span>
+        </span>
+      </>
+    ))}
+  </div>
+  {note && <p class="mt-2 text-sm text-muted">{note}</p>}
+  <details class="mt-3">
+    <summary class="cursor-pointer font-semibold text-accent">Show data table</summary>
+    <table class="mt-2 w-full text-left text-base">
+      <caption class="sr-only">{title}, n = {n}</caption>
+      <thead><tr><th scope="col" class="py-1">Answer</th><th scope="col" class="py-1">Count</th><th scope="col" class="py-1">% of {n}</th></tr></thead>
+      <tbody>{options.map((o) => <tr class="border-t border-border"><th scope="row" class="py-1 font-normal">{o.label}</th><td>{o.count}</td><td>{o.pct}%</td></tr>)}</tbody>
+    </table>
+  </details>
+</figure>
