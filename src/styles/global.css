@@ -14,7 +14,7 @@
   --accent: light-dark(#1f6f62, #6cc4b0);
   --on-accent: light-dark(#ffffff, #0f1724);
   --focus: light-dark(#1f6f62, #f2b64c);
-  --free: light-dark(#1f7a3d, #6fd08c);
+  --free: light-dark(#186a34, #6fd08c);
   --freemium: light-dark(#8a5a00, #f2b64c);
   --paid: light-dark(#b23a2a, #ff8a7a);
   --builtin: light-dark(#4a5668, #a9b8cc);
@@ -54,6 +54,56 @@
   /* Underlined so links never rely on colour alone (WCAG 1.4.1). Button-style links opt out with no-underline. */
   a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+}
+
+/* ---- Glass experiment (branch try-glass) ----
+   Vivid glows sit behind 70%-opaque frosted panels. All text lives on a panel (header, main, footer),
+   never directly on the glows. Worst case checked where both glows overlap: 5.27:1 dark, 4.95:1 light.
+   Re-check before raising glow strength or lowering panel opacity. */
+:root {
+  --glow-1: light-dark(rgb(95 191 168 / 0.55), rgb(108 196 176 / 0.55));
+  --glow-2: light-dark(rgb(242 166 90 / 0.45), rgb(224 122 95 / 0.40));
+  --glass: light-dark(rgb(255 253 248 / 0.70), rgb(18 26 42 / 0.70));
+  --glass-inner: light-dark(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.04));
+  --glass-edge: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.12));
+  --glass-shadow: light-dark(rgb(26 34 51 / 0.10), rgb(0 0 0 / 0.40));
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55rem 40rem at 0% 0%, var(--glow-1), transparent 65%),
+    radial-gradient(50rem 40rem at 100% 100%, var(--glow-2), transparent 65%);
+}
+.bg-surface, .glass {
+  background-color: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 10px 40px var(--glass-shadow), inset 0 1px 0 var(--glass-edge);
+}
+/* Cards inside a panel: lighter tint, no second blur (keeps scrolling smooth on budget phones). */
+.glass .bg-surface {
+  background-color: var(--glass-inner);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 4px 16px var(--glass-shadow), inset 0 1px 0 var(--glass-edge);
+}
+.bg-surface.border-border, .glass.border-border { border-color: var(--glass-edge); }
+/* Solid panels when blur isn't supported, when the user asks for less transparency, and in print. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bg-surface, .glass { background-color: var(--surface); }
+  body::before { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .bg-surface, .glass { background-color: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  body::before { display: none; }
+}
+@media print {
+  .bg-surface, .glass { background-color: #fff; backdrop-filter: none; box-shadow: none; }
+  body::before { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

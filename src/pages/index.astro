@@ -17,7 +17,7 @@ const stats = [
 ];
 ---
 <Base title={SITE.name} description={`${SITE.tagline} A student-made guide to screen-time, focus, blocker and privacy tools.`}>
-  <section class="hero -mx-4 -mt-10 px-4 pt-12 pb-14 sm:rounded-b-3xl">
+  <section class="hero pt-2 pb-6">
     <p class="font-semibold text-accent">A student's guide to calmer tech</p>
     <h1 class="mt-2 text-4xl sm:text-6xl font-bold max-w-[18ch]">{SITE.tagline}</h1>
     <p class="mt-5 max-w-[60ch] text-lg">We asked students in our class what pulls them in. This hub turns that into honest tool picks and 5-minute setup guides, with free options first.</p>
@@ -84,10 +84,3 @@ const stats = [
   </section>
 </Base>
 
-<style>
-  .hero {
-    background:
-      radial-gradient(60rem 30rem at 0% 0%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%),
-      radial-gradient(40rem 25rem at 100% 20%, color-mix(in oklab, var(--freemium) 12%, transparent), transparent 70%);
-  }
-</style>

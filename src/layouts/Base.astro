@@ -33,7 +33,7 @@ const updated = new Date(SITE.lastUpdated).toLocaleDateString('en-IN', { day: 'n
   </head>
   <body class="min-h-screen flex flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-surface focus:p-3 focus:rounded-md">Skip to main content</a>
-    <header class="sm:sticky sm:top-0 z-40 border-b border-border bg-bg">
+    <header class="sm:sticky sm:top-0 z-40 border-b border-border bg-surface">
       <div class="mx-auto max-w-6xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <a href="/" class="font-display text-2xl font-bold text-text no-underline">{SITE.name}</a>
         <div transition:persist="display-controls"><DisplayControls client:load /></div>
@@ -46,10 +46,10 @@ const updated = new Date(SITE.lastUpdated).toLocaleDateString('en-IN', { day: 'n
         </nav>
       </div>
     </header>
-    <main id="main" tabindex="-1" class="flex-1 mx-auto w-full max-w-6xl px-4 py-10">
+    <main id="main" tabindex="-1" class="glass flex-1 mx-2 sm:mx-auto my-4 sm:my-8 w-auto sm:w-[calc(100%-2rem)] max-w-6xl rounded-2xl sm:rounded-3xl border border-border px-4 sm:px-8 py-8 sm:py-10">
       <slot />
     </main>
-    <footer class="border-t border-border text-muted">
+    <footer class="glass border-t border-border text-muted">
       <div class="mx-auto max-w-6xl px-4 py-6 flex flex-wrap gap-x-6 gap-y-2 text-base">
         <p>Last updated <time datetime={SITE.lastUpdated}>{updated}</time></p>
         <a href="/evidence">Evidence</a>

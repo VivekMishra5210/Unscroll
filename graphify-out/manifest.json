@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "src/layouts/Base.astro": {
-    "mtime": 1794427225.5108123,
-    "seen": 1794427701.2771857,
-    "ast_hash": "4710c83f054c63989b539cf6edb2a75c",
+    "mtime": 1794429561.6889346,
+    "seen": 1794429921.3837104,
+    "ast_hash": "851c708597bc9b8d39cb6edae96d37c6",
     "semantic_hash": ""
   },
   "src/lib/site.ts": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "src/pages/index.astro": {
-    "mtime": 1794426432.6581388,
-    "seen": 1794427701.2771857,
-    "ast_hash": "9fb7a6cca120c655ca9a1fb64705bf28",
+    "mtime": 1794429561.6904428,
+    "seen": 1794429921.3837104,
+    "ast_hash": "09c70f3dc40076e7734ae2de9024ecbd",
     "semantic_hash": ""
   },
   "tsconfig.json": {
@@ -66,15 +66,15 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1794427433.2702212,
-    "seen": 1794427701.2771857,
-    "ast_hash": "e2cd88b21eaa15a892aa79b54c46d144",
+    "mtime": 1794428757.6695366,
+    "seen": 1794429155.3243852,
+    "ast_hash": "c5966df55e10830868f2c6904ddff255",
     "semantic_hash": ""
   },
   "evidence/contrast-report.md": {
-    "mtime": 1794427397.5085926,
-    "seen": 1794427701.2771857,
-    "ast_hash": "0b88d13713582757dd4fd74d81dbb062",
+    "mtime": 1794429373.7176018,
+    "seen": 1794429921.3837104,
+    "ast_hash": "50dded6b40f3b0ef461d7e3e25e23129",
     "semantic_hash": ""
   },
   "inputs/evidence/verification-log.md": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "data/survey-summary.json": {
-    "mtime": 1794424393.130713,
-    "seen": 1794424896.1761954,
-    "ast_hash": "dda91ec9e7f552aa6be777c3fa0c175b",
+    "mtime": 1794428760.2486255,
+    "seen": 1794429155.3243852,
+    "ast_hash": "86fe16c8b7795868ddf4055bdf30cf4d",
     "semantic_hash": ""
   },
   "data/tools.json": {
@@ -300,9 +300,9 @@
     "semantic_hash": ""
   },
   "scripts/survey.mjs": {
-    "mtime": 1794424387.4258487,
-    "seen": 1794424896.1761954,
-    "ast_hash": "b1072130dfd5a436506eea8a2a200424",
+    "mtime": 1794428749.0917845,
+    "seen": 1794429155.3243852,
+    "ast_hash": "dbcc2ba583846b7c90d76ef7c41a3064",
     "semantic_hash": ""
   },
   "src/content.config.ts": {
@@ -318,15 +318,15 @@
     "semantic_hash": ""
   },
   "tests/survey.test.mjs": {
-    "mtime": 1794424388.7664182,
-    "seen": 1794424896.1761954,
-    "ast_hash": "e0a764cfd3491924d33c5df6171c5d1b",
+    "mtime": 1794428749.0959234,
+    "seen": 1794429155.3243852,
+    "ast_hash": "496dd0c735369eab7a9af577fa31f27d",
     "semantic_hash": ""
   },
   "evidence/survey-summary.md": {
-    "mtime": 1794424393.1317124,
-    "seen": 1794424896.1761954,
-    "ast_hash": "3a9cb72fe24c862929e34922ae650d1c",
+    "mtime": 1794428760.2501338,
+    "seen": 1794429155.3243852,
+    "ast_hash": "1a2df86e93e84f1f4268c3b9115c3e43",
     "semantic_hash": ""
   },
   "scripts/check-a11y.mjs": {
@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "src/components/BarChart.astro": {
-    "mtime": 1794426395.6409285,
-    "seen": 1794427701.2771857,
-    "ast_hash": "206fde6ec7a1e0fc0a4ac8d6aa711a9d",
+    "mtime": 1794428749.0949154,
+    "seen": 1794429155.3243852,
+    "ast_hash": "737c021d7e2a0ea23eacebdaa12d1c8f",
     "semantic_hash": ""
   },
   "src/components/ComparePicker.tsx": {
@@ -408,9 +408,9 @@
     "semantic_hash": ""
   },
   "src/pages/about.astro": {
-    "mtime": 1794426680.213209,
-    "seen": 1794427701.2771857,
-    "ast_hash": "3b4502d2044bed45e76ad367fa3b1a10",
+    "mtime": 1794428749.0944097,
+    "seen": 1794429155.3243852,
+    "ast_hash": "55f946ad4bb2a3f4a9fbfcdd96952564",
     "semantic_hash": ""
   },
   "src/pages/compare.astro": {
@@ -462,9 +462,9 @@
     "semantic_hash": ""
   },
   "evidence/accessibility-axe-report.md": {
-    "mtime": 1794427396.4068215,
-    "seen": 1794427701.2771857,
-    "ast_hash": "20d0a399cece499ea16c96327862319d",
+    "mtime": 1794429704.0452378,
+    "seen": 1794429921.3837104,
+    "ast_hash": "52d5ef0e76faeef67c59a45099f53179",
     "semantic_hash": ""
   },
   "evidence/resource-comparison.md": {

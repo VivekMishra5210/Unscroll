@@ -1,7 +1,7 @@
 # Graph Report - unscroll  (2026-11-12)
 
 ## Corpus Check
-- 47 files · ~34,511 words
+- 47 files · ~34,432 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 2, .csv 2, .css 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4d66af01`
+- Built from commit: `4cdf066e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -39,26 +39,26 @@
 ## God Nodes (most connected - your core abstractions)
 1. `spec.md — Digital Wellness Resource Hub ("Unscroll")` - 18 edges
 2. `scripts` - 16 edges
-3. `Resource comparison` - 13 edges
-4. `All questions` - 13 edges
+3. `All questions` - 13 edges
+4. `Resource comparison` - 13 edges
 5. `getTools()` - 11 edges
 6. `CLAUDE.md — Unscroll (Digital Wellness Resource Hub)` - 10 edges
 7. `getCategories()` - 8 edges
-8. `COST` - 7 edges
-9. `4. Resources (12) and comparison data` - 7 edges
-10. `astro` - 6 edges
+8. `4. Resources (12) and comparison data` - 7 edges
+9. `COST` - 7 edges
+10. `Tool` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `getStaticPaths()` --calls--> `getTools()`  [EXTRACTED]
   src/pages/tools/[id].astro → src/lib/data.ts
-- `setup()` --calls--> `key`  [EXTRACTED]
-  src/pages/compare.astro → src/components/Icon.astro
 - `criteria()` --calls--> `lastChecked()`  [EXTRACTED]
   src/lib/comparison.ts → src/lib/labels.ts
 - `criteria()` --calls--> `platformsText()`  [EXTRACTED]
   src/lib/comparison.ts → src/lib/labels.ts
 - `criteria()` --calls--> `strictnessText()`  [EXTRACTED]
   src/lib/comparison.ts → src/lib/labels.ts
+- `GET()` --calls--> `toCsv()`  [EXTRACTED]
+  src/pages/downloads/comparison.csv.ts → src/lib/comparison.ts
 
 ## Import Cycles
 - None detected.
