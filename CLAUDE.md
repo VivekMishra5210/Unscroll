@@ -1,6 +1,6 @@
 # CLAUDE.md — Unscroll (Digital Wellness Resource Hub)
 
-**Current phase: 3 — Finder** (Phases 0–2 done 12 Nov 2026) (see checklist below). `spec.md` is the single source of truth; read the relevant section before each phase.
+**Current phase: 4 — Guides** (Phases 0–3 done 12 Nov 2026) (see checklist below). `spec.md` is the single source of truth; read the relevant section before each phase.
 
 ## Summary
 Unscroll is a static website for Indian college students (mostly Android + Windows + Chrome) that helps them **choose** and **set up** digital wellness tools: screen-time controls, focus apps, browser blockers, bedtime routines and privacy tools. It guides decisions (Tool Finder quiz, honest comparison, 5 screenshot guides) rather than listing links. Graded university project; every evidence item in spec §12 must exist and be linked from `/evidence`.
@@ -31,11 +31,13 @@ Package manager: **npm** (pnpm not installed). Node 22.
 | `npm run build` | Type-check + static build to `dist/` |
 | `npm run preview` | Serve `dist/` |
 | `npm test` | Playwright e2e (`tests/`) |
-| `npm run test:unit` | Node unit tests (`tests/*.test.mjs`; survey numbers vs spec §2.1) |
+| `npm run test:unit` | Node unit tests (`tests/*.test.{mjs,ts}`: survey numbers vs spec §2.1, Tool Finder personas) |
 | `npm run survey` | CSV → `data/survey-summary.json` + `evidence/survey-summary.md` |
 | `npm run export:comparison` / `export:sources` | Comparison CSV/MD, sources-and-dates |
 | `npm run check:links` / `check:a11y` / `check:contrast` | Link record, axe report, contrast report |
 | `npm run snap` | Screenshots to `evidence/screens/<version>/` |
+| `npm run screenshots` | `inputs/guides/gN/NN.png` → privacy-safe copies in `src/assets/guides/` + `evidence/screenshot-privacy-log.md` (build runs `--check`: fails on unreviewed shots) |
+| `SHOW_DRAFTS=1 npm run build` | Build including `draft: true` guides (never deploy this; `npm run dev` also shows drafts) |
 | `npm run sus` | SUS scores → `evidence/testing/sus-results.md` |
 | `npm run evidence` | Runs all checks + builds `evidence/README.md` |
 | `npx vercel --prod` | Deploy |
@@ -58,7 +60,7 @@ tools/       create_tester_form.gs
 - [x] **0 Setup** — scaffold, tokens, layout, nav, theme + text-size toggles, script skeleton, "hello" preview deployed, Lighthouse a11y 100
 - [x] **1 Data** — `tools.json` (12, Zod-validated, build fails on missing fields), `survey` script matches §2.1 exactly, categories
 - [x] **2 Core pages** — Home, Tools (filters), Tool detail ×12, Compare (+pick 3, CSV), About/Method, Habits, Privacy, 404; keyboard walkthrough; 0 axe serious/critical
-- [ ] **3 Finder** — quiz island, `recommend.ts`, URL state, "why this fits", Plan B, no-JS fallback, unit tests (6 personas)
+- [x] **3 Finder** — quiz island, `recommend.ts`, URL state, "why this fits", Plan B, no-JS fallback, unit tests (6 personas)
 - [ ] **4 Guides** — screenshot pipeline + privacy log, 5 MDX guides from student notes, highlights, checkboxes, print CSS; student confirms steps
 - [ ] **5 QA + v1.0** — run evidence scripts, 0 broken links, 0 axe serious/critical, contrast pass, tag `v1.0-pre-testing`, snap
 - [ ] **6 Testing** — tester form `.gs`, protocol page; student runs 3–5 sessions

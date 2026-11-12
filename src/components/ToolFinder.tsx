@@ -1,0 +1,164 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { PackageCheck, BadgeCheck, Code, CircleDollarSign, CreditCard } from 'lucide-static';
+import { COST } from '../lib/labels';
+import {
+  recommend, parseAnswers, toQuery, DEVICE_LABEL, PHONE_DEVICES, LAPTOP_DEVICES, PROBLEM_LABEL,
+  type Answers, type Device, type FinderTool, type Pick3,
+} from '../lib/recommend';
+
+interface Props { tools: FinderTool[]; guides: { id: string; title: string; n: number; published: boolean }[] }
+type Draft = Partial<Answers>;
+
+const ICONS: Record<string, string> = { 'built-in': PackageCheck, free: BadgeCheck, 'free-open-source': Code, freemium: CircleDollarSign, paid: CreditCard };
+const icon = (svg: string) => svg.replace('<svg', '<svg aria-hidden="true" focusable="false" width="16" height="16"');
+
+const STEPS = [
+  { key: 'where', q: "Where's the problem?", options: [['phone', 'My phone'], ['laptop', 'My laptop'], ['both', 'Both']] },
+  { key: 'devices', q: 'Which do you use?', hint: 'Pick all that apply.' },
+  { key: 'problem', q: 'What pulls you in the most?', options: Object.entries({ instagram: 'Instagram and Reels', youtube: 'YouTube and Shorts', notifications: 'Notifications', 'late-night': 'Late-night scrolling', everything: 'Everything, honestly', privacy: 'Privacy worries' }) },
+  { key: 'budget', q: "What's your budget?", options: [['free', 'Free only'], ['once', 'A small one-time payment is OK (under ₹100)'], ['paid', 'Paying is OK']] },
+  { key: 'strict', q: 'How strict should it be?', options: [['1', 'A gentle reminder'], ['2', 'A pause before opening'], ['3', "A hard block I can't easily undo"]] },
+] as const;
+
+export default function ToolFinder({ tools, guides }: Props) {
+  const [step, setStep] = useState(0);
+  const [draft, setDraft] = useState<Draft>({});
+  const [results, setResults] = useState<Pick3[] | null>(null);
+  const [error, setError] = useState('');
+  const [copied, setCopied] = useState('');
+  const focusRef = useRef<HTMLElement>(null);
+  const moved = useRef(false);
+
+  // Answers in the URL → show results straight away (shareable, testable).
+  useEffect(() => {
+    const a = parseAnswers(new URLSearchParams(location.search));
+    if (a) { setDraft(a); setResults(recommend(tools, a)); }
+  }, []);
+  // Move focus to the new question or the results after each step (not on first load).
+  useEffect(() => { if (moved.current) focusRef.current?.focus(); }, [step, results]);
+
+  const deviceOptions = (): Device[] =>
+    draft.where === 'phone' ? PHONE_DEVICES : draft.where === 'laptop' ? LAPTOP_DEVICES : [...PHONE_DEVICES, ...LAPTOP_DEVICES];
+
+  const s = STEPS[step];
+  const value = draft[s.key as keyof Draft];
+  const answered = s.key === 'devices' ? !!draft.devices?.length : value !== undefined;
+
+  const set = (key: keyof Draft, v: string) => {
+    setError('');
+    setDraft((d) => {
+      if (key === 'where') {
+        const allowed = v === 'phone' ? PHONE_DEVICES : v === 'laptop' ? LAPTOP_DEVICES : [...PHONE_DEVICES, ...LAPTOP_DEVICES];
+        return { ...d, where: v as Answers['where'], devices: d.devices?.filter((x) => allowed.includes(x)) };
+      }
+      if (key === 'strict') return { ...d, strict: Number(v) as Answers['strict'] };
+      return { ...d, [key]: v };
+    });
+  };
+  const toggleDevice = (dev: Device) => {
+    setError('');
+    setDraft((d) => ({ ...d, devices: d.devices?.includes(dev) ? d.devices.filter((x) => x !== dev) : [...(d.devices ?? []), dev] }));
+  };
+
+  const next = (e: Event) => {
+    e.preventDefault();
+    if (!answered) { setError(s.key === 'devices' ? 'Pick at least one to continue.' : 'Pick an answer to continue.'); return; }
+    moved.current = true;
+    if (step < STEPS.length - 1) { setStep(step + 1); return; }
+    const a = draft as Answers;
+    history.replaceState(history.state, '', `?${toQuery(a)}`);
+    setResults(recommend(tools, a));
+  };
+  const back = () => { moved.current = true; setError(''); setStep(step - 1); };
+  const restart = () => { moved.current = true; setResults(null); setStep(0); history.replaceState(history.state, '', location.pathname); };
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(location.href); setCopied('Link copied.'); }
+    catch { setCopied('Copy the address from your browser bar to share these results.'); }
+  };
+
+  if (results) {
+    const a = draft as Answers;
+    const summary = [a.devices.map((d) => DEVICE_LABEL[d]).join(', '), PROBLEM_LABEL[a.problem], { free: 'free only', once: 'small one-time OK', paid: 'paying is OK' }[a.budget], ['', 'gentle reminder', 'pause before opening', 'hard block'][a.strict]];
+    return (
+      <section aria-labelledby="results-h">
+        <h2 id="results-h" ref={focusRef as any} tabIndex={-1} class="text-3xl font-bold">Your top picks</h2>
+        <p class="mt-2 text-muted">For: {summary.join(' · ')}</p>
+        {a.budget === 'once' && <p class="mt-2">None of the paid upgrades we found cost under ₹100, so these picks work for free.</p>}
+        <p class="mt-3 flex flex-wrap gap-3">
+          <button type="button" onClick={restart} class="min-h-11 rounded-md border border-border px-4 font-semibold">Change answers</button>
+          <button type="button" onClick={copy} class="min-h-11 rounded-md border border-border px-4 font-semibold">Copy link to these results</button>
+          <span aria-live="polite" class="self-center text-base">{copied}</span>
+        </p>
+        {results.length === 0 ? (
+          <p class="mt-6">We couldn't find a tool that fits all of that. Try "Both" or another device, or <a href="/tools">browse all tools</a>.</p>
+        ) : (
+          <ol class="mt-6 grid gap-5">
+            {results.map((r, i) => {
+              const c = COST[r.tool.costType];
+              const g = guides.find((x) => x.id === r.tool.guideId);
+              return (
+                <li class="bg-surface rounded-2xl border border-border p-5 sm:p-6">
+                  <p class="text-sm font-semibold text-muted">Pick {i + 1}</p>
+                  <h3 class="mt-1 text-2xl font-bold"><a href={`/tools/${r.tool.id}`} class="text-text">{r.tool.name}</a></h3>
+                  <p class="mt-1">{r.tool.oneLiner}</p>
+                  <p class="mt-3">
+                    <span class={`inline-flex items-center gap-1 rounded-full border border-current px-2.5 py-0.5 text-sm font-semibold ${c.cls}`}>
+                      <span dangerouslySetInnerHTML={{ __html: icon(ICONS[r.tool.costType]) }} />{c.label}
+                    </span>
+                  </p>
+                  <h4 class="mt-4 font-bold">Why this fits you</h4>
+                  <ul class="mt-1 list-disc pl-5 space-y-1">{r.why.map((w) => <li>{w}</li>)}</ul>
+                  {r.tool.findIt && <p class="mt-3"><strong>Where to find it:</strong> {r.tool.findIt}</p>}
+                  {g && (g.published
+                    ? <p class="mt-3"><strong>Start with</strong> <a href={`/guides/${g.id}`}>Guide {g.n}: {g.title}</a></p>
+                    : <p class="mt-3"><strong>Start with Guide {g.n}:</strong> {g.title} <span class="text-muted">(coming soon; <a href={`/guides#${g.id}`}>see guides</a>)</span></p>)}
+                  {r.planB && <p class="mt-3"><strong>Plan B:</strong> if this doesn't work on your device, try <a href={`/tools/${r.planB.id}`}>{r.planB.name}</a>.</p>}
+                  <p class="mt-4"><a href={`/tools/${r.tool.id}`}>Full details for {r.tool.name}</a></p>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+        <p class="mt-6 text-base text-muted">How we pick: tools must work on your devices and fit your problem and budget. Then they score points for matching how strict you want it, being free or built in, and not needing an account. <a href="/about#criteria">Our criteria</a></p>
+      </section>
+    );
+  }
+
+  const opts: [string, string][] = s.key === 'devices' ? deviceOptions().map((d) => [d, DEVICE_LABEL[d]]) : (s.options as unknown as [string, string][]);
+  const errId = 'finder-error';
+  return (
+    <form onSubmit={next} noValidate>
+      <p class="font-semibold">Question {step + 1} of {STEPS.length}</p>
+      <div class="mt-2 h-2 rounded-full bg-border/40" aria-hidden="true">
+        <div class="h-2 rounded-full bg-accent transition-[width]" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
+      </div>
+      <fieldset class="mt-6" aria-describedby={error ? errId : undefined}>
+        <legend ref={focusRef as any} tabIndex={-1} class="text-2xl font-bold">{s.q}</legend>
+        {'hint' in s && <p class="mt-1 text-muted">{s.hint}</p>}
+        <div class="mt-4 grid gap-2 sm:grid-cols-2">
+          {opts.map(([v, label]) => {
+            const checked = s.key === 'devices' ? !!draft.devices?.includes(v as Device) : String(value) === v;
+            return (
+              <label class={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-2 ${checked ? 'border-accent border-2 bg-surface' : 'border-border'}`}>
+                <input
+                  type={s.key === 'devices' ? 'checkbox' : 'radio'}
+                  name={s.key}
+                  value={v}
+                  checked={checked}
+                  onChange={() => (s.key === 'devices' ? toggleDevice(v as Device) : set(s.key as keyof Draft, v))}
+                  class="size-5 accent-[var(--accent)]"
+                />
+                {label}
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+      {error && <p id={errId} role="alert" class="mt-3 font-semibold text-paid">{error}</p>}
+      <div class="mt-6 flex flex-wrap gap-3">
+        {step > 0 && <button type="button" onClick={back} class="min-h-11 rounded-lg border border-border px-5 font-semibold">Back</button>}
+        <button type="submit" class="min-h-11 rounded-lg bg-accent px-5 font-semibold text-on-accent">{step === STEPS.length - 1 ? 'See my picks' : 'Next'}</button>
+      </div>
+    </form>
+  );
+}

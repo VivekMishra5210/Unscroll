@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolFinder from '../components/ToolFinder';
+import { getTools, getGuides } from '../lib/data';
+import { GUIDES } from '../lib/labels';
+import { recommend, PROBLEM_LABEL, type Answers, type Problem } from '../lib/recommend';
+
+const tools = await getTools();
+// Only the fields the Finder needs, to keep the page light.
+const finderTools = tools.map(({ id, name, oneLiner, costType, platforms, problems, strictness, freeStrictness, accountRequired, guideId, paidTier, findIt }) =>
+  ({ id, name, oneLiner, costType, platforms, problems, strictness, freeStrictness, accountRequired, guideId, paidTier, findIt }));
+const published = await getGuides();
+const guides = GUIDES.map((g, i) => ({ id: g.id, title: published.find((p) => p.id === g.id)?.title ?? g.title, n: i + 1, published: published.some((p) => p.id === g.id) }));
+
+// No-JS fallback: the top free pick for common device × problem combinations, worked out at build time.
+const columns: { label: string; a: Pick<Answers, 'where' | 'devices'> }[] = [
+  { label: 'Android phone', a: { where: 'phone', devices: ['android'] } },
+  { label: 'iPhone', a: { where: 'phone', devices: ['iphone'] } },
+  { label: 'Windows laptop + Chrome', a: { where: 'laptop', devices: ['windows', 'chrome'] } },
+];
+const problems = Object.keys(PROBLEM_LABEL) as Problem[];
+const pick = (col: (typeof columns)[number], problem: Problem) => recommend(finderTools, { ...col.a, problem, budget: 'free', strict: 2 })[0]?.tool;
+---
+<Base title="Find your tool" description="Answer 5 quick questions and get 3 tools that fit your phone or laptop, your problem and your budget.">
+  <h1 class="text-4xl font-bold">Find your tool</h1>
+  <p class="mt-3 max-w-[60ch]">Five quick questions, about a minute. You'll get three picks with the reasons they fit you. Nothing is saved: your answers stay in the page address so you can share the result.</p>
+
+  <div class="mt-8 max-w-3xl">
+    <ToolFinder client:load tools={finderTools} guides={guides} />
+    <noscript><p class="mt-4 font-semibold">The quiz needs JavaScript. The quick picks below work without it.</p></noscript>
+  </div>
+
+  <section aria-labelledby="quick" class="mt-14">
+    <h2 id="quick" class="text-2xl font-bold">Quick picks</h2>
+    <p class="mt-2 max-w-[70ch]">No time for the quiz? Our top free pick for each problem and device, at medium strictness (a pause before opening).</p>
+    <div class="mt-4 overflow-x-auto" tabindex="0" role="region" aria-label="Quick picks table, scrollable">
+      <table class="w-full text-left text-sm sm:text-base">
+        <caption class="sr-only">Top free pick by problem and device</caption>
+        <thead><tr class="border-b-2 border-border"><th scope="col" class="py-2 pr-4">Problem</th>{columns.map((c) => <th scope="col" class="py-2 pr-4">{c.label}</th>)}</tr></thead>
+        <tbody>
+          {problems.map((p) => (
+            <tr class="border-b border-border">
+              <th scope="row" class="py-2 pr-4 font-normal">{PROBLEM_LABEL[p][0].toUpperCase() + PROBLEM_LABEL[p].slice(1)}</th>
+              {columns.map((c) => { const t = pick(c, p); return <td class="py-2 pr-4">{t ? <a href={`/tools/${t.id}`}>{t.name}</a> : '—'}</td>; })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>

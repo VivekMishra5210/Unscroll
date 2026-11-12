@@ -4,8 +4,8 @@ import CostBadge from './CostBadge.astro';
 import { PLATFORM, GUIDES, formatDate, lastChecked } from '../lib/labels';
 import type { Tool } from '../lib/types';
 
-interface Props { tool: Tool }
-const { tool: t } = Astro.props;
+interface Props { tool: Tool; guidePublished?: boolean }
+const { tool: t, guidePublished = false } = Astro.props;
 const guide = GUIDES.find((g) => g.id === t.guideId);
 const kindIcon = (p: string) => (['android', 'ios', 'ipados'].includes(p) ? 'smartphone' : ['windows', 'macos', 'linux', 'chromeos'].includes(p) ? 'laptop' : 'globe');
 ---
@@ -21,7 +21,7 @@ const kindIcon = (p: string) => (['android', 'ios', 'ipados'].includes(p) ? 'sma
   <p class="text-base">{t.oneLiner}</p>
   <div class="flex flex-wrap gap-2">
     <CostBadge type={t.costType} />
-    {guide && <span class="inline-flex items-center gap-1 rounded-full border border-accent px-2.5 py-0.5 text-sm font-semibold text-accent"><Icon name="list-checks" class="size-4" />Guide planned</span>}
+    {guide && <span class="inline-flex items-center gap-1 rounded-full border border-accent px-2.5 py-0.5 text-sm font-semibold text-accent"><Icon name="list-checks" class="size-4" />{guidePublished ? 'Guide available' : 'Guide coming soon'}</span>}
   </div>
   <ul class="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted" aria-label="Works on">
     {t.platforms.map((p) => <li class="inline-flex items-center gap-1"><Icon name={kindIcon(p)} class="size-4" />{PLATFORM[p]}</li>)}

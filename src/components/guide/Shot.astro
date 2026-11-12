@@ -1,0 +1,27 @@
+---
+// Guide screenshot. Alt text, caption and highlight box come from the guide's frontmatter `shots`,
+// so the schema enforces alt text. Images are the privacy-processed copies in src/assets/guides/.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getEntry } from 'astro:content';
+
+interface Props { guide: string; n: string }
+const { guide, n } = Astro.props;
+const entry = await getEntry('guides', guide);
+const shot = entry?.data.shots[n];
+if (!shot) throw new Error(`Guide ${guide}: screenshot "${n}" is used but has no entry (alt text) in frontmatter "shots"`);
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/guides/*/*.png', { eager: true });
+const img = images[`/src/assets/guides/${guide}/${n}.png`]?.default;
+if (!img) throw new Error(`Guide ${guide}: missing image src/assets/guides/${guide}/${n}.png (run npm run screenshots)`);
+const h = shot.highlight;
+---
+<figure class="shot max-w-sm">
+  <div class="relative overflow-hidden rounded-2xl border border-border shadow-lg">
+    <Image src={img} alt={shot.alt} widths={[360, 720]} sizes="(min-width: 640px) 384px, 90vw" class="block h-auto w-full" />
+    {h && (
+      <span aria-hidden="true" class="pointer-events-none absolute rounded-lg border-[3px] border-freemium shadow-[0_0_0_9999px_rgb(0_0_0/0.25)]"
+        style={`left:${h.x}%;top:${h.y}%;width:${h.w}%;height:${h.h}%`} />
+    )}
+  </div>
+  {shot.caption && <figcaption class="mt-2 text-base text-muted">{shot.caption}</figcaption>}
+</figure>

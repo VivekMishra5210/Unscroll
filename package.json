@@ -4,9 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "node scripts/process-screenshots.mjs --check && astro check && astro build",
     "preview": "astro preview",
-    "test": "node scripts/todo.mjs 2 test",
+    "test": "playwright test",
     "survey": "node scripts/survey.mjs",
     "export:comparison": "node scripts/export-comparison.mjs",
     "export:sources": "node scripts/todo.mjs 2 export:sources",
@@ -15,9 +15,9 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "snap": "node scripts/todo.mjs 5 snap",
     "sus": "node scripts/todo.mjs 7 sus",
-    "screenshots": "node scripts/todo.mjs 4 screenshots",
+    "screenshots": "node scripts/process-screenshots.mjs",
     "evidence": "node scripts/todo.mjs 5 evidence",
-    "test:unit": "node --test \"tests/**/*.test.mjs\""
+    "test:unit": "node --experimental-strip-types --no-warnings --test \"tests/**/*.test.{mjs,ts}\""
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.14",

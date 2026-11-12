@@ -2,24 +2,27 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { GUIDES } from '../../lib/labels';
-import { getTools } from '../../lib/data';
+import { getTools, getGuides } from '../../lib/data';
 const tools = await getTools();
+const published = await getGuides();
 ---
 <Base title="Setup guides" description="Five student-written setup guides with screenshots, troubleshooting and undo steps.">
   <h1 class="text-4xl font-bold">Setup guides</h1>
-  <p class="mt-3 max-w-[70ch]">Five step-by-step guides, written and tested by a student on their own phone and laptop, with screenshots that show no personal information. They're being written now.</p>
+  <p class="mt-3 max-w-[70ch]">Five step-by-step guides, written and tested by a student on their own phone and laptop, with screenshots that show no personal information.</p>
   <ol class="mt-8 grid gap-4 sm:grid-cols-2">
     {GUIDES.map((g, i) => {
       const tool = tools.find((t) => t.id === g.tool)!;
+      const p = published.find((x) => x.id === g.id);
       return (
         <li id={g.id} class="rounded-xl border border-border bg-surface p-5">
           <p class="text-sm font-semibold text-muted">Guide {i + 1}</p>
-          <h2 class="mt-1 text-xl font-bold">{g.title}</h2>
+          <h2 class="mt-1 text-xl font-bold">{p ? <a href={`/guides/${g.id}`} class="text-text">{p.title}</a> : g.title}</h2>
+          {p && <p class="mt-1">{p.summary}</p>}
           <p class="mt-3 flex flex-wrap gap-2 text-sm">
-            <span class="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5"><Icon name="smartphone" class="size-4" />{g.device}</span>
-            <span class="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5"><Icon name="clock" class="size-4" />Coming soon</span>
+            <span class="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5"><Icon name="smartphone" class="size-4" />{p?.testedOn ?? g.device}</span>
+            <span class="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5"><Icon name="clock" class="size-4" />{p?.minutes ? `${p.minutes} min` : p ? 'Not timed yet' : 'Coming soon'}</span>
           </p>
-          <p class="mt-3">Until then, see <a href={`/tools/${tool.id}`}>{tool.name}</a>.</p>
+          {!p && <p class="mt-3">Until then, see <a href={`/tools/${tool.id}`}>{tool.name}</a>.</p>}
         </li>
       );
     })}

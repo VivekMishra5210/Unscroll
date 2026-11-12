@@ -1,11 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ToolCard from '../../components/ToolCard.astro';
-import { getTools, getCategories } from '../../lib/data';
+import { getTools, getCategories, getGuides } from '../../lib/data';
 import { COST, ACCOUNT, STRICTNESS, PLATFORM_GROUPS } from '../../lib/labels';
 
 const tools = await getTools();
 const categories = await getCategories();
+const published = new Set((await getGuides()).map((g) => g.id));
 const groups = [
   { name: 'category', legend: 'Category', options: categories.map((c) => ({ value: c.id, label: c.name })) },
   { name: 'platform', legend: 'Works on', options: PLATFORM_GROUPS.map((g) => ({ value: g.ids.join(' '), label: g.label })) },
@@ -39,7 +40,7 @@ const groups = [
       <p id="count" aria-live="polite" class="mb-4 font-semibold">Showing {tools.length} of {tools.length} tools</p>
       <h2 class="sr-only">Results</h2>
       <ul id="tool-list" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {tools.map((t) => <ToolCard tool={t} />)}
+        {tools.map((t) => <ToolCard tool={t} guidePublished={!!t.guideId && published.has(t.guideId)} />)}
       </ul>
       <p id="none" hidden class="mt-4">No tools match all of these. Try removing a filter.</p>
     </div>

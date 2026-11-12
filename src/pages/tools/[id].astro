@@ -4,7 +4,7 @@ import Icon from '../../components/Icon.astro';
 import CostBadge from '../../components/CostBadge.astro';
 import ExternalLink from '../../components/ExternalLink.astro';
 import Unverified from '../../components/Unverified.astro';
-import { getTools, getCategories } from '../../lib/data';
+import { getTools, getCategories, getGuides } from '../../lib/data';
 import { COST, ACCOUNT, SOURCE_TYPE, GUIDES, formatDate, lastChecked, platformsText, strictnessText, isUnverified } from '../../lib/labels';
 import type { Tool } from '../../lib/types';
 
@@ -15,6 +15,7 @@ const { tool: t } = Astro.props as { tool: Tool };
 const category = (await getCategories()).find((c) => c.id === t.category)!;
 const guideIndex = GUIDES.findIndex((g) => g.id === t.guideId);
 const guide = GUIDES[guideIndex];
+const published = (await getGuides()).find((x) => x.id === t.guideId);
 const officialLinks = t.sources.filter((s) => s.url && (s.type === 'official' || s.type === 'store'))
   .filter((s, i, all) => all.findIndex((x) => x.url === s.url) === i);
 const deviceSources = t.sources.filter((s) => s.type === 'device');
@@ -46,7 +47,9 @@ const deviceSources = t.sources.filter((s) => s.type === 'device');
 
   {guide && (
     <p class="mt-6 rounded-xl border-2 border-accent bg-surface p-4">
-      <strong>Guide {guideIndex + 1}:</strong> {guide.title}. <span class="text-muted">Coming soon: the student is writing and testing it.</span>
+      {published
+        ? <><strong>Set it up:</strong> <a href={`/guides/${published.id}`}>Guide {guideIndex + 1}: {published.title}</a></>
+        : <><strong>Guide {guideIndex + 1}:</strong> {guide.title}. <span class="text-muted">Coming soon: the student is writing and testing it.</span></>}
     </p>
   )}
 

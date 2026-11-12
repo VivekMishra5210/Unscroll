@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
-import { file } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { readFileSync } from 'node:fs';
-import { toolSchema, categorySchema } from './lib/types';
+import { toolSchema, categorySchema, guideSchema } from './lib/types';
 
 const categoryIds = JSON.parse(readFileSync('data/categories.json', 'utf8')).map((c: { id: string }) => c.id);
 
@@ -13,4 +13,10 @@ const tools = defineCollection({
   schema: toolSchema.refine((t) => categoryIds.includes(t.category), { message: `category must be one of: ${categoryIds.join(', ')}` }),
 });
 
-export const collections = { categories, tools };
+const toolIds = JSON.parse(readFileSync('data/tools.json', 'utf8')).map((t: { id: string }) => t.id);
+const guides = defineCollection({
+  loader: glob({ pattern: '*.mdx', base: './src/content/guides' }),
+  schema: guideSchema.refine((g) => toolIds.includes(g.toolId), { message: 'toolId must match a tool in data/tools.json' }),
+});
+
+export const collections = { categories, tools, guides };

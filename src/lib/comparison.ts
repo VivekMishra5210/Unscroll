@@ -4,11 +4,11 @@ import { COST, ACCOUNT, GUIDES, lastChecked, platformsText, strictnessText } fro
 
 export type Criterion = { key: string; label: string; value: (t: Tool) => string; short?: boolean };
 
-export function criteria(categories: Category[]): Criterion[] {
+export function criteria(categories: Category[], publishedGuides: string[] = []): Criterion[] {
   const cat = Object.fromEntries(categories.map((c) => [c.id, c.name]));
   const guide = (t: Tool) => {
     const i = GUIDES.findIndex((g) => g.id === t.guideId);
-    return i < 0 ? 'None' : `Guide ${i + 1} (coming soon)`;
+    return i < 0 ? 'None' : publishedGuides.includes(t.guideId!) ? `Guide ${i + 1}` : `Guide ${i + 1} (coming soon)`;
   };
   return [
     { key: 'category', label: 'Category', value: (t) => cat[t.category], short: true },
@@ -33,8 +33,8 @@ export function criteria(categories: Category[]): Criterion[] {
   ];
 }
 
-export function toCsv(tools: Tool[], categories: Category[]) {
-  const cols = criteria(categories).filter((c) => c.key !== 'mainLimitation');
+export function toCsv(tools: Tool[], categories: Category[], publishedGuides: string[] = []) {
+  const cols = criteria(categories, publishedGuides).filter((c) => c.key !== 'mainLimitation');
   const esc = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
   const rows = [['Tool', ...cols.map((c) => c.label), 'Sources'], ...tools.map((t) => [t.name, ...cols.map((c) => c.value(t)), t.sources.map((s) => `${s.label} (${s.type}, ${s.checked})${s.url ? ' ' + s.url : ''}`).join(' | ')])];
   return '﻿' + rows.map((r) => r.map(esc).join(',')).join('\r\n') + '\r\n'; // BOM so Excel reads ₹ correctly

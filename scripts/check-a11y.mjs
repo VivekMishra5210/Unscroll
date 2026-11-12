@@ -21,7 +21,7 @@ const routes = [];
 routes.sort();
 routes.push('/404.html');
 // Interactive states: pick-3 table filled in, and tools filtered.
-routes.push('/compare/?pick=digital-wellbeing,screenzen,leechblock-ng', '/tools/?cost=free&platform=android');
+routes.push('/compare/?pick=digital-wellbeing,screenzen,leechblock-ng', '/tools/?cost=free&platform=android', '/find/?where=phone&devices=android&problem=instagram&budget=free&strict=2');
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.csv': 'text/csv' };
 const server = createServer((req, res) => {

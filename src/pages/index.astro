@@ -3,11 +3,13 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../lib/site';
 import { GUIDES } from '../lib/labels';
-import { getTools, getCategories } from '../lib/data';
+import { getTools, getCategories, getGuides } from '../lib/data';
 import survey from '../../data/survey-summary.json';
 
 const tools = await getTools();
 const categories = await getCategories();
+const published = await getGuides();
+const pub = (id: string) => published.find((g) => g.id === id);
 const opt = (q: string, v: string) => survey.questions.find((x) => x.id === q)!.options.find((o) => o.value === v)!;
 const stats = [
   { big: `${opt('distractions', 'Instagram').pct}%`, text: 'say Instagram distracts them most' },
@@ -64,8 +66,7 @@ const stats = [
       <h2 id="late" class="text-2xl font-bold">It's late? Do this one thing</h2>
       <p class="mt-1">Turn on Bedtime mode: your phone goes grey and quiet at the time you pick. It's already on your Android phone.</p>
     </div>
-    {/* shortcut: links to the tool page until Guide 1 is published in Phase 4, then link to /guides/g1#bedtime */}
-    <a href="/tools/digital-wellbeing" class="inline-flex items-center gap-2 rounded-lg bg-accent text-on-accent px-5 py-3 font-semibold no-underline">Set up Bedtime mode<Icon name="arrow-right" /></a>
+    <a href={pub('g1') ? '/guides/g1#bedtime' : '/tools/digital-wellbeing'} class="inline-flex items-center gap-2 rounded-lg bg-accent text-on-accent px-5 py-3 font-semibold no-underline">Set up Bedtime mode<Icon name="arrow-right" /></a>
   </aside>
 
   <section aria-labelledby="guides" class="mt-14">
@@ -75,7 +76,7 @@ const stats = [
       {GUIDES.map((g, i) => (
         <li class="rounded-xl border border-border bg-surface p-5">
           <p class="text-sm font-semibold text-muted">Guide {i + 1}</p>
-          <h3 class="mt-1 text-lg font-bold">{g.title}</h3>
+          <h3 class="mt-1 text-lg font-bold">{pub(g.id) ? <a href={`/guides/${g.id}`} class="text-text">{pub(g.id)!.title}</a> : g.title}</h3>
           <p class="mt-3 inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5 text-sm"><Icon name="smartphone" class="size-4" />{g.device}</p>
         </li>
       ))}

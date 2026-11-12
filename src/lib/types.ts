@@ -42,12 +42,14 @@ export const toolSchema = z
     permissions: z.array(z.string()),
     accessibility: z.object({ developer: z.string().nullable(), ourCheck: z.string().nullable() }),
     strictness: z.array(z.union([z.literal(1), z.literal(2), z.literal(3)])).min(1), // 1 reminder · 2 friction · 3 hard block
+    freeStrictness: z.array(z.union([z.literal(1), z.literal(2), z.literal(3)])).optional(), // Freemium: how strict the free version alone gets
     setupMinutes: z.number().int().positive().optional(), // only for guided tools, timed by the student
     limitations: z.array(z.string()).min(1),
     bestFor: z.string().min(1),
     skipIf: z.string().min(1),
     makeItStick: z.array(z.string()).min(1),
     deviceNotes: z.array(z.string()).optional(), // what we saw on our own phones/laptop
+    findIt: z.string().optional(), // where to find a built-in tool (shown in Tool Finder results)
     guideId: z.enum(GUIDE_IDS).nullable(),
     problems: z.array(z.enum(PROBLEMS)).min(1), // used by the Tool Finder
     sources: z.array(sourceSchema).min(1),
@@ -70,6 +72,36 @@ export const categorySchema = z.object({
   order: z.number().int(),
 });
 
+const pct = z.number().min(0).max(100);
+// Guides (spec §6.2). Screenshot details live in frontmatter so the build fails if any alt text is missing.
+export const guideSchema = z
+  .object({
+    title: z.string().min(1), // an outcome, e.g. "Stop Instagram at 30 minutes a day"
+    toolId: z.string(),
+    order: z.number().int().min(1).max(5),
+    summary: z.string().min(1),
+    draft: z.boolean(), // true until the student confirms the steps on their own device
+    testedOn: z.string().optional(), // e.g. "Redmi Note 13 5G, HyperOS 3.0.4.0, Android 15"
+    testedDate: isoDate.optional(),
+    minutes: z.number().int().positive().optional(), // timed by the student
+    difficulty: z.enum(['Easy', 'Medium']),
+    before: z.array(z.string()).min(1).max(3),
+    shots: z.record(z.string(), z.object({
+      alt: z.string().min(15, 'Alt text must describe what is on screen and what to tap'),
+      caption: z.string().optional(),
+      highlight: z.object({ x: pct, y: pct, w: pct, h: pct }).optional(), // % of the processed image
+    })).default({}),
+    troubleshooting: z.array(z.object({ problem: z.string(), fix: z.string() })).min(1).max(4),
+    undo: z.array(z.string()).min(1),
+    makeItStick: z.array(z.string()).min(1).max(3),
+    next: z.array(z.object({ label: z.string(), href: z.string() })).min(1),
+  })
+  .superRefine((g, ctx) => {
+    if (!g.draft && (!g.testedOn || !g.testedDate || !g.minutes))
+      ctx.addIssue({ code: 'custom', path: ['draft'], message: 'Published guides need testedOn, testedDate and minutes (from the student)' });
+  });
+
 export type Tool = z.infer<typeof toolSchema> & { id: string };
+export type Guide = z.infer<typeof guideSchema> & { id: string };
 export type Source = z.infer<typeof sourceSchema>;
 export type Category = z.infer<typeof categorySchema> & { id: string };

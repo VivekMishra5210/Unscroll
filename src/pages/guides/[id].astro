@@ -1,0 +1,106 @@
+---
+import { render, getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import CostBadge from '../../components/CostBadge.astro';
+import Unverified from '../../components/Unverified.astro';
+import Steps from '../../components/guide/Steps.astro';
+import Step from '../../components/guide/Step.astro';
+import Shot from '../../components/guide/Shot.astro';
+import { getGuides, getTools } from '../../lib/data';
+import { formatDate } from '../../lib/labels';
+import type { Guide } from '../../lib/types';
+import survey from '../../../data/survey-summary.json';
+
+export async function getStaticPaths() {
+  return (await getGuides()).map((guide) => ({ params: { id: guide.id }, props: { guide } }));
+}
+const { guide: g } = Astro.props as { guide: Guide };
+const tool = (await getTools()).find((t) => t.id === g.toolId)!;
+const { Content } = await render((await getEntry('guides', g.id))!);
+---
+<Base title={g.title} description={g.summary}>
+  <p class="text-sm print:hidden"><a href="/guides">All guides</a> <span aria-hidden="true">/</span> Guide {g.order}</p>
+  {g.draft && (
+    <p class="mt-3 rounded-lg border-2 border-freemium p-3 font-semibold text-freemium print:hidden">
+      Draft: these steps come from official help pages and haven't been confirmed on a real device yet. Only visible in development.
+    </p>
+  )}
+  <h1 class="mt-2 text-4xl font-bold max-w-[24ch]">{g.title}</h1>
+  <p class="mt-3 text-xl max-w-[60ch]">{g.summary}</p>
+
+  <dl class="guide-meta mt-5 flex flex-wrap gap-x-6 gap-y-2 text-base">
+    <div class="flex items-center gap-2"><Icon name="smartphone" /><dt class="sr-only">Tested on</dt><dd>{g.testedOn ? `Tested on ${g.testedOn}${g.testedDate ? `, ${formatDate(g.testedDate)}` : ''}` : <Unverified what="device to confirm" />}</dd></div>
+    <div class="flex items-center gap-2"><Icon name="clock" /><dt class="sr-only">Time needed</dt><dd>{g.minutes ? `About ${g.minutes} minutes` : <Unverified what="not timed yet" />}</dd></div>
+    <div class="flex items-center gap-2"><Icon name="gauge" /><dt class="sr-only">Difficulty</dt><dd>{g.difficulty}</dd></div>
+    <div class="flex items-center gap-2"><dt class="sr-only">Cost</dt><dd><CostBadge type={tool.costType} /></dd></div>
+    <div class="flex items-center gap-2"><dt class="sr-only">Tool</dt><dd><a href={`/tools/${tool.id}`}>About {tool.name}</a></dd></div>
+  </dl>
+  <p class="mt-4 print:hidden"><button type="button" id="print" class="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-3 font-semibold"><Icon name="printer" />Print this guide</button></p>
+
+  <section aria-labelledby="before" class="mt-8">
+    <h2 id="before" class="text-2xl font-bold">Before you start</h2>
+    <ul class="mt-2 list-disc pl-5 space-y-1 max-w-[70ch]">{g.before.map((b) => <li>{b}</li>)}</ul>
+  </section>
+
+  <section aria-labelledby="steps" class="mt-10">
+    <h2 id="steps" class="text-2xl font-bold">Steps</h2>
+    <p id="progress" class="mt-1 text-base text-muted print:hidden" aria-live="polite"></p>
+    <div class="guide-content max-w-[75ch]"><Content components={{ Steps, Step, Shot }} /></div>
+  </section>
+
+  <section aria-labelledby="wrong" class="mt-10">
+    <h2 id="wrong" class="text-2xl font-bold">If something goes wrong</h2>
+    <dl class="mt-3 space-y-3 max-w-[70ch]">
+      {g.troubleshooting.map((t) => <div><dt class="font-bold">{t.problem}</dt><dd>{t.fix}</dd></div>)}
+    </dl>
+  </section>
+
+  <section aria-labelledby="undo" class="mt-10">
+    <h2 id="undo" class="text-2xl font-bold">Undo it</h2>
+    <ul class="mt-2 list-disc pl-5 space-y-1 max-w-[70ch]">{g.undo.map((u) => <li>{u}</li>)}</ul>
+  </section>
+
+  <section aria-labelledby="stick" class="mt-10 rounded-2xl border-2 border-accent bg-surface p-6">
+    <h2 id="stick" class="flex items-center gap-2 text-2xl font-bold"><Icon name="pin" class="text-accent" />Make it stick</h2>
+    <p class="mt-1 text-muted">{survey.crossTab.pct}% of students in our survey who already use built-in tools still spend 4+ hours a day on their phone. These tips stop you undoing it the moment you're bored.</p>
+    <ul class="mt-3 list-disc pl-5 space-y-1">{g.makeItStick.map((m) => <li>{m}</li>)}</ul>
+  </section>
+
+  <section aria-labelledby="next" class="mt-10 print:hidden">
+    <h2 id="next" class="text-2xl font-bold">Next: pair it with…</h2>
+    <ul class="mt-2 space-y-1">{g.next.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+  </section>
+</Base>
+
+<style is:global>
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    header, footer, nav, .step-done, #progress { display: none !important; }
+    main { box-shadow: none !important; border: none !important; margin: 0 !important; padding: 0 !important; }
+    .guide-step { break-inside: avoid; border: 1px solid #999 !important; background: #fff !important; }
+    .shot { max-width: 50% !important; }
+    a { color: #000 !important; }
+  }
+</style>
+
+<script>
+  // Step checkboxes: saved only in this browser. Works (without saving) if storage is blocked.
+  function setup() {
+    const boxes = [...document.querySelectorAll<HTMLInputElement>('.guide-step input[data-step]')];
+    if (!boxes.length) return;
+    document.querySelector('#print')?.addEventListener('click', () => window.print());
+    const key = `guide:${location.pathname}`;
+    let saved: number[] = [];
+    try { saved = JSON.parse(localStorage.getItem(key) ?? '[]'); } catch { /* storage blocked */ }
+    const progress = document.querySelector('#progress')!;
+    const update = () => {
+      const done = boxes.filter((b) => b.checked).map((b) => Number(b.dataset.step));
+      progress.textContent = `${done.length} of ${boxes.length} steps done`;
+      try { localStorage.setItem(key, JSON.stringify(done)); } catch { /* storage blocked */ }
+    };
+    boxes.forEach((b) => { b.checked = saved.includes(Number(b.dataset.step)); b.addEventListener('change', update); });
+    progress.textContent = `${boxes.filter((b) => b.checked).length} of ${boxes.length} steps done`;
+  }
+  document.addEventListener('astro:page-load', setup);
+</script>

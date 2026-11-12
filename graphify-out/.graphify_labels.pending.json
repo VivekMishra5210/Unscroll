@@ -3,7 +3,7 @@
   "1": "scripts",
   "2": "Base.astro",
   "3": "CLAUDE.md — Unscroll (Digital Wellness Resource Hub)",
-  "4": "DisplayControls.tsx",
+  "4": "compare.astro",
   "5": "tsconfig.json",
   "6": "survey.test.mjs",
   "7": "spec.md — Digital Wellness Resource Hub (\"Unscroll\")",
@@ -14,8 +14,14 @@
   "12": "4. Resources (12) and comparison data",
   "13": "Verification log: official product information",
   "14": "labels.ts",
-  "15": "Icon.astro",
+  "15": "recommend.ts",
   "16": "Resource comparison",
-  "17": "BarChart.astro",
-  "18": "accessibility-axe-report.md"
+  "17": "about.astro",
+  "18": "accessibility-axe-report.md",
+  "19": "screenshot-privacy-log.md",
+  "20": "g1.mdx",
+  "21": "g2.mdx",
+  "22": "g3.mdx",
+  "23": "g4.mdx",
+  "24": "g5.mdx"
 }

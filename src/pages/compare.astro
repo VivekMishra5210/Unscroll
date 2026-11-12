@@ -3,14 +3,14 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import CostBadge from '../components/CostBadge.astro';
 import ComparePicker from '../components/ComparePicker';
-import { getTools, getCategories } from '../lib/data';
+import { getTools, getCategories, getGuides } from '../lib/data';
 import { criteria } from '../lib/comparison';
 import { COST } from '../lib/labels';
 import survey from '../../data/survey-summary.json';
 
 const tools = await getTools();
 const categories = await getCategories();
-const all = criteria(categories);
+const all = criteria(categories, (await getGuides()).map((g) => g.id));
 const cols = all.filter((c) => c.short);
 const pickRows = all.filter((c) => !['mainLimitation', 'checked', 'category'].includes(c.key))
   .map((c) => ({ label: c.label, values: Object.fromEntries(tools.map((t) => [t.id, c.value(t)])) }));

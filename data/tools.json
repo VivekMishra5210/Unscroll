@@ -47,6 +47,7 @@
       "When an app timer runs out, the app icon turns grey. Tapping it shows \"App paused: Your Instagram timer ran out. It'll start again tomorrow, or you can update the app timer in the Digital Wellbeing app.\" Timers reset at midnight.",
       "At bedtime the whole screen turns grey."
     ],
+    "findIt": "Settings → Digital Wellbeing & parental controls. There may be no app icon; that is normal.",
     "guideId": "g1",
     "problems": [
       "instagram",
@@ -407,6 +408,9 @@
       2,
       3
     ],
+    "freeStrictness": [
+      2
+    ],
     "limitations": [
       "The useful \"can't quit\" features are paid.",
       "Account required."
@@ -690,6 +694,9 @@
     "strictness": [
       3
     ],
+    "freeStrictness": [
+      2
+    ],
     "limitations": [
       "Strict locks can trap you if you set them carelessly.",
       "Desktop only.",
@@ -785,6 +792,7 @@
       "Sleep mode: toggle, start time, end time, choose days, Save. The screen says notifications are muted and people will see you're in sleep mode.",
       "Instagram's help centre describes an older path via Your activity → Time spent."
     ],
+    "findIt": "In Instagram: Profile → ☰ Settings and activity → Time management.",
     "guideId": "g2",
     "problems": [
       "instagram",

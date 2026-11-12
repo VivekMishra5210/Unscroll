@@ -1,0 +1,49 @@
+---
+title: Do a 10-minute privacy check
+toolId: google-checkups
+order: 5
+summary: Run Google's Security and Privacy Checkups, then check whether your email showed up in a data breach. Free.
+draft: true
+testedOn: Redmi Note 13 5G, HyperOS 3.0.4.0, Android 15
+difficulty: Easy
+before:
+  - Your Google account sign-in, on your phone or laptop.
+  - "If you take screenshots: blur your email, name, photo, device names and locations, or use a fresh test account."
+troubleshooting:
+  - problem: I see a device I don't recognise.
+    fix: Remove it in Security Checkup and change your Google password.
+  - problem: Have I Been Pwned found my email in a breach.
+    fix: Change the password for that site, and anywhere you reused it. A password manager like Bitwarden makes unique passwords easy.
+undo:
+  - The checkups only review your settings. You can change any of them again at myaccount.google.com.
+makeItStick:
+  - Turn on 2-Step Verification, so a leaked password alone isn't enough.
+  - Set activity auto-delete, so the checkup keeps working after you close it.
+  - Sign up for Notify me so you hear about future breaches.
+next:
+  - label: About Bitwarden (free password manager)
+    href: /tools/bitwarden
+  - label: About Have I Been Pwned
+    href: /tools/hibp
+---
+
+<Steps>
+  <Step n={1} title="Open myaccount.google.com/security-checkup">
+  </Step>
+  <Step n={2} title="Review your devices and remove any you don't recognise">
+  </Step>
+  <Step n={3} title="Check recent security activity and third-party access">
+  </Step>
+  <Step n={4} title="Turn on 2-Step Verification">
+  </Step>
+  <Step n={5} title="Open myaccount.google.com/privacycheckup and set auto-delete">
+    Also review your ad settings.
+  </Step>
+  <Step n={6} title="Open haveibeenpwned.com and check your email">
+  </Step>
+  <Step n={7} title="If it was found, change that password">
+  </Step>
+  <Step n={8} title="Sign up for Notify me">
+    It needs your email and a verification link.
+  </Step>
+</Steps>
