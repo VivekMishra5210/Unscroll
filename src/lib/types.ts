@@ -16,7 +16,7 @@ export const sourceSchema = z
     type: z.enum(['official', 'store', 'third-party', 'device']),
     url: z.string().url().optional(),
     checked: isoDate,
-    screenshot: z.string().optional(), // file in inputs/verification/
+    screenshot: z.string().optional(), // file in evidence/verification/ (raw original in inputs/verification/, gitignored)
     note: z.string().optional(),
   })
   .refine((s) => s.type === 'device' || s.url, { message: 'Non-device sources need a url' });

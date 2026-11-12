@@ -9,7 +9,7 @@ const guides = await getGuides();
 type File = { file: string; label: string };
 type Item = { need: string; pages: { href: string; label: string }[]; files: File[]; pending?: string };
 const items: Item[] = [
-  { need: 'Website link', pages: [{ href: '/', label: SITE.url.replace('https://', '') }], files: [] },
+  { need: 'Website link', pages: [{ href: SITE.url, label: SITE.url.replace('https://', '') }], files: [] },
   { need: 'Resource comparison', pages: [{ href: '/compare', label: 'Compare page' }], files: [{ file: 'resource-comparison.csv', label: 'Comparison (CSV)' }, { file: 'resource-comparison.md', label: 'Comparison (Markdown)' }] },
   { need: 'Source links and dates checked', pages: [{ href: '/evidence/sources', label: 'Sources and dates' }], files: [{ file: 'sources-and-dates.md', label: 'Sources and dates' }, { file: 'verification-log.md', label: "Student's own verification log" }] },
   { need: 'Setup guides (3 required, 5 planned)', pages: [{ href: '/guides', label: `Guides (${guides.length} of 5 published)` }], files: [], pending: guides.length < 5 ? 'Guides are published once the student adds screenshots and confirms the steps.' : undefined },

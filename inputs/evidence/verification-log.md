@@ -5,7 +5,7 @@
 - **Date checked:** 11 Nov 2026
 - **Devices:** Redmi Note 13 5G (HyperOS 3.0.4.0.VNQINXM, Android 15, build AP3A.240905.015.A2), Windows laptop with Chrome
 - **Source types:** O = official website / help centre / FAQ · D = checked on our own device (app screen or install test)
-- **Screenshots:** `inputs/verification/` (file names below)
+- **Screenshots:** `evidence/verification/` (file names below; privacy-processed copies with status bars cropped and personal details blurred)
 
 | # | Tool | What we checked | Where | Result | Screenshot |
 |---|---|---|---|---|---|

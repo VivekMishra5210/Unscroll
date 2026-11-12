@@ -49,7 +49,7 @@ ${results.map(([n, r]) => `| ${n} | ${r} |`).join('\n')}
 ${files.sort().map((f) => `- [\`${f}\`](${f})`).join('\n')}
 ${screens.length ? `\nPage screenshots (\`npm run snap\`): ${screens.map((s) => `\`screens/${s}/\``).join(', ')}` : ''}
 
-The student's own verification log is \`inputs/evidence/verification-log.md\` (screenshots in \`inputs/verification/\`).
+The student's own verification log is \`inputs/evidence/verification-log.md\` (privacy-processed screenshots in \`verification/\`).
 `);
 const failed = results.filter(([, r]) => r !== 'Pass');
 console.log(`\nEvidence pack: ${results.length - failed.length}/${steps.length} steps passed${failed.length ? `; failed: ${failed.map(([n]) => n).join(', ')}` : ''}. See evidence/README.md`);

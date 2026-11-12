@@ -16,6 +16,7 @@
     "snap": "node scripts/snap.mjs",
     "sus": "node scripts/sus.mjs",
     "screenshots": "node scripts/process-screenshots.mjs",
+    "screenshots:verification": "node scripts/process-verification.mjs",
     "evidence": "node scripts/evidence.mjs",
     "test:unit": "node --experimental-strip-types --no-warnings --test \"tests/**/*.test.{mjs,ts}\""
   },
