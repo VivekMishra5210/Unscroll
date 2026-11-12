@@ -1,4 +1,5 @@
-// Screenshot pipeline (spec §6.4): inputs/guides/gN/NN.png → src/assets/guides/gN/NN.png
+// Screenshot pipeline (spec §6.4): inputs/guides/gN/NN.png|jpeg (or NNb) → src/assets/guides/gN/NN.png
+// - a shot marked "publish": false in blur.json is reviewed and logged but never exported
 // - blurs boxes listed in inputs/guides/gN/blur.json (percent of the original image), unreadably
 // - crops the phone status bar by default (top 4% of portrait images), or a custom crop
 // - strips all metadata (EXIF, GPS, device info): sharp drops it unless asked to keep it
@@ -30,8 +31,10 @@ export async function processImage(buf, { blur = [], crop } = {}) {
     r.width = Math.min(r.width, W - r.left);
     r.height = Math.min(r.height, H - r.top);
     if (r.width < 1 || r.height < 1) continue;
-    const small = await sharp(buf).extract(r).resize(Math.max(1, Math.round(r.width / 20)), Math.max(1, Math.round(r.height / 20)), { kernel: 'nearest' }).toBuffer();
-    const patch = await sharp(small).resize(r.width, r.height, { kernel: 'nearest' }).blur(8).toBuffer();
+    // Blocks scale with the image (≥4% of its long side), so large areas like faces become unrecognisable too.
+    const block = Math.max(20, Math.round(Math.max(W, H) * 0.04));
+    const small = await sharp(buf).extract(r).resize(Math.max(1, Math.round(r.width / block)), Math.max(1, Math.round(r.height / block)), { kernel: 'nearest' }).toBuffer();
+    const patch = await sharp(small).resize(r.width, r.height, { kernel: 'nearest' }).blur(Math.max(8, block / 2)).toBuffer();
     patches.push({ input: patch, left: r.left, top: r.top });
   }
   let out = await sharp(buf).composite(patches).png().toBuffer();
@@ -61,20 +64,22 @@ async function main(check) {
   const problems = [];
   for (const g of readdirSync(IN).filter((d) => /^g\d$/.test(d) && statSync(join(IN, d)).isDirectory()).sort()) {
     const dir = join(IN, g);
-    const files = readdirSync(dir).filter((f) => /^\d\d\.png$/i.test(f)).sort();
+    const files = readdirSync(dir).filter((f) => /^\d\d[a-z]?\.(png|jpe?g)$/i.test(f)).sort();
     if (!files.length) continue;
     const cfgPath = join(dir, 'blur.json');
     const cfg = existsSync(cfgPath) ? JSON.parse(readFileSync(cfgPath, 'utf8')) : {};
     mkdirSync(join(OUT, g), { recursive: true });
     for (const f of files) {
       const c = cfg[f] ?? {};
-      const outFile = join(OUT, g, f.toLowerCase());
+      const outFile = join(OUT, g, f.toLowerCase().replace(/\.(png|jpe?g)$/, '.png'));
+      const publish = c.publish !== false;
       const buf = readFileSync(join(dir, f));
       const { width, height } = await sharp(buf).metadata();
       if (!c.reviewed || !c.seen) problems.push(`${g}/${f}: not privacy-reviewed yet (add "seen" and "reviewed" in ${cfgPath})`);
-      if (check) { if (!existsSync(outFile)) problems.push(`${g}/${f}: not exported (run npm run screenshots)`); }
+      if (!publish) { /* reviewed, kept out of the site */ }
+      else if (check) { if (!existsSync(outFile)) problems.push(`${g}/${f}: not exported (run npm run screenshots)`); }
       else writeFileSync(outFile, await processImage(buf, c));
-      rows.push(`| ${g.toUpperCase()} | ${f} | ${c.seen ?? '⚠️ Not reviewed yet'} | ${describe(c, height > width)} | ${c.reviewed ?? '—'} |`);
+      rows.push(`| ${g.toUpperCase()} | ${f} | ${c.seen ?? '⚠️ Not reviewed yet'} | ${publish ? describe(c, height > width) : `Not published: ${c.why ?? 'not needed'}`} | ${c.reviewed ?? '—'} |`);
     }
   }
   if (!check) {

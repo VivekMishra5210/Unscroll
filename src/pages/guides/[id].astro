@@ -23,7 +23,7 @@ const { Content } = await render((await getEntry('guides', g.id))!);
   <p class="text-sm print:hidden"><a href="/guides">All guides</a> <span aria-hidden="true">/</span> Guide {g.order}</p>
   {g.draft && (
     <p class="mt-3 rounded-lg border-2 border-freemium p-3 font-semibold text-freemium print:hidden">
-      Draft: these steps come from official help pages and haven't been confirmed on a real device yet. Only visible in development.
+      Draft: written from the student's own notes and screenshots, waiting for the student to confirm. Only visible in development.
     </p>
   )}
   <h1 class="mt-2 text-4xl font-bold max-w-[24ch]">{g.title}</h1>
@@ -31,7 +31,7 @@ const { Content } = await render((await getEntry('guides', g.id))!);
 
   <dl class="guide-meta mt-5 flex flex-wrap gap-x-6 gap-y-2 text-base">
     <div class="flex items-center gap-2"><Icon name="smartphone" /><dt class="sr-only">Tested on</dt><dd>{g.testedOn ? `Tested on ${g.testedOn}${g.testedDate ? `, ${formatDate(g.testedDate)}` : ''}` : <Unverified what="device to confirm" />}</dd></div>
-    <div class="flex items-center gap-2"><Icon name="clock" /><dt class="sr-only">Time needed</dt><dd>{g.minutes ? `About ${g.minutes} minutes` : <Unverified what="not timed yet" />}</dd></div>
+    <div class="flex items-center gap-2"><Icon name="clock" /><dt class="sr-only">Time needed</dt><dd>{g.minutes ? `About ${g.minutes} minutes for us; allow longer the first time` : <Unverified what="not timed yet" />}</dd></div>
     <div class="flex items-center gap-2"><Icon name="gauge" /><dt class="sr-only">Difficulty</dt><dd>{g.difficulty}</dd></div>
     <div class="flex items-center gap-2"><dt class="sr-only">Cost</dt><dd><CostBadge type={tool.costType} /></dd></div>
     <div class="flex items-center gap-2"><dt class="sr-only">Tool</dt><dd><a href={`/tools/${tool.id}`}>About {tool.name}</a></dd></div>
@@ -89,7 +89,13 @@ const { Content } = await render((await getEntry('guides', g.id))!);
   function setup() {
     const boxes = [...document.querySelectorAll<HTMLInputElement>('.guide-step input[data-step]')];
     if (!boxes.length) return;
-    document.querySelector('#print')?.addEventListener('click', () => window.print());
+    // Screenshots are lazy-loaded; unloaded ones print as empty grey boxes. Load them all once the page is idle
+    // (so Ctrl+P works too), and make the Print button wait until every image is decoded.
+    const imgs = [...document.querySelectorAll<HTMLImageElement>('.guide-content img')];
+    const loadAll = () => Promise.all(imgs.map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); }));
+    ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(() => loadAll());
+    window.addEventListener('beforeprint', () => { loadAll(); });
+    document.querySelector('#print')?.addEventListener('click', async () => { await loadAll(); window.print(); });
     const key = `guide:${location.pathname}`;
     let saved: number[] = [];
     try { saved = JSON.parse(localStorage.getItem(key) ?? '[]'); } catch { /* storage blocked */ }

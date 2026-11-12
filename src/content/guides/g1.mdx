@@ -1,25 +1,64 @@
 ---
-title: Cap Instagram and calm your nights with Digital Wellbeing
+title: Put a daily timer on any app, and calm your nights with Digital Wellbeing
 toolId: digital-wellbeing
 order: 1
-summary: Set a daily app timer and a Bedtime mode that turns your screen grey and quiet at night. Built into Android, free.
-draft: true
-testedOn: Redmi Note 13 5G, HyperOS 3.0.4.0, Android 15 (also checked on an OPPO phone)
-testedDate: "2026-11-11"
+summary: Set an app timer, a Bedtime mode that turns your phone grey at night, and Focus mode for study time. Built into Android, free.
+draft: false
+testedOn: Redmi Note 13 5G, HyperOS 3.0.4.0, Android 15
+testedDate: "2026-11-12"
+minutes: 2
 difficulty: Easy
 before:
-  - An Android phone (Android 10 or newer). Menu names vary a little by brand.
-  - "Know your current daily Instagram time: you'll set the timer below it."
+  - An Android phone. Menu names can vary a little by brand; these steps are from a Redmi.
+  - Pick the app that eats your time (we used Netflix for the timer and Instagram for Focus).
+shots:
+  "02":
+    alt: Phone Settings list with "Digital Wellbeing & parental controls" highlighted, between Battery and Xiaomi Account.
+    highlight: { x: 3, y: 47.4, w: 94, h: 5.2 }
+  "04":
+    alt: Digital Wellbeing settings with the "Show icon in the app list" switch turned on.
+    highlight: { x: 3, y: 70.7, w: 94, h: 4.4 }
+  "05":
+    alt: The "Ways to disconnect" menu listing App timers, Bedtime mode, Focus and Screen time reminders; App timers is highlighted.
+    highlight: { x: 4, y: 14.4, w: 60, h: 5.2 }
+  "06":
+    alt: App timers list with an hourglass button next to each app; the hourglass next to Netflix is highlighted.
+    highlight: { x: 85, y: 28.1, w: 12, h: 4.8 }
+  "07":
+    alt: "Set app timer dialog: 0 hours 30 minutes selected, with the note that the timer resets at midnight; OK is highlighted."
+    highlight: { x: 77, y: 65.1, w: 11, h: 3.7 }
+  "08":
+    alt: App timers page now showing Netflix under "With timers" with 30 minutes.
+    highlight: { x: 4, y: 29.2, w: 92, h: 5.7 }
+  "09":
+    alt: Bedtime mode page saying Bedtime mode is off, with Bedtime routine and Customise sections; Bedtime routine is highlighted.
+    highlight: { x: 4, y: 53, w: 92, h: 11.6 }
+  "10":
+    alt: Bedtime routine set to "Use a schedule" from 11:00 pm to 7:00 am on every day of the week.
+    highlight: { x: 8, y: 17.7, w: 86, h: 26.1 }
+  "11":
+    alt: Customise section with Do Not Disturb for Bedtime mode turned on and "Screen options at bedtime" highlighted.
+    highlight: { x: 8, y: 78.1, w: 84, h: 8.4 }
+  "11b":
+    alt: Screen options at bedtime with Greyscale and Dim the wallpaper turned on; Greyscale is highlighted.
+    highlight: { x: 4, y: 29.2, w: 94, h: 7.8 }
+  "12":
+    alt: Focus page with "Select distracting apps" and a checkbox next to each app; the Instagram checkbox is highlighted.
+    highlight: { x: 86, y: 56.3, w: 10, h: 3.7 }
+  "13":
+    alt: Focus page with Instagram ticked under "Your distracting apps"; the "Turn on now" button is highlighted.
+    highlight: { x: 5, y: 39.4, w: 34, h: 4.4 }
+  "14":
+    alt: Notification "Focus is on. Distracting apps are paused" with Take a break and Turn off now buttons; the Instagram icon is grey.
 troubleshooting:
-  - problem: I can't find Digital Wellbeing in my apps.
-    fix: There may be no app icon. Open Settings → Digital Wellbeing & parental controls. On our Redmi it looked broken until we went in through Settings.
-  - problem: I turned on "Show icon in the app list" but the icon just opens Settings.
-    fix: That's normal on Redmi and OPPO phones. It opens the same Digital Wellbeing page.
+  - problem: I can't find Digital Wellbeing in my apps, even though it's installed.
+    fix: "This confused me too. Open Settings → Digital Wellbeing & parental controls and turn on Show icon in the app list (step 2). After that it shows up with your normal apps."
   - problem: My work or school account apps don't respect the timer.
     fix: Google says some work or school accounts may not work with app timers.
 undo:
-  - "App timer: Ways to disconnect → App timers → tap the hourglass next to the app → delete the timer."
-  - "Bedtime mode: Ways to disconnect → Bedtime mode → turn it off."
+  - "App timer: tap the app in the App timers list and choose Remove timer."
+  - "Bedtime mode: Bedtime routine → choose None."
+  - "Focus: tap Turn off now (or Take a break for a short pause)."
 makeItStick:
   - Set the timer below your current daily average, not at it.
   - Don't pause Bedtime mode "just for 30 minutes"; that's how the habit breaks.
@@ -33,22 +72,54 @@ next:
 
 <Steps>
   <Step n={1} title="Open Settings → Digital Wellbeing & parental controls">
-    Tip: turn on **Show icon in the app list** for a shortcut. The icon opens this same page.
+    Open the Settings app, scroll down and tap **Digital Wellbeing & parental controls**.
+    <Shot guide="g1" n="02" />
   </Step>
-  <Step n={2} title="Tap Ways to disconnect, then App timers">
+  <Step n={2} title="Turn on Show icon in the app list">
+    Scroll down to **Show icon in the app list** and switch it on. Now the Digital Wellbeing app shows up with your normal apps.
+    <Shot guide="g1" n="04" />
   </Step>
-  <Step n={3} title="Find Instagram and tap the hourglass on the right">
+  <Step n={3} title="Under Ways to disconnect, tap App timers">
+    Scroll a little up. Under **Ways to disconnect** you'll find 4 options: App timers, Bedtime mode, Focus and Screen time reminders. Here we go through the first three.
+    <Shot guide="g1" n="05" />
   </Step>
-  <Step n={4} title="Pick a time below your daily average and tap OK">
-    When time runs out, the Instagram icon turns grey and the app pauses until midnight.
+  <Step n={4} title="Find your app and tap the hourglass next to it">
+    You'll see a list of the apps on your phone. There are two ways from here:
+    - **Direct:** tap the hourglass icon next to the app.
+    - **Indirect:** tap the app's name, then tap **App timer**.
+    <Shot guide="g1" n="06" />
   </Step>
-  <Step n={5} id="bedtime" title="Go back to Ways to disconnect, then Bedtime mode">
-    Choose whether Do Not Disturb turns on at bedtime, then tap **Next**.
+  <Step n={5} id="timer" title="Set the time limit and tap OK">
+    Once the time limit is reached, the app is paused and you can't use it until the next day (the timer resets at midnight).
+    <Shot guide="g1" n="07" />
   </Step>
-  <Step n={6} title="Choose Use a schedule, set start, end and days">
-    Or choose **Turn on while charging**. Tap **Done**.
+  <Step n={6} title="Check the app is now under With timers">
+    The app moves into the **With timers** group and shows the limit you set.
+    <Shot guide="g1" n="08" />
   </Step>
-  <Step n={7} title="Check the permission screen, then tap Allow">
-    It asks for daily app usage, motion and light detection during bedtime, and time zone history. The last two are optional: you can switch them off.
+  <Step n={7} id="bedtime" title="Go back and tap Bedtime mode, then Bedtime routine">
+    <Shot guide="g1" n="09" />
+  </Step>
+  <Step n={8} title="Choose Use a schedule and set start, end and days">
+    Or choose **Turn on while charging**.
+    <Shot guide="g1" n="10" />
+  </Step>
+  <Step n={9} title="Open Customise to choose Do Not Disturb and screen options">
+    Do Not Disturb for Bedtime mode limits notifications, so only starred contacts, repeat callers and alarms reach you.
+    <Shot guide="g1" n="11" />
+  </Step>
+  <Step n={10} title="In Screen options, turn on Greyscale">
+    You can also dim the wallpaper. Once Bedtime mode turns on, the whole phone turns grey, which helps you wind down for sleep.
+    <Shot guide="g1" n="11b" />
+  </Step>
+  <Step n={11} id="focus" title="Go back, tap Focus and tick your distracting apps">
+    <Shot guide="g1" n="12" />
+  </Step>
+  <Step n={12} title="Tap Turn on now, or Set a schedule">
+    <Shot guide="g1" n="13" />
+  </Step>
+  <Step n={13} title="Check the notification: distracting apps are paused">
+    The selected apps are paused and their icons turn grey. You get a notification when Focus turns on and when it turns off.
+    <Shot guide="g1" n="14" />
   </Step>
 </Steps>

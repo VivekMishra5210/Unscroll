@@ -2,20 +2,46 @@
 title: Block distracting sites while you study
 toolId: leechblock-ng
 order: 3
-summary: Use LeechBlock NG to block Instagram, YouTube Shorts and other sites during study hours. Free and open source.
-draft: true
-testedOn: HP Omen 16-xd0xxx, Windows, Chrome 157
+summary: Use LeechBlock NG to block Instagram, YouTube or any other site during your study hours. Free and open source.
+draft: false
+testedOn: HP Omen 16-xd0xxx, Windows 11, Chrome 157
+testedDate: "2026-11-12"
+minutes: 5
 difficulty: Medium
 before:
-  - Chrome, Brave or Edge on your laptop (Firefox works too).
-  - Decide your study hours, for example 9:00 to 17:00 on weekdays.
+  - Chrome on your laptop (Brave and Edge use the same Chrome Web Store).
+  - Decide which sites to block and your study hours, for example 0930–1230 and 1300–1600 on weekdays.
+shots:
+  "02":
+    alt: Google result for Chrome Web Store at chromewebstore.google.com.
+    highlight: { x: 4, y: 3, w: 34, h: 13 }
+  "03":
+    alt: Chrome Web Store search box with "Leechblock NG" typed and the LeechBlock NG extension suggested.
+    highlight: { x: 47, y: 47, w: 29, h: 36 }
+  "04":
+    alt: Search result for LeechBlock NG showing the green Featured badge and a 4.9 star rating.
+    highlight: { x: 44, y: 33, w: 8.5, h: 5.5 }
+  "05":
+    alt: LeechBlock NG page on the Chrome Web Store with the blue "Add to Chrome" button highlighted.
+    highlight: { x: 78.5, y: 4.5, w: 12, h: 8 }
+  "06":
+    alt: Chrome toolbar (bookmarks blurred) with the puzzle-piece Extensions icon highlighted.
+    highlight: { x: 81, y: 14, w: 8, h: 15 }
+  "07":
+    alt: Extensions menu listing LeechBlock NG with a pin button.
+    highlight: { x: 0, y: 5, w: 100, h: 42 }
+  "08":
+    alt: "LeechBlock menu: Options, Lockdown, Override, Statistics and more; Options is highlighted."
+    highlight: { x: 22, y: 26.5, w: 67, h: 6.5 }
+  "09":
+    alt: Block set filled in with the name Instagram, the site instagram.com, a time period of 0000-2400, Monday to Friday ticked, a redirect page and "Immediately block" ticked.
 troubleshooting:
   - problem: The block stopped working.
     fix: It only works in the browser where you installed it. Check it's still on at chrome://extensions.
   - problem: I keep switching it off when I'm bored.
     fix: Turn on the advanced protection in "Make it stick" below.
 undo:
-  - Open LeechBlock's options and delete or edit the block set.
+  - "Do this on the block set you want to unblock: click Reset Options to Defaults at the bottom. A pop-up reminds you to save; click OK, then click Save Options. The site is unblocked again."
   - Or remove the extension at chrome://extensions.
 makeItStick:
   - Options → Show full options → Show advanced options → tick "Prevent access to Extensions page at times when these sites are blocked".
@@ -29,18 +55,43 @@ next:
 ---
 
 <Steps>
-  <Step n={1} title="Open LeechBlock NG on the Chrome Web Store, tap Add to Chrome">
+  <Step n={1} title="In Chrome, search for Chrome Web Store and open it">
+    <Shot guide="g3" n="02" />
   </Step>
-  <Step n={2} title="Pin the extension so its icon stays visible">
+  <Step n={2} title="Search for LeechBlock NG and click the extension">
+    It shows **Featured**, so you can tell it's the right one.
+    <Shot guide="g3" n="03" />
+    <Shot guide="g3" n="04" />
   </Step>
-  <Step n={3} title="Open its Options and name Block Set 1 'Study'">
+  <Step n={3} title="Click Add to Chrome to install it">
+    <Shot guide="g3" n="05" />
   </Step>
-  <Step n={4} title="List the sites to block, one per line">
-    For example `instagram.com`, `youtube.com/shorts`, `reddit.com`.
+  <Step n={4} title="Click the puzzle icon (top right), then LeechBlock NG">
+    You can pin it here so its icon stays in the toolbar.
+    <Shot guide="g3" n="06" />
+    <Shot guide="g3" n="07" />
   </Step>
-  <Step n={5} title="Set your study times and days">
-    For example 0900–1700, and/or a limit such as 10 minutes per hour.
+  <Step n={5} title="Click Options">
+    You'll see a list of things like Options, Lockdown and Override. **Options** is where you set which sites to block.
+    <Shot guide="g3" n="08" />
   </Step>
-  <Step n={6} title="Tap Save Options, then test by opening instagram.com">
+  <Step n={6} title="In Block Set 1, enter a name and the sites">
+    The options page has Block Set 1, Block Set 2, Block Set 3… plus General and About. Each block set is for a different group of sites.
+
+    **What to block:**
+    1. Enter a custom name for the block set (anything you want).
+    2. Enter the domain names of the sites you want to block, one per line, for example `instagram.com`.
+    <Shot guide="g3" n="09" />
+  </Step>
+  <Step n={7} title="Under When to block, enter time periods and days">
+    1. Enter the time periods to block, for example `0930-1230,1300-1600,1800-2100`, or click **All Day** to block the whole day.
+    2. Tick the days of the week to block.
+  </Step>
+  <Step n={8} title="Under How to block, choose the page shown instead">
+    1. Enter the full URL of the page you want to see instead of the blocked site.
+    2. Tick **Immediately block pages on these sites once blocking conditions are met**.
+  </Step>
+  <Step n={9} title="Click Save Options, then try opening the blocked site">
+    The site is now blocked at the times and days you set. It redirects to the page you entered under How to block. To block more sites separately, use Block Set 2, Block Set 3 and so on, in the same way.
   </Step>
 </Steps>

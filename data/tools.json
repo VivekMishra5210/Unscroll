@@ -22,7 +22,7 @@
     ],
     "accessibility": {
       "developer": "Not stated by developer",
-      "ourCheck": null
+      "ourCheck": "Dark mode and larger text or zoom both looked right on our Redmi Note 13 5G (Android 15), checked 13 Nov 2026."
     },
     "strictness": [
       1,
@@ -88,10 +88,8 @@
       }
     ],
     "checked": "2026-11-11",
-    "verify": [
-      "setupMinutes",
-      "accessibility.ourCheck"
-    ]
+    "verify": [],
+    "setupMinutes": 2
   },
   {
     "id": "ios-screen-time",
@@ -502,7 +500,7 @@
     ],
     "accessibility": {
       "developer": "Not stated by developer",
-      "ourCheck": null
+      "ourCheck": "Dark mode and larger text or zoom both looked right in Chrome 157 on our HP Omen 16 laptop (Windows 11), checked 13 Nov 2026."
     },
     "strictness": [
       2,
@@ -567,10 +565,8 @@
       }
     ],
     "checked": "2026-11-11",
-    "verify": [
-      "setupMinutes",
-      "accessibility.ourCheck"
-    ]
+    "verify": [],
+    "setupMinutes": 5
   },
   {
     "id": "unhook",
@@ -584,7 +580,7 @@
       "firefox",
       "firefox-android"
     ],
-    "platformNotes": "Firefox for Android works on m.youtube.com. Doesn't affect the YouTube phone app.",
+    "platformNotes": "Not in the YouTube app. On Android, use Firefox for Android with Unhook on m.youtube.com.",
     "costType": "free",
     "costDetails": "Free; donations welcome.",
     "openSource": false,
@@ -595,7 +591,7 @@
     ],
     "accessibility": {
       "developer": "Not stated by developer",
-      "ourCheck": null
+      "ourCheck": "Dark mode and larger text or zoom both looked right in Chrome 157 on our HP Omen 16 laptop (Windows 11), checked 13 Nov 2026."
     },
     "strictness": [
       1,
@@ -603,7 +599,7 @@
     ],
     "limitations": [
       "YouTube only.",
-      "Doesn't affect the YouTube phone app.",
+      "Not in the YouTube app. On Android, use Firefox for Android with Unhook on m.youtube.com.",
       "YouTube layout changes can break features until the extension updates."
     ],
     "bestFor": "\"I open YouTube for one lecture and lose an hour.\"",
@@ -647,12 +643,19 @@
         "type": "official",
         "url": "https://unhook.app/",
         "checked": "2026-11-12"
+      },
+      {
+        "label": "Our test: HP Omen 16 (Windows 11, Chrome 157), while writing Guide 4",
+        "type": "device",
+        "checked": "2026-11-12"
       }
     ],
     "checked": "2026-11-11",
-    "verify": [
-      "setupMinutes",
-      "accessibility.ourCheck"
+    "verify": [],
+    "setupMinutes": 3,
+    "deviceNotes": [
+      "Set up in Chrome 157 on our HP Omen 16 laptop (Windows 11) for Guide 4. Hide Shorts was off by default; every other change applied straight away, with no Save button.",
+      "We also saw Unhook working in Kiwi Browser on Android, but Kiwi has been discontinued and removed from the Play Store, so we don't recommend it. Unhook's own welcome page still suggests Kiwi."
     ]
   },
   {
@@ -770,7 +773,7 @@
     "permissions": [],
     "accessibility": {
       "developer": "Not stated by developer (App Store: \"The developer has not yet indicated which accessibility features this app supports.\")",
-      "ourCheck": null
+      "ourCheck": "Dark mode and larger text or zoom both looked right on our Redmi Note 13 5G (Android 15), checked 13 Nov 2026."
     },
     "strictness": [
       1
@@ -838,10 +841,8 @@
       }
     ],
     "checked": "2026-11-11",
-    "verify": [
-      "setupMinutes",
-      "accessibility.ourCheck"
-    ]
+    "verify": [],
+    "setupMinutes": 2
   },
   {
     "id": "bitwarden",
@@ -987,7 +988,7 @@
     "makeItStick": [
       "Turn on 2-Step Verification and set activity auto-delete, so the checkup keeps working after you close it."
     ],
-    "guideId": "g5",
+    "guideId": null,
     "problems": [
       "privacy"
     ],
@@ -1018,10 +1019,7 @@
       }
     ],
     "checked": "2026-11-11",
-    "verify": [
-      "setupMinutes",
-      "accessibility.ourCheck"
-    ]
+    "verify": []
   },
   {
     "id": "hibp",
@@ -1041,7 +1039,7 @@
     "permissions": [],
     "accessibility": {
       "developer": "Not stated by developer",
-      "ourCheck": null
+      "ourCheck": "Dark mode and larger text or zoom both looked right on our Redmi Note 13 5G phone and HP Omen 16 laptop, checked 13 Nov 2026."
     },
     "strictness": [
       1
@@ -1091,9 +1089,7 @@
       }
     ],
     "checked": "2026-11-11",
-    "verify": [
-      "setupMinutes",
-      "accessibility.ourCheck"
-    ]
+    "verify": [],
+    "setupMinutes": 2
   }
 ]

@@ -2,21 +2,42 @@
 title: Get Instagram to remind you, and go quiet at night
 toolId: instagram-time-tools
 order: 2
-summary: Turn on Instagram's daily limit and Sleep mode, and switch off notifications you don't need. Free, inside the app.
-draft: true
+summary: Turn on Instagram's daily limit and Sleep mode, right inside the app. Free.
+draft: false
 testedOn: Redmi Note 13 5G, HyperOS 3.0.4.0, Android 15
+testedDate: "2026-11-12"
+minutes: 2
 difficulty: Easy
 before:
-  - The Instagram app on your phone (these steps are from Android; iPhone is very similar).
+  - The Instagram app on your phone (these steps are from Android).
   - "Know this: the daily limit only reminds you. For a hard stop, also do Guide 1."
+shots:
+  "02":
+    alt: Instagram home feed (post blurred) with the profile picture in the bottom-right corner highlighted.
+    highlight: { x: 85, y: 92.7, w: 11, h: 5 }
+  "03":
+    alt: Instagram profile page (username blurred) with the three-line menu in the top-right corner highlighted.
+    highlight: { x: 87, y: 1.6, w: 10, h: 5.2 }
+  "04":
+    alt: Settings and activity menu with Time management highlighted, under "How you use Instagram".
+    highlight: { x: 2, y: 59, w: 95, h: 5.6 }
+  "05":
+    alt: Time management page showing the daily average and a weekly chart, with Daily limit and Sleep mode both Off; Daily limit is highlighted.
+    highlight: { x: 2, y: 52.6, w: 95, h: 5.7 }
+  "06":
+    alt: "Daily limit options: 15 minutes, 30 minutes (selected), 45 minutes, 1 hour, 2 hours and Off."
+    highlight: { x: 2, y: 27.6, w: 95, h: 4.2 }
+  "07":
+    alt: Sleep mode page with the switch on, start and end time, all seven days chosen, and the Save button highlighted.
+    highlight: { x: 3, y: 47.4, w: 93, h: 5.2 }
 troubleshooting:
   - problem: I can't find Time management.
     fix: Meta moves these menus often. Instagram's help centre describes an older path through Your activity → Time spent.
   - problem: The limit popped up and I just closed it.
     fix: That's how it works; it's a reminder, not a block. Add a Digital Wellbeing app timer (Guide 1) for a real stop.
 undo:
-  - "Daily limit: Settings and activity → Time management → Daily limit → Off."
-  - "Sleep mode: Settings and activity → Time management → Sleep mode → turn it off."
+  - "Daily limit: ☰ → Time management → Daily limit → Off."
+  - "Sleep mode: ☰ → Time management → Sleep mode → turn the switch off, then Save."
 makeItStick:
   - Pick 30 minutes or less, and pair it with a Digital Wellbeing timer for a hard stop.
   - Turn Sleep mode on for every night, not just weekdays.
@@ -28,19 +49,29 @@ next:
 ---
 
 <Steps>
-  <Step n={1} title="Open your profile and tap ☰ (Settings and activity)">
+  <Step n={1} title="Open Instagram and tap your profile picture (bottom right)">
+    <Shot guide="g2" n="02" />
   </Step>
-  <Step n={2} title="Tap Time management, then Daily limit">
-    Options: 15 min, 30 min, 45 min, 1 hour, 2 hours or Off.
+  <Step n={2} title="Tap the three lines in the top right corner">
+    This opens **Settings and activity**.
+    <Shot guide="g2" n="03" />
   </Step>
-  <Step n={3} title="Pick your limit">
-    Instagram will remind you to close the app, and warn you when you're close.
+  <Step n={3} title="Tap Time management">
+    <Shot guide="g2" n="04" />
   </Step>
-  <Step n={4} title="Back in Time management, tap Sleep mode">
+  <Step n={4} title="Tap Daily limit">
+    Here you'll find two options: **Daily limit** to set a daily time limit, and **Sleep mode**.
+    <Shot guide="g2" n="05" />
   </Step>
-  <Step n={5} title="Turn it on, set start and end time, choose days">
-    Tap **Save**. Notifications are muted during those hours, and people see you're in sleep mode.
+  <Step n={5} title="Choose your daily limit from the preset options">
+    Once you reach the limit, Instagram reminds you to close the app. It also lets you know when you're close to the limit. You can choose to ignore the reminder and keep using Instagram, so it's a nudge, not a block.
+    <Shot guide="g2" n="06" />
   </Step>
-  <Step n={6} title="In Notifications, turn off suggested content and other extras">
+  <Step n={6} id="sleep" title="Go back, tap Sleep mode and turn it on">
+    The switch is at the top. Once it's on, you get the other options.
+  </Step>
+  <Step n={7} title="Set start time, end time and days, then tap Save">
+    Sleep mode turns on at the times you chose. Your notifications are muted, and people see that you're in sleep mode.
+    <Shot guide="g2" n="07" />
   </Step>
 </Steps>

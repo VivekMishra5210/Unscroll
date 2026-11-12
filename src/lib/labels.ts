@@ -29,11 +29,11 @@ export const STRICTNESS = { 1: 'Gentle reminder', 2: 'Pause / friction', 3: 'Har
 export const SOURCE_TYPE = { official: 'Official site', store: 'Official store listing', 'third-party': 'Third-party report', device: 'Checked by us' } as const;
 
 export const GUIDES = [
-  { id: 'g1', title: 'Set app timers and Bedtime mode with Digital Wellbeing', device: 'Android', tool: 'digital-wellbeing' },
-  { id: 'g2', title: 'Instagram: daily limit, Sleep mode, fewer notifications', device: 'Android (iPhone notes)', tool: 'instagram-time-tools' },
+  { id: 'g1', title: 'App timers, Bedtime mode and Focus with Digital Wellbeing', device: 'Android', tool: 'digital-wellbeing' },
+  { id: 'g2', title: 'Instagram: daily limit and Sleep mode', device: 'Android', tool: 'instagram-time-tools' },
   { id: 'g3', title: 'Block distracting sites while studying with LeechBlock NG', device: 'Chrome/Brave on Windows', tool: 'leechblock-ng' },
   { id: 'g4', title: 'Hide YouTube Shorts and recommendations with Unhook', device: 'Chrome on Windows', tool: 'unhook' },
-  { id: 'g5', title: '10-minute privacy check: Google Checkups + Have I Been Pwned', device: 'Phone or laptop browser', tool: 'google-checkups' },
+  { id: 'g5', title: 'Check if your email was in a data breach (Have I Been Pwned)', device: 'Any browser', tool: 'hibp' },
 ] as const;
 
 export const formatDate = (iso: string) =>

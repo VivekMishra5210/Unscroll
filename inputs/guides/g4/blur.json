@@ -1,0 +1,10 @@
+{
+  "01.jpeg": { "blur": [{ "x": 0, "y": 93, "w": 100, "h": 7, "why": "browser history suggestion" }], "seen": "Address-bar suggestions; the cut-off last row is from browsing history", "reviewed": "2026-11-12" },
+  "02.jpeg": { "seen": "Nothing personal (Google result)", "reviewed": "2026-11-12" },
+  "03.jpeg": { "seen": "Nothing personal (Chrome Web Store search)", "reviewed": "2026-11-12" },
+  "04.jpeg": { "seen": "Nothing personal (search results)", "reviewed": "2026-11-12" },
+  "05.jpeg": { "seen": "Nothing personal (extension page)", "reviewed": "2026-11-12" },
+  "06.jpeg": { "seen": "Unhook's welcome page, including the developer's public support email (not the student's)", "reviewed": "2026-11-12" },
+  "07.jpeg": { "seen": "Nothing personal (unhook.app)", "reviewed": "2026-11-12" },
+  "08.jpeg": { "blur": [{ "x": 14, "y": 8, "w": 52, "h": 92, "why": "YouTube video showing another person" }, { "x": 66, "y": 61, "w": 25, "h": 39, "why": "YouTube video showing another person" }], "seen": "A YouTube video with a creator's face and title behind the Unhook popup", "reviewed": "2026-11-12" }
+}

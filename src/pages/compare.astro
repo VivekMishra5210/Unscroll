@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import CostBadge from '../components/CostBadge.astro';
 import ComparePicker from '../components/ComparePicker';
+import StrictMeter from '../components/StrictMeter.astro';
 import { getTools, getCategories, getGuides } from '../lib/data';
 import { criteria } from '../lib/comparison';
 import { COST } from '../lib/labels';
@@ -14,6 +15,8 @@ const all = criteria(categories, (await getGuides()).map((g) => g.id));
 const cols = all.filter((c) => c.short);
 const pickRows = all.filter((c) => !['mainLimitation', 'checked', 'category'].includes(c.key))
   .map((c) => ({ label: c.label, values: Object.fromEntries(tools.map((t) => [t.id, c.value(t)])) }));
+const fact = (key: string, t: (typeof tools)[number]) => all.find((c) => c.key === key)!.value(t);
+const tiles = ['platforms', 'account', 'openSource', 'paid', 'guide', 'checked'];
 const paid = tools.filter((t) => t.paidTier);
 const pay = (v: string) => survey.questions.find((q) => q.id === 'pay')!.options.find((o) => o.value === v);
 const sortValue = (key: string, t: (typeof tools)[number]) =>
@@ -86,11 +89,26 @@ const sortValue = (key: string, t: (typeof tools)[number]) =>
     {/* Mobile: stacked cards, no sideways scrolling. */}
     <ul class="mt-3 grid gap-4 md:hidden">
       {tools.map((t) => (
-        <li class="cmp-card rounded-xl border border-border bg-surface p-4" data-cost={t.costType}>
-          <h3 class="text-lg font-bold"><a href={`/tools/${t.id}`}>{t.name}</a></h3>
-          <dl class="mt-2 grid grid-cols-1 min-[420px]:grid-cols-[8rem_minmax(0,1fr)] gap-x-3 gap-y-1 text-base">
-            {cols.map((c) => <><dt class="font-semibold">{c.label}</dt><dd>{c.key === 'cost' ? <CostBadge type={t.costType} /> : c.value(t)}</dd></>)}
+        <li class="cmp-card rounded-2xl border border-border bg-surface p-4" data-cost={t.costType}>
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <h3 class="text-xl font-bold"><a href={`/tools/${t.id}`}>{t.name}</a></h3>
+            <CostBadge type={t.costType} />
+          </div>
+          <p class="mt-1 text-base text-muted">{fact('category', t)}</p>
+          {/* Key facts as small tiles, two per row, instead of a long label/value list. */}
+          <dl class="mt-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2 text-base">
+            {tiles.map((k) => (
+              <div class="min-w-0 rounded-lg border border-border px-3 py-2">
+                <dt class="text-sm text-muted">{all.find((c) => c.key === k)!.label}</dt>
+                <dd class="font-semibold break-words">{fact(k, t)}</dd>
+              </div>
+            ))}
+            <div class="col-span-full rounded-lg border border-border px-3 py-2">
+              <dt class="text-sm text-muted">How strict</dt>
+              <dd class="mt-1"><StrictMeter levels={t.strictness} /></dd>
+            </div>
           </dl>
+          <p class="mt-3 flex gap-2 text-base"><Icon name="triangle-alert" class="mt-1 size-5 shrink-0 text-freemium" /><span><span class="font-semibold">Main limitation:</span> {t.limitations[0]}</span></p>
         </li>
       ))}
     </ul>

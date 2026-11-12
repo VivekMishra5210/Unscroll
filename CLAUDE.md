@@ -1,6 +1,6 @@
 # CLAUDE.md — Unscroll (Digital Wellness Resource Hub)
 
-**Current phase: 4 — Guides** (Phases 0–3 done 12 Nov 2026) (see checklist below). `spec.md` is the single source of truth; read the relevant section before each phase.
+**Current phase: 6 — Testing** (Phases 0–3 done 12 Nov 2026; 4–5 done 13 Nov 2026, tagged v1.0-pre-testing) (see checklist below). `spec.md` is the single source of truth; read the relevant section before each phase.
 
 ## Summary
 Unscroll is a static website for Indian college students (mostly Android + Windows + Chrome) that helps them **choose** and **set up** digital wellness tools: screen-time controls, focus apps, browser blockers, bedtime routines and privacy tools. It guides decisions (Tool Finder quiz, honest comparison, 5 screenshot guides) rather than listing links. Graded university project; every evidence item in spec §12 must exist and be linked from `/evidence`.
@@ -61,8 +61,8 @@ tools/       create_tester_form.gs
 - [x] **1 Data** — `tools.json` (12, Zod-validated, build fails on missing fields), `survey` script matches §2.1 exactly, categories
 - [x] **2 Core pages** — Home, Tools (filters), Tool detail ×12, Compare (+pick 3, CSV), About/Method, Habits, Privacy, 404; keyboard walkthrough; 0 axe serious/critical
 - [x] **3 Finder** — quiz island, `recommend.ts`, URL state, "why this fits", Plan B, no-JS fallback, unit tests (6 personas)
-- [ ] **4 Guides** — screenshot pipeline + privacy log, 5 MDX guides from student notes, highlights, checkboxes, print CSS; student confirms steps
-- [ ] **5 QA + v1.0** — run evidence scripts, 0 broken links, 0 axe serious/critical, contrast pass, tag `v1.0-pre-testing`, snap
+- [x] **4 Guides** — screenshot pipeline + privacy log, 5 MDX guides from student notes, highlights, checkboxes, print CSS; student confirms steps
+- [x] **5 QA + v1.0** — run evidence scripts, 0 broken links, 0 axe serious/critical, contrast pass, tag `v1.0-pre-testing`, snap
 - [ ] **6 Testing** — tester form `.gs`, protocol page; student runs 3–5 sessions
 - [ ] **7 Revise → v1.1** — fixes by severity, re-run checks, tag `v1.1-post-testing`, snap, changelog with before/after
 - [ ] **8 Report + deck** — REPORT.md from evidence, presentation outline or `/present`, docx/pdf, guide PDFs, evidence README

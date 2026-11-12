@@ -1,0 +1,14 @@
+{
+  "01.jpeg": { "blur": [{ "x": 0, "y": 93, "w": 100, "h": 7, "why": "browser history suggestion" }], "seen": "Address-bar suggestions; the cut-off last row is from browsing history", "reviewed": "2026-11-12" },
+  "02.jpeg": { "seen": "Nothing personal (Google result)", "reviewed": "2026-11-12" },
+  "03.jpeg": { "seen": "Nothing personal (Chrome Web Store search)", "reviewed": "2026-11-12" },
+  "04.jpeg": { "seen": "Nothing personal (search results)", "reviewed": "2026-11-12" },
+  "05.jpeg": { "seen": "Nothing personal (extension page)", "reviewed": "2026-11-12" },
+  "06.jpeg": { "blur": [{ "x": 0, "y": 29, "w": 100, "h": 14, "why": "bookmarks bar" }], "seen": "Bookmarks bar (course syllabus and personal bookmarks), other extension icons", "reviewed": "2026-11-12" },
+  "07.jpeg": { "blur": [{ "x": 0, "y": 52, "w": 100, "h": 48, "why": "another installed extension" }], "seen": "Name of another installed extension", "reviewed": "2026-11-12" },
+  "08.jpeg": { "blur": [{ "x": 0, "y": 11, "w": 16, "h": 7, "why": "bookmarks bar" }], "seen": "Edge of the bookmarks bar, other extension icons", "reviewed": "2026-11-12" },
+  "09.jpeg": { "seen": "Block set filled in: instagram.com, times, days and a public YouTube video as the redirect page", "reviewed": "2026-11-12" },
+  "11.jpeg": { "seen": "Nothing personal (options page)", "reviewed": "2026-11-12" },
+  "12.jpeg": { "seen": "Nothing personal (reset message)", "reviewed": "2026-11-12" },
+  "13.jpeg": { "seen": "Nothing personal (empty block set)", "reviewed": "2026-11-12" }
+}

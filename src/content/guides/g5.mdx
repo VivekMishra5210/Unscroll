@@ -1,49 +1,80 @@
 ---
-title: Do a 10-minute privacy check
-toolId: google-checkups
+title: Check if your email was in a data breach
+toolId: hibp
 order: 5
-summary: Run Google's Security and Privacy Checkups, then check whether your email showed up in a data breach. Free.
-draft: true
-testedOn: Redmi Note 13 5G, HyperOS 3.0.4.0, Android 15
+summary: Use Have I Been Pwned to see if your email showed up in a data breach, and get an email if it ever does. Free.
+draft: false
+testedOn: HP Omen 16-xd0xxx, Windows 11, Chrome 157
+testedDate: "2026-11-12"
+minutes: 2
 difficulty: Easy
 before:
-  - Your Google account sign-in, on your phone or laptop.
-  - "If you take screenshots: blur your email, name, photo, device names and locations, or use a fresh test account."
+  - A browser on your laptop or phone.
+  - Access to your email inbox (for the confirmation link).
+shots:
+  "01":
+    alt: Chrome address bar with "have i been pwned" typed and haveibeenpwned.com suggested.
+    highlight: { x: 2, y: 70, w: 74, h: 16 }
+  "02":
+    alt: Google results with the top result "Have I Been Pwned" at haveibeenpwned.com highlighted.
+    highlight: { x: 18, y: 23, w: 56, h: 17 }
+  "03":
+    alt: Have I Been Pwned home page with an email typed in the box (blurred) and the blue Check button highlighted.
+    highlight: { x: 63.5, y: 66.5, w: 9, h: 8 }
+  "04":
+    alt: "Result: 0 Data Breaches, good news, no pwnage found. Below it, a Stay Protected box with a Notify Me button."
+    highlight: { x: 2, y: 27, w: 96, h: 43 }
+  "05":
+    alt: Sign up for notifications form with the email filled in (blurred) and the Notify Me button highlighted.
+    highlight: { x: 77.5, y: 48, w: 9.5, h: 8.5 }
+  "06":
+    alt: "Check Your Email! message: a verification link was sent; check spam if you don't see it."
+  "07":
+    alt: Confirmation email from Have I Been Pwned in Gmail with the blue "Verify Email Address" button highlighted.
+    highlight: { x: 43.5, y: 89, w: 18.5, h: 8 }
+  "08":
+    alt: "Verification Complete: you'll be sent an email if this address gets pwned in the future."
 troubleshooting:
-  - problem: I see a device I don't recognise.
-    fix: Remove it in Security Checkup and change your Google password.
-  - problem: Have I Been Pwned found my email in a breach.
+  - problem: My email was found in a breach.
     fix: Change the password for that site, and anywhere you reused it. A password manager like Bitwarden makes unique passwords easy.
+  - problem: The confirmation email didn't arrive.
+    fix: Check your spam folder, as the site suggests.
 undo:
-  - The checkups only review your settings. You can change any of them again at myaccount.google.com.
+  - Every notification email has an Unsubscribe link, and you can unsubscribe at any time.
 makeItStick:
-  - Turn on 2-Step Verification, so a leaked password alone isn't enough.
-  - Set activity auto-delete, so the checkup keeps working after you close it.
-  - Sign up for Notify me so you hear about future breaches.
+  - Use a different password for every site, so one breach doesn't open the rest.
+  - Turn on 2-Step Verification on your email account, so a leaked password alone isn't enough.
 next:
   - label: About Bitwarden (free password manager)
     href: /tools/bitwarden
-  - label: About Have I Been Pwned
-    href: /tools/hibp
+  - label: About Google's Security and Privacy Checkups
+    href: /tools/google-checkups
 ---
 
 <Steps>
-  <Step n={1} title="Open myaccount.google.com/security-checkup">
+  <Step n={1} title="In Chrome, search for Have I Been Pwned">
+    <Shot guide="g5" n="01" />
   </Step>
-  <Step n={2} title="Review your devices and remove any you don't recognise">
+  <Step n={2} title="Click the top result, haveibeenpwned.com">
+    It's totally free to use. You can check whether your email address has been in a data breach.
+    <Shot guide="g5" n="02" />
   </Step>
-  <Step n={3} title="Check recent security activity and third-party access">
+  <Step n={3} title="Enter your email address and click the blue Check button">
+    <Shot guide="g5" n="03" />
   </Step>
-  <Step n={4} title="Turn on 2-Step Verification">
+  <Step n={4} title="Read your result">
+    If your email was in a breach, it shows the details of each breach and when it happened. If not, you'll see **0 Data Breaches**.
+    <Shot guide="g5" n="04" />
   </Step>
-  <Step n={5} title="Open myaccount.google.com/privacycheckup and set auto-delete">
-    Also review your ad settings.
+  <Step n={5} id="notify" title="Below the result, click Notify Me and enter your email">
+    This is the free notification service: you get an email if your address shows up in a future data breach.
+    <Shot guide="g5" n="05" />
   </Step>
-  <Step n={6} title="Open haveibeenpwned.com and check your email">
+  <Step n={6} title="Open the confirmation email and click Verify Email Address">
+    <Shot guide="g5" n="06" />
+    <Shot guide="g5" n="07" />
   </Step>
-  <Step n={7} title="If it was found, change that password">
-  </Step>
-  <Step n={8} title="Sign up for Notify me">
-    It needs your email and a verification link.
+  <Step n={7} title="Done: you'll get an email about any future breach">
+    <Shot guide="g5" n="08" />
   </Step>
 </Steps>

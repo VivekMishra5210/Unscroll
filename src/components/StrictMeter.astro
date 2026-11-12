@@ -1,0 +1,21 @@
+---
+// "How strict" as a 3-step meter (Remind · Pause · Block). Reached steps are a filled bar with a bold label;
+// others are an outline with a muted label, so shape and weight carry the meaning, not colour alone.
+import { STRICTNESS, strictnessText } from '../lib/labels';
+interface Props { levels: number[]; class?: string }
+const { levels, class: cls = '' } = Astro.props;
+const SHORT = { 1: 'Remind', 2: 'Pause', 3: 'Block' } as const;
+---
+<div class={`strict-meter ${cls}`} role="img" aria-label={`How strict: ${strictnessText(levels)}`}>
+  <div class="grid grid-cols-3 gap-1">
+    {([1, 2, 3] as const).map((n) => {
+      const on = levels.includes(n);
+      return (
+        <div title={STRICTNESS[n]}>
+          <span class={`block h-2.5 rounded-full border-2 ${on ? 'border-accent bg-accent' : 'border-border'}`}></span>
+          <span class={`mt-1 block text-sm ${on ? 'font-bold text-text' : 'text-muted'}`}>{SHORT[n]}</span>
+        </div>
+      );
+    })}
+  </div>
+</div>

@@ -5,4 +5,53 @@ Every image has its metadata (EXIF, GPS, device details) removed. Phone screensh
 
 | Guide | File | Personal info visible | Action taken | Checked |
 |---|---|---|---|---|
-| — | — | No screenshots yet | — | — |
+| G1 | 01.jpeg | Full list of installed apps (VPNs, payment and other personal apps) | Not published: home-screen app drawer shows every installed app; not needed for the steps | 2026-11-12 |
+| G1 | 02.jpeg | Student's full name next to Xiaomi Account | Status bar cropped; Blurred: account owner's name; Metadata removed | 2026-11-12 |
+| G1 | 03.jpeg | Today's screen time, unlocks, notifications and most-used apps | Not published: personal screen-time chart; 05.jpeg shows the same menu | 2026-11-12 |
+| G1 | 04.jpeg | Nothing personal (Digital Wellbeing settings list) | Status bar cropped; Metadata removed | 2026-11-12 |
+| G1 | 05.jpeg | Nothing personal (Ways to disconnect menu) | Status bar cropped; Metadata removed | 2026-11-12 |
+| G1 | 06.jpeg | List of installed apps | Status bar cropped; Blurred: names of other installed apps, names of other installed apps; Metadata removed | 2026-11-12 |
+| G1 | 07.jpeg | Dimmed list of installed apps behind the dialog | Status bar cropped; Blurred: names of other installed apps, names of other installed apps; Metadata removed | 2026-11-12 |
+| G1 | 08.jpeg | List of installed apps (Aadhaar, Airtel, shopping apps) | Status bar cropped; Blurred: names of other installed apps; Metadata removed | 2026-11-12 |
+| G1 | 09.jpeg | Nothing personal (Bedtime mode page) | Status bar cropped; Metadata removed | 2026-11-12 |
+| G1 | 10.jpeg | Nothing personal (bedtime schedule) | Status bar cropped; Metadata removed | 2026-11-12 |
+| G1 | 11.jpeg | Nothing personal (Customise section) | Status bar cropped; Metadata removed | 2026-11-12 |
+| G1 | 11b.jpeg | Nothing personal (Screen options at bedtime) | Status bar cropped; Metadata removed | 2026-11-12 |
+| G1 | 12.jpeg | Common social apps offered for Focus (Instagram, Facebook, Telegram, Discord, WhatsApp); kept so readers see what to tick | Status bar cropped; Metadata removed | 2026-11-12 |
+| G1 | 13.jpeg | Same common app list as 12, Instagram ticked | Status bar cropped; Metadata removed | 2026-11-12 |
+| G1 | 14.jpeg | Same common app list; Focus is on banner | Status bar cropped; Metadata removed | 2026-11-12 |
+| G2 | 01.jpeg | Installed apps including banking, travel and shopping apps | Not published: home-screen app drawer shows banking and other personal apps; not needed for the steps | 2026-11-12 |
+| G2 | 02.jpeg | A sponsored post in the feed showing a third person's face | Status bar cropped; Blurred: feed ad showing another person and a brand; Metadata removed | 2026-11-12 |
+| G2 | 03.jpeg | Instagram username (already partly hidden by the student), following count | Status bar cropped; Blurred: Instagram username; Metadata removed | 2026-11-12 |
+| G2 | 04.jpeg | Nothing personal (Settings and activity menu) | Status bar cropped; Metadata removed | 2026-11-12 |
+| G2 | 05.jpeg | Student's own Instagram time for the week (not identifying; kept because it shows where the limits are) | Status bar cropped; Metadata removed | 2026-11-12 |
+| G2 | 06.jpeg | Nothing personal (Daily limit options) | Status bar cropped; Metadata removed | 2026-11-12 |
+| G2 | 07.jpeg | Nothing personal (Sleep mode settings) | Status bar cropped; Metadata removed | 2026-11-12 |
+| G3 | 01.jpeg | Address-bar suggestions; the cut-off last row is from browsing history | Blurred: browser history suggestion; Metadata removed | 2026-11-12 |
+| G3 | 02.jpeg | Nothing personal (Google result) | Metadata removed | 2026-11-12 |
+| G3 | 03.jpeg | Nothing personal (Chrome Web Store search) | Metadata removed | 2026-11-12 |
+| G3 | 04.jpeg | Nothing personal (search results) | Metadata removed | 2026-11-12 |
+| G3 | 05.jpeg | Nothing personal (extension page) | Metadata removed | 2026-11-12 |
+| G3 | 06.jpeg | Bookmarks bar (course syllabus and personal bookmarks), other extension icons | Blurred: bookmarks bar; Metadata removed | 2026-11-12 |
+| G3 | 07.jpeg | Name of another installed extension | Blurred: another installed extension; Metadata removed | 2026-11-12 |
+| G3 | 08.jpeg | Edge of the bookmarks bar, other extension icons | Status bar cropped; Blurred: bookmarks bar; Metadata removed | 2026-11-12 |
+| G3 | 09.jpeg | Block set filled in: instagram.com, times, days and a public YouTube video as the redirect page | Status bar cropped; Metadata removed | 2026-11-12 |
+| G3 | 11.jpeg | Nothing personal (options page) | Metadata removed | 2026-11-12 |
+| G3 | 12.jpeg | Nothing personal (reset message) | Metadata removed | 2026-11-12 |
+| G3 | 13.jpeg | Nothing personal (empty block set) | Status bar cropped; Metadata removed | 2026-11-12 |
+| G4 | 01.jpeg | Address-bar suggestions; the cut-off last row is from browsing history | Blurred: browser history suggestion; Metadata removed | 2026-11-12 |
+| G4 | 02.jpeg | Nothing personal (Google result) | Metadata removed | 2026-11-12 |
+| G4 | 03.jpeg | Nothing personal (Chrome Web Store search) | Metadata removed | 2026-11-12 |
+| G4 | 04.jpeg | Nothing personal (search results) | Metadata removed | 2026-11-12 |
+| G4 | 05.jpeg | Nothing personal (extension page) | Metadata removed | 2026-11-12 |
+| G4 | 06.jpeg | Unhook's welcome page, including the developer's public support email (not the student's) | Metadata removed | 2026-11-12 |
+| G4 | 07.jpeg | Nothing personal (unhook.app) | Metadata removed | 2026-11-12 |
+| G4 | 08.jpeg | A YouTube video with a creator's face and title behind the Unhook popup | Blurred: YouTube video showing another person, YouTube video showing another person; Metadata removed | 2026-11-12 |
+| G5 | 01.jpeg | Search suggestions for the site (no history rows) | Metadata removed | 2026-11-12 |
+| G5 | 02.jpeg | Nothing personal (Google results) | Metadata removed | 2026-11-12 |
+| G5 | 03.jpeg | Student's email address (partly hidden by the student) | Blurred: email address; Metadata removed | 2026-11-12 |
+| G5 | 04.jpeg | Breach result for the student's email; the email itself isn't shown | Metadata removed | 2026-11-12 |
+| G5 | 05.jpeg | Student's email address (partly hidden by the student) | Blurred: email address; Metadata removed | 2026-11-12 |
+| G5 | 06.jpeg | Nothing personal (confirmation message) | Metadata removed | 2026-11-12 |
+| G5 | 07.jpeg | Confirmation email in Gmail: sender is Have I Been Pwned, recipient shown only as 'me' | Metadata removed | 2026-11-12 |
+| G5 | 08.jpeg | Nothing personal (verification complete) | Metadata removed | 2026-11-12 |

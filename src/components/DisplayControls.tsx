@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'preact/hooks';
 
+// Theme and text size are one-of-three choices, so they're native radio buttons in a named fieldset.
+// TalkBack and Narrator then announce e.g. "Dark, radio button, checked, 3 of 3, Colour theme",
+// and arrow keys move between options. (Toggle buttons with aria-pressed were announced unclearly by TalkBack.)
 type Theme = 'system' | 'light' | 'dark';
-const THEMES: Theme[] = ['system', 'light', 'dark'];
+const THEMES: { value: Theme; label: string }[] = [
+  { value: 'system', label: 'System' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+];
 const SIZES = [
-  { label: 'A', name: 'normal' },
-  { label: 'A+', name: 'large' },
-  { label: 'A++', name: 'larger' },
+  { label: 'A', name: 'normal text' },
+  { label: 'A+', name: 'large text' },
+  { label: 'A++', name: 'larger text' },
 ];
 
 function load(key: string) {
@@ -14,6 +21,13 @@ function load(key: string) {
 function save(key: string, value: string) {
   try { localStorage.setItem(key, value); } catch { /* storage blocked: setting lasts for this page only */ }
 }
+
+const option = 'relative flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-border px-2 text-sm sm:min-h-8 sm:min-w-8 '
+  + 'has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-on-accent has-[:checked]:font-bold '
+  + 'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--focus)]';
+
+// The real radio covers the whole option (invisible), so touch exploration in TalkBack lands on it.
+const radio = 'absolute inset-0 m-0 cursor-pointer appearance-none opacity-0';
 
 export default function DisplayControls() {
   const [theme, setTheme] = useState<Theme>('system');
@@ -37,25 +51,26 @@ export default function DisplayControls() {
     document.documentElement.dataset.size = String(s);
   };
 
-  const btn = 'min-h-11 min-w-11 px-2 rounded-md border border-border text-sm sm:min-h-8 sm:min-w-8';
-  const on = 'bg-accent text-on-accent border-accent';
-
   return (
     <div class="flex flex-wrap items-center gap-3">
-      <div role="group" aria-label="Colour theme" class="flex gap-1">
+      <fieldset class="flex gap-1">
+        <legend class="sr-only">Colour theme</legend>
         {THEMES.map((t) => (
-          <button type="button" aria-pressed={theme === t} class={`${btn} ${theme === t ? on : ''}`} onClick={() => pickTheme(t)}>
-            {t[0].toUpperCase() + t.slice(1)}
-          </button>
+          <label class={option}>
+            <input type="radio" name="theme" value={t.value} class={radio} checked={theme === t.value} onChange={() => pickTheme(t.value)} />
+            {t.label}<span class="sr-only"> theme</span>
+          </label>
         ))}
-      </div>
-      <div role="group" aria-label="Text size" class="flex gap-1">
+      </fieldset>
+      <fieldset class="flex gap-1">
+        <legend class="sr-only">Text size</legend>
         {SIZES.map((s, i) => (
-          <button type="button" aria-pressed={size === i} class={`${btn} ${size === i ? on : ''}`} onClick={() => pickSize(i)}>
-            {s.label}<span class="sr-only"> ({s.name} text)</span>
-          </button>
+          <label class={option}>
+            <input type="radio" name="text-size" value={String(i)} class={radio} checked={size === i} onChange={() => pickSize(i)} />
+            {s.label}<span class="sr-only"> ({s.name})</span>
+          </label>
         ))}
-      </div>
+      </fieldset>
     </div>
   );
 }

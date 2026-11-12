@@ -1,0 +1,10 @@
+{
+  "01.jpeg": { "seen": "Search suggestions for the site (no history rows)", "reviewed": "2026-11-12" },
+  "02.jpeg": { "seen": "Nothing personal (Google results)", "reviewed": "2026-11-12" },
+  "03.jpeg": { "blur": [{ "x": 29, "y": 66.5, "w": 34.5, "h": 8, "why": "email address" }], "seen": "Student's email address (partly hidden by the student)", "reviewed": "2026-11-12" },
+  "04.jpeg": { "seen": "Breach result for the student's email; the email itself isn't shown", "reviewed": "2026-11-12" },
+  "05.jpeg": { "blur": [{ "x": 17, "y": 47.5, "w": 60, "h": 10, "why": "email address" }], "seen": "Student's email address (partly hidden by the student)", "reviewed": "2026-11-12" },
+  "06.jpeg": { "seen": "Nothing personal (confirmation message)", "reviewed": "2026-11-12" },
+  "07.jpeg": { "seen": "Confirmation email in Gmail: sender is Have I Been Pwned, recipient shown only as 'me'", "reviewed": "2026-11-12" },
+  "08.jpeg": { "seen": "Nothing personal (verification complete)", "reviewed": "2026-11-12" }
+}

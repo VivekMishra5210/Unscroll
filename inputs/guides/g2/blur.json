@@ -1,0 +1,9 @@
+{
+  "01.jpeg": { "publish": false, "why": "home-screen app drawer shows banking and other personal apps; not needed for the steps", "seen": "Installed apps including banking, travel and shopping apps", "reviewed": "2026-11-12" },
+  "02.jpeg": { "blur": [{ "x": 0, "y": 4.5, "w": 100, "h": 88, "why": "feed ad showing another person and a brand" }], "seen": "A sponsored post in the feed showing a third person's face", "reviewed": "2026-11-12" },
+  "03.jpeg": { "blur": [{ "x": 24, "y": 5, "w": 48, "h": 6, "why": "Instagram username" }], "seen": "Instagram username (already partly hidden by the student), following count", "reviewed": "2026-11-12" },
+  "04.jpeg": { "seen": "Nothing personal (Settings and activity menu)", "reviewed": "2026-11-12" },
+  "05.jpeg": { "seen": "Student's own Instagram time for the week (not identifying; kept because it shows where the limits are)", "reviewed": "2026-11-12" },
+  "06.jpeg": { "seen": "Nothing personal (Daily limit options)", "reviewed": "2026-11-12" },
+  "07.jpeg": { "seen": "Nothing personal (Sleep mode settings)", "reviewed": "2026-11-12" }
+}

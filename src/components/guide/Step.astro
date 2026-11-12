@@ -6,9 +6,9 @@ const { n, title, id } = Astro.props;
 const words = title.trim().split(/\s+/).length;
 if (words > 12) throw new Error(`Step ${n} title has ${words} words; keep it to 12 or fewer: "${title}"`);
 ---
-<li id={id ?? `step-${n}`} class="guide-step relative rounded-2xl border border-border bg-surface p-5 sm:p-6">
+<li id={id ?? `step-${n}`} class="guide-step relative min-w-0 rounded-2xl border border-border bg-surface p-5 sm:p-6">
   <div class="flex flex-wrap items-start justify-between gap-3">
-    <h3 class="text-xl font-bold"><span class="text-accent">Step {n}.</span> {title}</h3>
+    <h3 class="min-w-0 text-xl font-bold [overflow-wrap:anywhere]"><span class="text-accent">Step {n}.</span> {title}</h3>
     <label class="step-done flex min-h-11 cursor-pointer items-center gap-2 text-base font-semibold print:hidden">
       <input type="checkbox" data-step={n} class="size-6 accent-[var(--accent)]" />Done<span class="sr-only">: step {n}</span>
     </label>

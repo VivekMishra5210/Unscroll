@@ -1,0 +1,15 @@
+---
+// Collapsible section (native <details>): keyboard and screen-reader support come free, works without JS.
+import Icon from './Icon.astro';
+interface Props { title: string; icon: string; id?: string; open?: boolean; note?: string }
+const { title, icon, id, open = false, note } = Astro.props;
+---
+<details id={id} open={open} class="fold group min-w-0 rounded-xl border border-border bg-surface">
+  <summary class="flex min-h-12 cursor-pointer list-none items-center gap-3 px-5 py-3 [&::-webkit-details-marker]:hidden">
+    <Icon name={icon} class="size-5 text-accent" />
+    <span class="min-w-0 font-display text-xl font-bold">{title}</span>
+    {note && <span class="text-base text-muted">{note}</span>}
+    <Icon name="chevron-down" class="ml-auto size-5 transition-transform group-open:rotate-180" />
+  </summary>
+  <div class="border-t border-border px-5 py-4"><slot /></div>
+</details>

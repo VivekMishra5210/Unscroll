@@ -7,3 +7,11 @@ test-results/
 playwright-report/
 
 .vercel
+
+# Raw guide and feedback screenshots show personal info before blurring (name, email, usernames).
+# Only the privacy-processed copies in src/assets/guides/ are committed (CLAUDE.md non-negotiable g).
+inputs/guides/*/*.jpeg
+inputs/guides/*/*.jpg
+inputs/guides/*/*.png
+inputs/guides/*/*.mp4
+inputs/feedback/

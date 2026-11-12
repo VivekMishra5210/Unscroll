@@ -2,13 +2,33 @@
 title: Watch the lecture, skip the Shorts
 toolId: unhook
 order: 4
-summary: Use Unhook to hide YouTube Shorts, recommendations and the homepage feed on your laptop. Free.
-draft: true
-testedOn: HP Omen 16-xd0xxx, Windows, Chrome 157
+summary: Use Unhook to hide YouTube Shorts, recommendations, comments and the homepage feed on your laptop. Free.
+draft: false
+testedOn: HP Omen 16-xd0xxx, Windows 11, Chrome 157
+testedDate: "2026-11-12"
+minutes: 3
 difficulty: Easy
 before:
   - Chrome, Edge or Firefox on your laptop.
-  - "Know this: it doesn't change the YouTube phone app."
+  - "Not in the YouTube app. On Android, use Firefox for Android with Unhook on m.youtube.com."
+shots:
+  "02":
+    alt: Google result for Chrome Web Store at chromewebstore.google.com.
+  "04":
+    alt: Chrome Web Store results for "Unhook"; the first result, by unhook.app with a Featured badge, is highlighted.
+    highlight: { x: 44.5, y: 26.5, w: 17, h: 7 }
+  "05":
+    alt: Unhook extension page on the Chrome Web Store with the blue "Add to Chrome" button highlighted.
+    highlight: { x: 78.5, y: 2.5, w: 12, h: 7 }
+  "06":
+    alt: Unhook's welcome page saying "Hi" and "Thank you for installing Unhook", with a tip on pinning the icon highlighted.
+    highlight: { x: 64, y: 1, w: 35.5, h: 17 }
+  "07":
+    alt: The Unhook YouTube page with Chrome, Firefox and Edge logos; the Chrome logo is highlighted.
+    highlight: { x: 36.5, y: 60, w: 8, h: 17 }
+  "08":
+    alt: YouTube (video blurred) with the Unhook popup open, listing switches such as Hide Home Feed, Hide Video Sidebar, Hide Shorts and Hide Comments.
+    highlight: { x: 66, y: 0, w: 25.5, h: 60 }
 troubleshooting:
   - problem: Shorts or recommendations came back.
     fix: YouTube changes its layout often. Reload the page; if it's still there, Unhook may need an update.
@@ -18,7 +38,7 @@ undo:
   - Turn off any option in the Unhook popup.
   - Or remove the extension at chrome://extensions.
 makeItStick:
-  - Turn on Hide Shorts, Hide Homepage Feed and Hide Recommended together, plus Disable Autoplay.
+  - Turn on Hide Shorts too; in our test it was off by default.
   - Open videos from your course page or a direct link instead of the YouTube homepage.
 next:
   - label: "Guide 3: block whole sites during study hours"
@@ -28,14 +48,29 @@ next:
 ---
 
 <Steps>
-  <Step n={1} title="Open Unhook on the Chrome Web Store, tap Add to Chrome">
+  <Step n={1} title="In Chrome, search for Chrome Web Store and open it">
+    <Shot guide="g4" n="02" />
   </Step>
-  <Step n={2} title="Pin the extension, then open YouTube">
+  <Step n={2} title="Search for Unhook and click the one by unhook.app">
+    It shows **Featured**, so you can tell it's the right one.
+    <Shot guide="g4" n="04" />
   </Step>
-  <Step n={3} title="Open the Unhook popup">
+  <Step n={3} title="Click Add to Chrome to install it">
+    <Shot guide="g4" n="05" />
   </Step>
-  <Step n={4} title="Turn on Hide Shorts, Homepage Feed, Recommended, Disable Autoplay">
+  <Step n={4} title="See the Hi page: Thank you for installing Unhook">
+    The tip in the top corner shows how to pin the Unhook icon. The page also suggests Kiwi Browser for Android, but Kiwi has been discontinued and removed from the Play Store, so skip that.
+    <Shot guide="g4" n="06" />
   </Step>
-  <Step n={5} title="Reload YouTube and check they're gone">
+  <Step n={5} title="Go back to the Unhook YouTube page and click your browser">
+    You'll see three options: Chrome, Firefox and Edge. Click the browser you want Unhook on and it will work there.
+    <Shot guide="g4" n="07" />
+  </Step>
+  <Step n={6} title="Open YouTube, click the Unhook icon and choose what to hide">
+    Many default settings are already set for you, but you can change them: hide home feed, hide video sidebar, hide comments, hide Shorts and more. Hide Shorts was off by default for us, so switch it on.
+    <Shot guide="g4" n="08" />
+  </Step>
+  <Step n={7} title="That's it: changes apply straight away, no Save button">
+    Now you can enjoy YouTube without the distractions.
   </Step>
 </Steps>

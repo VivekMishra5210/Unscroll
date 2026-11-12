@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import CostBadge from './CostBadge.astro';
+import StrictMeter from './StrictMeter.astro';
 import { PLATFORM, GUIDES, formatDate, lastChecked } from '../lib/labels';
 import type { Tool } from '../lib/types';
 
@@ -10,21 +11,24 @@ const guide = GUIDES.find((g) => g.id === t.guideId);
 const kindIcon = (p: string) => (['android', 'ios', 'ipados'].includes(p) ? 'smartphone' : ['windows', 'macos', 'linux', 'chromeos'].includes(p) ? 'laptop' : 'globe');
 ---
 <li
-  class="tool-card flex flex-col gap-3 rounded-xl border border-border bg-surface p-5"
+  class="tool-card relative flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 sm:p-5"
   data-category={t.category}
   data-platforms={t.platforms.join(' ')}
   data-cost={t.costType}
   data-account={t.accountRequired}
   data-strictness={t.strictness.join(' ')}
 >
-  <h3 class="text-xl font-bold"><a href={`/tools/${t.id}`} class="text-text">{t.name}</a></h3>
-  <p class="text-base">{t.oneLiner}</p>
-  <div class="flex flex-wrap gap-2">
+  <div class="flex flex-wrap items-start justify-between gap-2">
+    <h3 class="text-xl font-bold"><a href={`/tools/${t.id}`} class="text-text">{t.name}</a></h3>
     <CostBadge type={t.costType} />
-    {guide && <span class="inline-flex items-center gap-1 rounded-full border border-accent px-2.5 py-0.5 text-sm font-semibold text-accent"><Icon name="list-checks" class="size-4" />{guidePublished ? 'Guide available' : 'Guide coming soon'}</span>}
   </div>
-  <ul class="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted" aria-label="Works on">
-    {t.platforms.map((p) => <li class="inline-flex items-center gap-1"><Icon name={kindIcon(p)} class="size-4" />{PLATFORM[p]}</li>)}
+  <p class="line-clamp-2 text-base"><span class="font-semibold text-accent">Best for:</span> {t.bestFor}</p>
+  <ul class="flex flex-wrap gap-1.5 text-sm" aria-label="Works on">
+    {t.platforms.map((p) => <li class="inline-flex items-center gap-1 rounded-md border border-border px-2 py-0.5"><Icon name={kindIcon(p)} class="size-4" />{PLATFORM[p]}</li>)}
   </ul>
-  <p class="mt-auto text-sm text-muted">Last checked <time datetime={lastChecked(t)}>{formatDate(lastChecked(t))}</time></p>
+  <StrictMeter levels={t.strictness} />
+  <div class="mt-auto flex flex-wrap items-center justify-between gap-2 text-sm">
+    {guide ? <span class="inline-flex items-center gap-1 rounded-full border border-accent px-2.5 py-0.5 font-semibold text-accent"><Icon name="list-checks" class="size-4" />{guidePublished ? 'Guide available' : 'Guide coming soon'}</span> : <span></span>}
+    <span class="text-muted">Checked <time datetime={lastChecked(t)}>{formatDate(lastChecked(t))}</time></span>
+  </div>
 </li>

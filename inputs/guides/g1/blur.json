@@ -1,0 +1,17 @@
+{
+  "01.jpeg": { "publish": false, "why": "home-screen app drawer shows every installed app; not needed for the steps", "seen": "Full list of installed apps (VPNs, payment and other personal apps)", "reviewed": "2026-11-12" },
+  "02.jpeg": { "blur": [{ "x": 64, "y": 57, "w": 30, "h": 5, "why": "account owner's name" }], "seen": "Student's full name next to Xiaomi Account", "reviewed": "2026-11-12" },
+  "03.jpeg": { "publish": false, "why": "personal screen-time chart; 05.jpeg shows the same menu", "seen": "Today's screen time, unlocks, notifications and most-used apps", "reviewed": "2026-11-12" },
+  "04.jpeg": { "seen": "Nothing personal (Digital Wellbeing settings list)", "reviewed": "2026-11-12" },
+  "05.jpeg": { "seen": "Nothing personal (Ways to disconnect menu)", "reviewed": "2026-11-12" },
+  "06.jpeg": { "blur": [{ "x": 0, "y": 12, "w": 80, "h": 18.5, "why": "names of other installed apps" }, { "x": 0, "y": 37, "w": 80, "h": 63, "why": "names of other installed apps" }], "seen": "List of installed apps", "reviewed": "2026-11-12" },
+  "07.jpeg": { "blur": [{ "x": 0, "y": 12, "w": 80, "h": 19, "why": "names of other installed apps" }, { "x": 0, "y": 71.5, "w": 80, "h": 28.5, "why": "names of other installed apps" }], "seen": "Dimmed list of installed apps behind the dialog", "reviewed": "2026-11-12" },
+  "08.jpeg": { "blur": [{ "x": 0, "y": 45, "w": 80, "h": 55, "why": "names of other installed apps" }], "seen": "List of installed apps (Aadhaar, Airtel, shopping apps)", "reviewed": "2026-11-12" },
+  "09.jpeg": { "seen": "Nothing personal (Bedtime mode page)", "reviewed": "2026-11-12" },
+  "10.jpeg": { "seen": "Nothing personal (bedtime schedule)", "reviewed": "2026-11-12" },
+  "11.jpeg": { "seen": "Nothing personal (Customise section)", "reviewed": "2026-11-12" },
+  "11b.jpeg": { "seen": "Nothing personal (Screen options at bedtime)", "reviewed": "2026-11-12" },
+  "12.jpeg": { "seen": "Common social apps offered for Focus (Instagram, Facebook, Telegram, Discord, WhatsApp); kept so readers see what to tick", "reviewed": "2026-11-12" },
+  "13.jpeg": { "seen": "Same common app list as 12, Instagram ticked", "reviewed": "2026-11-12" },
+  "14.jpeg": { "seen": "Same common app list; Focus is on banner", "reviewed": "2026-11-12" }
+}
