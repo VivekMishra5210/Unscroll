@@ -1,5 +1,6 @@
 export const SITE = {
   name: 'Unscroll',
+  url: 'https://unscroll-pi.vercel.app',
   tagline: 'Pick the right tool. Set it up in 5 minutes. Make it stick.',
   lastUpdated: '2026-11-12',
 };

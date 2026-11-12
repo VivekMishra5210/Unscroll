@@ -88,7 +88,7 @@ const sortValue = (key: string, t: (typeof tools)[number]) =>
       {tools.map((t) => (
         <li class="cmp-card rounded-xl border border-border bg-surface p-4" data-cost={t.costType}>
           <h3 class="text-lg font-bold"><a href={`/tools/${t.id}`}>{t.name}</a></h3>
-          <dl class="mt-2 grid grid-cols-[8rem_1fr] gap-x-3 gap-y-1 text-base">
+          <dl class="mt-2 grid grid-cols-1 min-[420px]:grid-cols-[8rem_minmax(0,1fr)] gap-x-3 gap-y-1 text-base">
             {cols.map((c) => <><dt class="font-semibold">{c.label}</dt><dd>{c.key === 'cost' ? <CostBadge type={t.costType} /> : c.value(t)}</dd></>)}
           </dl>
         </li>

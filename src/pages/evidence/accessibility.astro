@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import EvidenceDoc from '../../components/EvidenceDoc.astro';
+---
+<Base title="Accessibility" description="Accessibility statement, WCAG 2.2 AA checklist and automated test reports for this site.">
+  <h1 class="text-4xl font-bold">Accessibility</h1>
+  <div class="mt-4 max-w-[70ch] space-y-4">
+    <p class="text-xl">This site aims to meet <strong>WCAG 2.2 level AA</strong>.</p>
+    <h2 class="text-2xl font-bold pt-2">What we did</h2>
+    <ul class="list-disc pl-5 space-y-1">
+      <li>Works with a keyboard alone, with a visible focus outline and a "Skip to main content" link.</li>
+      <li>Text and controls meet the WCAG contrast ratios in both light and dark theme.</li>
+      <li>Light, dark and system theme, and three text sizes, set from the top of every page.</li>
+      <li>Colour is never the only signal: cost labels have text and an icon too.</li>
+      <li>Animation turns off if your device asks for reduced motion.</li>
+      <li>Every screenshot has alt text; charts also have a data table.</li>
+      <li>The site works without JavaScript; the Tool Finder falls back to a plain list.</li>
+    </ul>
+    <h2 class="text-2xl font-bold pt-2">How we checked</h2>
+    <p>Automated: axe on every page, light and dark, phone and desktop width, plus a contrast check of every colour pair. Manual: keyboard-only walkthrough, 200% zoom, 320px width, TalkBack on Android and Narrator or NVDA on Windows. Results are below.</p>
+    <h2 class="text-2xl font-bold pt-2">Found a problem?</h2>
+    <p>Tell the student who made this site through your class group. Problems found during user testing are listed in the <a href="/evidence/changelog">changelog</a> with what we changed.</p>
+  </div>
+  <EvidenceDoc file="accessibility-checklist.md" missing="The manual checklist is filled in after the manual checks." />
+  <EvidenceDoc file="accessibility-axe-report.md" missing="Run npm run check:a11y to create it." />
+  <EvidenceDoc file="contrast-report.md" missing="Run npm run check:contrast to create it." />
+</Base>

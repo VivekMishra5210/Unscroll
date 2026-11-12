@@ -1,0 +1,19 @@
+---
+// Renders one generated evidence Markdown file. Its own "# Title" becomes a heading at `level` (1 = page title).
+import { evidenceHtml, evidenceUrl, EVIDENCE_FILES } from '../lib/evidence';
+
+interface Props { file: string; level?: 1 | 2; missing: string }
+const { file, level = 2, missing } = Astro.props;
+let html = await evidenceHtml(file);
+// Shift headings so the doc fits under the page's own h1.
+if (html && level === 2) html = html.replace(/<(\/?)h([1-5])\b/g, (_, c, n) => `<${c}h${Number(n) + 1}`);
+const csv = file.replace(/\.md$/, '.csv');
+---
+{html ? (
+  <div class="doc">
+    <Fragment set:html={html} />
+    <p class="mt-4 text-base"><a href={evidenceUrl(file)} download>Download {file.split('/').pop()}</a>{EVIDENCE_FILES[csv] && <> · <a href={evidenceUrl(csv)} download>CSV version</a></>}</p>
+  </div>
+) : (
+  <p class="mt-4 rounded-xl border-2 border-dashed border-border p-4 text-muted"><strong class="text-text">Not generated yet.</strong> {missing}</p>
+)}

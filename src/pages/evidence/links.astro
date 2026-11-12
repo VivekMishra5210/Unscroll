@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import EvidenceDoc from '../../components/EvidenceDoc.astro';
+import { linkVersions } from '../../lib/evidence';
+// Newest record first: after revisions (v1.1), then before testing (v1.0).
+const versions = [...linkVersions].reverse();
+---
+<Base title="Link test record" description="Every link on this site, checked with its status, result and the date and time checked.">
+  <h1 class="text-4xl font-bold">Link test record</h1>
+  <p class="mt-3 max-w-[70ch]">A script opens every link on every page: links within this site, and links to official tool sites and help pages. It runs twice: before user testing (v1.0) and after revisions (v1.1). Some sites, like Instagram, refuse automated checks; those are marked "Check by hand" and opened in a browser instead.</p>
+  {versions.length ? versions.map((v) => <EvidenceDoc file={`link-test-record-${v}.md`} missing="" />) : <EvidenceDoc file="link-test-record-v1.0.md" missing="Run npm run check:links to create it." />}
+</Base>

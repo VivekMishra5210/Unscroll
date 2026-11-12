@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { EVIDENCE_FILES, evidenceUrl } from '../../lib/evidence';
+import { getGuides } from '../../lib/data';
+import { SITE } from '../../lib/site';
+
+const guides = await getGuides();
+type File = { file: string; label: string };
+type Item = { need: string; pages: { href: string; label: string }[]; files: File[]; pending?: string };
+const items: Item[] = [
+  { need: 'Website link', pages: [{ href: '/', label: SITE.url.replace('https://', '') }], files: [] },
+  { need: 'Resource comparison', pages: [{ href: '/compare', label: 'Compare page' }], files: [{ file: 'resource-comparison.csv', label: 'Comparison (CSV)' }, { file: 'resource-comparison.md', label: 'Comparison (Markdown)' }] },
+  { need: 'Source links and dates checked', pages: [{ href: '/evidence/sources', label: 'Sources and dates' }], files: [{ file: 'sources-and-dates.md', label: 'Sources and dates' }, { file: 'verification-log.md', label: "Student's own verification log" }] },
+  { need: 'Setup guides (3 required, 5 planned)', pages: [{ href: '/guides', label: `Guides (${guides.length} of 5 published)` }], files: [], pending: guides.length < 5 ? 'Guides are published once the student adds screenshots and confirms the steps.' : undefined },
+  { need: 'Link test record', pages: [{ href: '/evidence/links', label: 'Link test record' }], files: [{ file: 'link-test-record-v1.0.csv', label: 'Before testing (v1.0)' }, { file: 'link-test-record-v1.1.csv', label: 'After revisions (v1.1)' }] },
+  { need: 'Accessibility checklist', pages: [{ href: '/evidence/accessibility', label: 'Accessibility' }], files: [{ file: 'accessibility-checklist.md', label: 'Checklist' }, { file: 'accessibility-axe-report.md', label: 'Automated (axe) report' }, { file: 'contrast-report.md', label: 'Contrast report' }] },
+  { need: 'Anonymised user feedback', pages: [{ href: '/evidence/testing', label: 'User testing' }], files: [{ file: 'testing/protocol.md', label: 'Test protocol' }, { file: 'testing/feedback-anonymised.md', label: 'Feedback (anonymised)' }, { file: 'testing/sus-results.md', label: 'SUS scores' }] },
+  { need: 'Revisions', pages: [{ href: '/evidence/changelog', label: 'Changelog' }], files: [{ file: 'changelog.md', label: 'Changelog' }] },
+  { need: 'Report and presentation', pages: [], files: [], pending: 'Written last, from this evidence.' },
+  { need: 'Extras', pages: [{ href: '/about', label: 'Survey findings (About)' }], files: [{ file: 'survey-summary.md', label: 'Survey summary' }, { file: 'screenshot-privacy-log.md', label: 'Screenshot privacy log' }] },
+];
+const status = (i: Item) => {
+  const have = i.files.filter((f) => f.file in EVIDENCE_FILES).length;
+  if (i.pending) return { icon: 'clock', text: 'In progress' };
+  if (have === i.files.length) return { icon: 'circle-check', text: 'Ready' };
+  return { icon: 'clock', text: have ? 'Partly ready' : 'Not yet' };
+};
+---
+<Base title="Evidence" description="Every piece of evidence behind this site: comparison, sources, link checks, accessibility, user testing and revisions.">
+  <h1 class="text-4xl font-bold">Evidence</h1>
+  <p class="mt-3 max-w-[70ch]">Everything an assessor needs, in one place. Each item links to its page on this site and to the file it was generated from. The files are made by scripts from real data, so the site and the files always match.</p>
+
+  <ul class="mt-8 grid gap-4 md:grid-cols-2">
+    {items.map((i) => {
+      const s = status(i);
+      return (
+        <li class="rounded-xl border border-border bg-surface p-5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <h2 class="text-xl font-bold">{i.need}</h2>
+            <span class="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5 text-sm font-semibold"><Icon name={s.icon} class={`size-4 ${s.text === 'Ready' ? 'text-free' : 'text-freemium'}`} />{s.text}</span>
+          </div>
+          {i.pages.length > 0 && <p class="mt-2"><span class="text-muted">On the site: </span>{i.pages.map((p, k) => <>{k > 0 && ' · '}<a href={p.href}>{p.label}</a></>)}</p>}
+          {i.files.length > 0 && (
+            <div class="mt-2">
+              <p class="text-muted">Files:</p>
+              <ul class="list-disc pl-5">{i.files.map((f) => <li>{f.file in EVIDENCE_FILES ? <a href={evidenceUrl(f.file)} download>{f.label}</a> : <span class="text-muted">{f.label} (not yet)</span>}</li>)}</ul>
+            </div>
+          )}
+          {i.pending && <p class="mt-2 text-muted">{i.pending}</p>}
+        </li>
+      );
+    })}
+  </ul>
+
+  <h2 class="mt-10 text-2xl font-bold">How the evidence is made</h2>
+  <ul class="mt-3 list-disc pl-5 space-y-1 max-w-[70ch]">
+    <li>Tool facts come from official sites and the student's own checks on a Redmi Note 13 5G and an HP Omen laptop. Each has a source, a type and the date it was checked.</li>
+    <li>Links, accessibility and contrast are checked by scripts on every page, and the results are saved with the date and time.</li>
+    <li>User testing uses real classmates, labelled T1–T5. No names are recorded.</li>
+    <li>Version 1.0 was tested; version 1.1 fixes what testing found. Both are recorded in the changelog with before and after screenshots.</li>
+  </ul>
+</Base>

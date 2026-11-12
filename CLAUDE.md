@@ -74,7 +74,7 @@ At the end of each phase: print what's done, what's needed from the student, wha
 - Hub name (default "Unscroll")
 - Their name and course for the report (not shown on the site by default)
 - Report word limit / format (default ~2,500 words, PDF + DOCX)
-- Which device each guide was tested on (G1 = Redmi Note 13 5G, HyperOS 3.0.4.0, Android 15; G2/G5 same phone; G3/G4 = ? Windows laptop)
+- Which device each guide was tested on (G1 = Redmi Note 13 5G, HyperOS 3.0.4.0, Android 15; G2/G5 same phone; G3/G4 = HP Omen 16-xd0xxx, Windows, Chrome 157)
 - Deploy account: Vercel (default) or GitHub Pages
 - Build `/present` inside the site? (default yes if time by Fri noon)
 

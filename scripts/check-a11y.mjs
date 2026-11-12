@@ -1,37 +1,17 @@
 // Runs axe (WCAG 2.2 A/AA rules) on every built page, light + dark theme, phone + desktop width.
 // Needs `npm run build` first. Writes evidence/accessibility-axe-report.md; exits 1 on any serious/critical violation.
-import { createServer } from 'node:http';
-import { readFileSync, existsSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
-import { join, extname } from 'node:path';
+import { writeFileSync, mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
+import { serve, routes as builtRoutes } from './serve-dist.mjs';
 
-const DIST = 'dist';
-if (!existsSync(DIST)) { console.error('Run `npm run build` first.'); process.exit(1); }
-
+const server = serve();
+const base = server.base;
 // Every built page (index.html files plus 404.html).
-const routes = [];
-(function walk(dir) {
-  for (const f of readdirSync(dir)) {
-    const p = join(dir, f);
-    if (statSync(p).isDirectory()) walk(p);
-    else if (f === 'index.html') routes.push('/' + dir.slice(DIST.length + 1).replace(/\\/g, '/'));
-  }
-})(DIST);
-routes.sort();
+const routes = builtRoutes();
 routes.push('/404.html');
 // Interactive states: pick-3 table filled in, and tools filtered.
 routes.push('/compare/?pick=digital-wellbeing,screenzen,leechblock-ng', '/tools/?cost=free&platform=android', '/find/?where=phone&devices=android&problem=instagram&budget=free&strict=2');
-
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.csv': 'text/csv' };
-const server = createServer((req, res) => {
-  let p = join(DIST, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-  if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
-  if (!existsSync(p)) { res.writeHead(404); return res.end(readFileSync(join(DIST, '404.html'))); }
-  res.writeHead(200, { 'Content-Type': TYPES[extname(p)] ?? 'application/octet-stream' });
-  res.end(readFileSync(p));
-}).listen(0);
-const base = `http://localhost:${server.address().port}`;
 
 const browser = await chromium.launch();
 const results = [];
@@ -46,6 +26,20 @@ for (const scheme of ['light', 'dark']) {
     }
     await ctx.close();
   }
+}
+// Reflow (WCAG 1.4.10): at 320px, also with the largest text size, the page must not scroll sideways.
+// Wide data tables scroll inside their own region, which 1.4.10 allows.
+const reflow = [];
+for (const size of [null, '2']) {
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 800 } });
+  if (size) await ctx.addInitScript((s) => { try { localStorage.setItem('size', s); } catch {} }, size);
+  const page = await ctx.newPage();
+  for (const route of routes) {
+    await page.goto(base + route, { waitUntil: 'networkidle' });
+    const w = await page.evaluate(() => document.documentElement.scrollWidth);
+    if (w > 321) reflow.push({ route, size: size ? 'largest text' : 'default text', w });
+  }
+  await ctx.close();
 }
 await browser.close();
 server.close();
@@ -62,10 +56,11 @@ Rules: WCAG 2.0/2.1/2.2 A and AA, plus axe best practices. Each page was tested 
 - Runs: ${routes.length * 4}
 - **Serious or critical violations: ${bad.length}**
 - All violations (any impact): ${results.length}
+- **Reflow at 320px (WCAG 1.4.10), default and largest text size: ${reflow.length ? `${reflow.length} page(s) scroll sideways: ${reflow.map((r) => `${r.route} (${r.size}, ${r.w}px)`).join(', ')}` : 'no page scrolls sideways'}**
 
 Automated tools find only some accessibility problems. Manual checks (keyboard, screen readers, zoom) are recorded in \`evidence/accessibility-checklist.md\`.
 
 ${results.length ? `| Page | Theme · width | Impact | Rule | Elements | First element |\n|---|---|---|---|---|---|\n${rows.join('\n')}` : 'No violations found.'}
 `);
-console.log(`${routes.length} pages × 4 runs. Serious/critical: ${bad.length}. All: ${results.length}. See evidence/accessibility-axe-report.md`);
-process.exit(bad.length ? 1 : 0);
+console.log(`${routes.length} pages × 4 runs. Serious/critical: ${bad.length}. All: ${results.length}. Reflow failures at 320px: ${reflow.length}. See evidence/accessibility-axe-report.md`);
+process.exit(bad.length || reflow.length ? 1 : 0);
