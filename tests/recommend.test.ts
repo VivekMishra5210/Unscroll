@@ -67,3 +67,23 @@ test('answers round-trip through the URL; bad URLs are rejected', () => {
   assert.equal(parseAnswers(new URLSearchParams('where=phone&devices=android&problem=tiktok&budget=free&strict=2')), null);
   assert.equal(parseAnswers(new URLSearchParams('')), null);
 });
+
+test('"When is it worst?": at night lifts tools with a bedtime or sleep setting, and says why', () => {
+  const r = recommend(tools, { where: 'phone', devices: ['android'], problem: 'everything', when: 'night', budget: 'free', strict: 1 });
+  assert.equal(r[0].tool.id, 'digital-wellbeing');
+  assert.ok(r[0].why.some((w) => w.includes('at night')));
+});
+
+test('"When is it worst?": while studying, a laptop user gets a blocker that covers any site', () => {
+  const r = recommend(tools, { where: 'laptop', devices: ['windows', 'chrome'], problem: 'youtube', when: 'study', budget: 'free', strict: 3 });
+  assert.equal(r[0].tool.id, 'leechblock-ng');
+  assert.ok(r[0].why.some((w) => w.includes('while you study')));
+});
+
+test('links shared before v1.1 (no "when") still parse; a bad "when" is rejected', () => {
+  assert.deepEqual(parseAnswers(new URLSearchParams('where=phone&devices=android&problem=instagram&budget=free&strict=2')),
+    { where: 'phone', devices: ['android'], problem: 'instagram', budget: 'free', strict: 2 });
+  assert.equal(parseAnswers(new URLSearchParams('where=phone&devices=android&problem=instagram&when=weekend&budget=free&strict=2')), null);
+  const a: Answers = { where: 'both', devices: ['android', 'windows', 'firefox'], problem: 'youtube', when: 'study', budget: 'free', strict: 2 };
+  assert.deepEqual(parseAnswers(new URLSearchParams(toQuery(a))), a);
+});

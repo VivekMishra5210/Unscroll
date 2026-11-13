@@ -7,7 +7,9 @@ export type Device = 'android' | 'iphone' | 'windows' | 'mac' | 'chrome' | 'fire
 export type Problem = 'instagram' | 'youtube' | 'notifications' | 'late-night' | 'everything' | 'privacy';
 export type Budget = 'free' | 'once' | 'paid';
 export type Strict = 1 | 2 | 3;
-export interface Answers { where: Where; devices: Device[]; problem: Problem; budget: Budget; strict: Strict }
+export type When = 'study' | 'night' | 'allday';
+/** `when` is optional so links shared before v1.1 (no `when`) still open their results. */
+export interface Answers { where: Where; devices: Device[]; problem: Problem; when?: When; budget: Budget; strict: Strict }
 
 /** The tool fields the Finder needs (keeps the browser bundle small). */
 export type FinderTool = Pick<Tool, 'id' | 'name' | 'oneLiner' | 'costType' | 'platforms' | 'problems' | 'strictness' | 'accountRequired' | 'guideId' | 'paidTier' | 'freeStrictness' | 'findIt'>;
@@ -18,7 +20,10 @@ export const DEVICE_LABEL: Record<Device, string> = {
   chrome: 'Chrome, Brave or Edge', firefox: 'Firefox', safari: 'Safari',
 };
 export const PHONE_DEVICES: Device[] = ['android', 'iphone'];
-export const LAPTOP_DEVICES: Device[] = ['windows', 'mac', 'chrome', 'firefox', 'safari'];
+export const COMPUTERS: Device[] = ['windows', 'mac'];
+export const BROWSERS: Device[] = ['chrome', 'firefox', 'safari'];
+export const LAPTOP_DEVICES: Device[] = [...COMPUTERS, ...BROWSERS];
+export const WHEN_LABEL: Record<When, string> = { study: 'While studying', night: 'At night', allday: 'All day' };
 export const PROBLEM_LABEL: Record<Problem, string> = {
   instagram: 'Instagram and Reels', youtube: 'YouTube and Shorts', notifications: 'notifications',
   'late-night': 'late-night scrolling', everything: 'everything at once', privacy: 'privacy worries',
@@ -68,6 +73,9 @@ function score(t: FinderTool, a: Answers, plats: Set<string>): { score: number; 
     why.push(a.budget === 'paid' ? `Free version, or ${t.paidTier?.name} for ${t.paidTier?.price}` : `The free version works; ${t.paidTier?.name} costs ${t.paidTier?.price}`);
   } else { s += 1; why.push(`Paid: ${t.paidTier?.price ?? 'see tool page'}`); }
 
+  if (a.when === 'night' && t.problems.includes('late-night')) { s += 2; why.push('Has a bedtime or sleep setting for your worst time, at night'); }
+  if (a.when === 'study' && t.problems.includes('everything')) { s += 2; why.push('Can limit any app or site you pick while you study'); }
+
   // On a free budget, judge strictness by what the free version can do (e.g. Cold Turkey locks are Pro-only).
   const strictness = a.budget !== 'paid' && t.freeStrictness ? t.freeStrictness : t.strictness;
   if (strictness.includes(a.strict)) { s += 3; why.push(`Gives you ${STRICT_LABEL[a.strict]}, as you asked`); }
@@ -113,10 +121,12 @@ export function parseAnswers(q: URLSearchParams): Answers | null {
   const problem = q.get('problem') as Problem;
   const budget = q.get('budget') as Budget;
   const strict = Number(q.get('strict')) as Strict;
+  const when = (q.get('when') ?? undefined) as When | undefined;
+  if (when !== undefined && !(when in WHEN_LABEL)) return null;
   if (!['phone', 'laptop', 'both'].includes(where) || !devices.length || !(problem in PROBLEM_LABEL) || !['free', 'once', 'paid'].includes(budget) || ![1, 2, 3].includes(strict)) return null;
-  return { where, devices, problem, budget, strict };
+  return when ? { where, devices, problem, when, budget, strict } : { where, devices, problem, budget, strict };
 }
 
 export function toQuery(a: Answers) {
-  return new URLSearchParams({ where: a.where, devices: a.devices.join(','), problem: a.problem, budget: a.budget, strict: String(a.strict) }).toString();
+  return new URLSearchParams({ where: a.where, devices: a.devices.join(','), problem: a.problem, ...(a.when && { when: a.when }), budget: a.budget, strict: String(a.strict) }).toString();
 }

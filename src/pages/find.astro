@@ -21,9 +21,9 @@ const columns: { label: string; a: Pick<Answers, 'where' | 'devices'> }[] = [
 const problems = Object.keys(PROBLEM_LABEL) as Problem[];
 const pick = (col: (typeof columns)[number], problem: Problem) => recommend(finderTools, { ...col.a, problem, budget: 'free', strict: 2 })[0]?.tool;
 ---
-<Base title="Find your tool" description="Answer 5 quick questions and get 3 tools that fit your phone or laptop, your problem and your budget.">
+<Base title="Find your tool" description="Answer a few quick questions and get 3 tools that fit your phone or laptop, your problem and your budget.">
   <h1 class="text-4xl font-bold">Find your tool</h1>
-  <p class="mt-3 max-w-[60ch]">Five quick questions, about a minute. You'll get three picks with the reasons they fit you. Nothing is saved: your answers stay in the page address so you can share the result.</p>
+  <p class="mt-3 max-w-[60ch]">A few one-tap questions, under a minute. You'll get three picks with the reasons they fit you. Nothing is saved: your answers stay in the page address so you can share the result.</p>
 
   <div class="mt-8 max-w-3xl">
     <ToolFinder client:load tools={finderTools} guides={guides} />

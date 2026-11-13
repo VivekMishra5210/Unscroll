@@ -11,6 +11,7 @@ test('Tool Finder: Android + Instagram + free + pause gives the expected three p
   await answer(page, 'My phone');
   await answer(page, 'Android phone');
   await answer(page, 'Instagram and Reels');
+  await answer(page, 'All day');
   await answer(page, 'Free only');
   await answer(page, 'A pause before opening');
 
@@ -20,7 +21,7 @@ test('Tool Finder: Android + Instagram + free + pause gives the expected three p
     await expect(page.getByRole('heading', { level: 3, name })).toBeVisible();
   }
   await expect(page.getByText('Plan B:').first()).toBeVisible();
-  await expect(page).toHaveURL(/where=phone.*devices=android.*problem=instagram.*budget=free.*strict=2/);
+  await expect(page).toHaveURL(/where=phone.*devices=android.*problem=instagram.*when=allday.*budget=free.*strict=2/);
 
   const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
@@ -35,7 +36,19 @@ test('Tool Finder: shows an error when you skip a question, and works with the k
   await page.keyboard.press('ArrowDown');
   await expect(page.getByLabel('My laptop')).toBeChecked();
   await page.keyboard.press('Enter');
-  await expect(page.getByText('Question 2 of 5')).toBeVisible();
+  await expect(page.getByText('Question 2 of 7')).toBeVisible();
+});
+
+test('Tool Finder: laptop, then browser are separate questions; privacy skips "When is it worst?"', async ({ page }) => {
+  await page.goto('/find/');
+  await answer(page, 'My laptop');
+  await expect(page.getByRole('group', { name: 'Which laptop?' })).toBeVisible();
+  await answer(page, 'Windows laptop');
+  await expect(page.getByRole('group', { name: 'Which browser?' })).toBeVisible();
+  await answer(page, 'Firefox');
+  await answer(page, 'Privacy worries');
+  await expect(page.getByRole('group', { name: "What's your budget?" })).toBeVisible();
+  await expect(page.getByText('Question 5 of 6')).toBeVisible();
 });
 
 test('Tool Finder: a shared link opens straight to the results', async ({ page }) => {

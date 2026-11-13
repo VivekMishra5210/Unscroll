@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { PackageCheck, BadgeCheck, Code, CircleDollarSign, CreditCard } from 'lucide-static';
 import { COST } from '../lib/labels';
 import {
-  recommend, parseAnswers, toQuery, DEVICE_LABEL, PHONE_DEVICES, LAPTOP_DEVICES, PROBLEM_LABEL,
+  recommend, parseAnswers, toQuery, DEVICE_LABEL, PHONE_DEVICES, COMPUTERS, BROWSERS, LAPTOP_DEVICES, PROBLEM_LABEL, WHEN_LABEL,
   type Answers, type Device, type FinderTool, type Pick3,
 } from '../lib/recommend';
 
@@ -12,13 +12,20 @@ type Draft = Partial<Answers>;
 const ICONS: Record<string, string> = { 'built-in': PackageCheck, free: BadgeCheck, 'free-open-source': Code, freemium: CircleDollarSign, paid: CreditCard };
 const icon = (svg: string) => svg.replace('<svg', '<svg aria-hidden="true" focusable="false" width="16" height="16"');
 
-const STEPS = [
+const dev = (list: Device[]) => list.map((d) => [d, DEVICE_LABEL[d]]);
+// Device questions write into `devices`; `group` is the slice of devices each one owns.
+const ALL_STEPS = [
   { key: 'where', q: "Where's the problem?", options: [['phone', 'My phone'], ['laptop', 'My laptop'], ['both', 'Both']] },
-  { key: 'devices', q: 'Which do you use?', hint: 'Pick all that apply.' },
+  { key: 'phone', q: 'Which phone?', group: PHONE_DEVICES, options: dev(PHONE_DEVICES), show: (d: Draft) => d.where !== 'laptop' },
+  { key: 'laptop', q: 'Which laptop?', group: COMPUTERS, options: dev(COMPUTERS), show: (d: Draft) => d.where !== 'phone' },
+  { key: 'browser', q: 'Which browser?', hint: 'Pick all you use.', group: BROWSERS, multi: true, options: dev(BROWSERS), show: (d: Draft) => d.where !== 'phone' },
   { key: 'problem', q: 'What pulls you in the most?', options: Object.entries({ instagram: 'Instagram and Reels', youtube: 'YouTube and Shorts', notifications: 'Notifications', 'late-night': 'Late-night scrolling', everything: 'Everything, honestly', privacy: 'Privacy worries' }) },
+  { key: 'when', q: 'When is it worst?', options: Object.entries(WHEN_LABEL), show: (d: Draft) => d.problem !== 'privacy' },
   { key: 'budget', q: "What's your budget?", options: [['free', 'Free only'], ['once', 'A small one-time payment is OK (under ₹100)'], ['paid', 'Paying is OK']] },
   { key: 'strict', q: 'How strict should it be?', options: [['1', 'A gentle reminder'], ['2', 'A pause before opening'], ['3', "A hard block I can't easily undo"]] },
 ] as const;
+type Step = (typeof ALL_STEPS)[number];
+const has = <K extends string>(s: Step, k: K): s is Extract<Step, Record<K, unknown>> => k in s;
 
 export default function ToolFinder({ tools, guides }: Props) {
   const [step, setStep] = useState(0);
@@ -37,12 +44,12 @@ export default function ToolFinder({ tools, guides }: Props) {
   // Move focus to the new question or the results after each step (not on first load).
   useEffect(() => { if (moved.current) focusRef.current?.focus(); }, [step, results]);
 
-  const deviceOptions = (): Device[] =>
-    draft.where === 'phone' ? PHONE_DEVICES : draft.where === 'laptop' ? LAPTOP_DEVICES : [...PHONE_DEVICES, ...LAPTOP_DEVICES];
-
-  const s = STEPS[step];
+  const STEPS = ALL_STEPS.filter((x) => !has(x, 'show') || x.show(draft));
+  const s = STEPS[Math.min(step, STEPS.length - 1)];
+  const group = has(s, 'group') ? (s.group as readonly Device[]) : null;
+  const multi = has(s, 'multi');
   const value = draft[s.key as keyof Draft];
-  const answered = s.key === 'devices' ? !!draft.devices?.length : value !== undefined;
+  const answered = group ? !!draft.devices?.some((d) => group.includes(d)) : value !== undefined;
 
   const set = (key: keyof Draft, v: string) => {
     setError('');
@@ -52,17 +59,22 @@ export default function ToolFinder({ tools, guides }: Props) {
         return { ...d, where: v as Answers['where'], devices: d.devices?.filter((x) => allowed.includes(x)) };
       }
       if (key === 'strict') return { ...d, strict: Number(v) as Answers['strict'] };
+      if (key === 'problem' && v === 'privacy') return { ...d, problem: v, when: undefined };
       return { ...d, [key]: v };
     });
   };
-  const toggleDevice = (dev: Device) => {
+  const pickDevice = (dev: Device) => {
     setError('');
-    setDraft((d) => ({ ...d, devices: d.devices?.includes(dev) ? d.devices.filter((x) => x !== dev) : [...(d.devices ?? []), dev] }));
+    setDraft((d) => {
+      const cur = d.devices ?? [];
+      if (multi) return { ...d, devices: cur.includes(dev) ? cur.filter((x) => x !== dev) : [...cur, dev] };
+      return { ...d, devices: [...cur.filter((x) => !group!.includes(x)), dev] }; // one phone, one laptop
+    });
   };
 
   const next = (e: Event) => {
     e.preventDefault();
-    if (!answered) { setError(s.key === 'devices' ? 'Pick at least one to continue.' : 'Pick an answer to continue.'); return; }
+    if (!answered) { setError(multi ? 'Pick at least one to continue.' : 'Pick an answer to continue.'); return; }
     moved.current = true;
     if (step < STEPS.length - 1) { setStep(step + 1); return; }
     const a = draft as Answers;
@@ -78,11 +90,11 @@ export default function ToolFinder({ tools, guides }: Props) {
 
   if (results) {
     const a = draft as Answers;
-    const summary = [a.devices.map((d) => DEVICE_LABEL[d]).join(', '), PROBLEM_LABEL[a.problem], { free: 'free only', once: 'small one-time OK', paid: 'paying is OK' }[a.budget], ['', 'gentle reminder', 'pause before opening', 'hard block'][a.strict]];
+    const summary = [a.devices.map((d) => DEVICE_LABEL[d]).join(', '), PROBLEM_LABEL[a.problem], a.when && WHEN_LABEL[a.when].toLowerCase(), { free: 'free only', once: 'small one-time OK', paid: 'paying is OK' }[a.budget], ['', 'gentle reminder', 'pause before opening', 'hard block'][a.strict]];
     return (
       <section aria-labelledby="results-h">
         <h2 id="results-h" ref={focusRef as any} tabIndex={-1} class="text-3xl font-bold">Your top picks</h2>
-        <p class="mt-2 text-muted">For: {summary.join(' · ')}</p>
+        <p class="mt-2 text-muted">For: {summary.filter(Boolean).join(' · ')}</p>
         {a.budget === 'once' && <p class="mt-2">None of the paid upgrades we found cost under ₹100, so these picks work for free.</p>}
         <p class="mt-3 flex flex-wrap gap-3">
           <button type="button" onClick={restart} class="min-h-11 rounded-md border border-border px-4 font-semibold">Change answers</button>
@@ -124,7 +136,7 @@ export default function ToolFinder({ tools, guides }: Props) {
     );
   }
 
-  const opts: [string, string][] = s.key === 'devices' ? deviceOptions().map((d) => [d, DEVICE_LABEL[d]]) : (s.options as unknown as [string, string][]);
+  const opts = s.options as unknown as [string, string][];
   const errId = 'finder-error';
   return (
     <form onSubmit={next} noValidate>
@@ -137,15 +149,15 @@ export default function ToolFinder({ tools, guides }: Props) {
         {'hint' in s && <p class="mt-1 text-muted">{s.hint}</p>}
         <div class="mt-4 grid gap-2 sm:grid-cols-2">
           {opts.map(([v, label]) => {
-            const checked = s.key === 'devices' ? !!draft.devices?.includes(v as Device) : String(value) === v;
+            const checked = group ? !!draft.devices?.includes(v as Device) : String(value) === v;
             return (
               <label class={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-2 ${checked ? 'border-accent border-2 bg-surface' : 'border-border'}`}>
                 <input
-                  type={s.key === 'devices' ? 'checkbox' : 'radio'}
+                  type={multi ? 'checkbox' : 'radio'}
                   name={s.key}
                   value={v}
                   checked={checked}
-                  onChange={() => (s.key === 'devices' ? toggleDevice(v as Device) : set(s.key as keyof Draft, v))}
+                  onChange={() => (group ? pickDevice(v as Device) : set(s.key as keyof Draft, v))}
                   class="size-5 accent-[var(--accent)]"
                 />
                 {label}
