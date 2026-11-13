@@ -12,7 +12,8 @@ import { serve, distFile } from './serve-dist.mjs';
 
 const arg = (f) => process.argv.includes(f);
 const md = readFileSync('report/REPORT.md', 'utf8');
-const font = pathToFileURL(resolve('node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2')).href;
+// Relative to report/, so the committed HTML holds no machine paths.
+const font = '../node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2';
 // Figures: markdown alt text becomes a visible caption.
 const body = micromark(md, { extensions: [gfm()], htmlExtensions: [gfmHtml()] })
   .replace(/<p><img src="([^"]+)" alt="([^"]+)" \/><\/p>/g, '<figure><img src="$1" alt="$2" /><figcaption>$2</figcaption></figure>');
