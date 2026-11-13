@@ -109,3 +109,19 @@ After all changes: 0 broken links (`link-test-record-v1.1.md`), 0 serious or cri
 | Change | Tighter heading letter-spacing, accent-coloured text selection, and a small lift with a soft shadow when you hover over buttons. No colours changed, so contrast is unchanged. The hover lift is off for people who turn on reduced motion. |
 | Check | Contrast report: 38/38 pass. axe 0 serious/critical. |
 | Before / after | `evidence/screens/revisions-v1.1/before/r7-home-1280.png` → `evidence/screens/revisions-v1.1/after/r7-home-1280.png` |
+
+## Version 1.2: from the tester form
+
+Made on 13 Nov 2026 after reading the tester form answers (`evidence/testing/form-responses.md`), which came in after v1.1.
+
+### Revision R10: Guide 1, how to find the hidden Digital Wellbeing app now comes before the steps (2026-11-13)
+
+| | |
+|---|---|
+| Problem | Digital Wellbeing is hidden from the app list on many phones. The fix was in "If something goes wrong", after all 13 steps, so a tester spent a long time looking for the app before starting. |
+| Found by | Tester form, T2 (Guide 1, 20 minutes): "Make that confusing part before the actual steps" (issue 8) |
+| Severity | Medium |
+| Change | The student's own Troubleshooting text was moved (not copied) to a note directly above step 1: "Can't find the Digital Wellbeing app? That's normal…", pointing to steps 1 and 2. |
+| Not changed | Issue 9 (LeechBlock's many block-set options): the student decided not to change it, because the guide deliberately fills only the options needed. |
+| Check | Build, links and axe re-run after the change. |
+| Before / after | `evidence/screens/v1.1/guide1-390-light.png` (help only at the end) → `evidence/screens/revisions-v1.2/after/r10-guide1-hidden-app-note-390.png` |
