@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "evidence/contrast-report.md": {
-    "mtime": 1794567670.0972402,
-    "seen": 1794568312.6529028,
-    "ast_hash": "06d52b673fac9208ef6bc1872c170774",
+    "mtime": 1794570759.3658395,
+    "seen": 1794571223.114051,
+    "ast_hash": "a2c2c07229c2026791c5270bff684882",
     "semantic_hash": ""
   },
   "inputs/evidence/verification-log.md": {
@@ -96,8 +96,8 @@
     "semantic_hash": ""
   },
   "data/survey-summary.json": {
-    "mtime": 1794567668.4755638,
-    "seen": 1794568312.6529028,
+    "mtime": 1794570757.6518223,
+    "seen": 1794571223.114051,
     "ast_hash": "86fe16c8b7795868ddf4055bdf30cf4d",
     "semantic_hash": ""
   },
@@ -132,8 +132,8 @@
     "semantic_hash": ""
   },
   "evidence/survey-summary.md": {
-    "mtime": 1794567668.4780736,
-    "seen": 1794568312.6529028,
+    "mtime": 1794570757.6549091,
+    "seen": 1794571223.114051,
     "ast_hash": "1a2df86e93e84f1f4268c3b9115c3e43",
     "semantic_hash": ""
   },
@@ -270,15 +270,15 @@
     "semantic_hash": ""
   },
   "evidence/accessibility-axe-report.md": {
-    "mtime": 1794569869.7814977,
-    "seen": 1794569878.8414803,
-    "ast_hash": "7d9f7077be6e93c5feffb5967f283e21",
+    "mtime": 1794571132.2898304,
+    "seen": 1794571223.114051,
+    "ast_hash": "d4c75cffb0db699ce4e9ebd3dfd41b78",
     "semantic_hash": ""
   },
   "evidence/resource-comparison.md": {
-    "mtime": 1794567705.6939547,
-    "seen": 1794568312.6529028,
-    "ast_hash": "36626e0fa3cfddfe8fb8a951f30ac340",
+    "mtime": 1794570796.970148,
+    "seen": 1794571223.114051,
+    "ast_hash": "f2d2ae64bb3f537121afa61f6cb00d56",
     "semantic_hash": ""
   },
   "playwright.config.ts": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "src/content/guides/g1.mdx": {
-    "mtime": 1794564644.6585429,
-    "seen": 1794566012.979611,
-    "ast_hash": "969d885e03bacee874a2749e6f7fe84c",
+    "mtime": 1794570653.5957272,
+    "seen": 1794571223.114051,
+    "ast_hash": "2e40d4e657da2e692e61cfd21a962b60",
     "semantic_hash": ""
   },
   "src/content/guides/g2.mdx": {
@@ -492,9 +492,9 @@
     "semantic_hash": ""
   },
   "evidence/README.md": {
-    "mtime": 1794568124.8866045,
-    "seen": 1794568312.6529028,
-    "ast_hash": "704dbcb5c4393239ad897e5ad4106175",
+    "mtime": 1794571157.07095,
+    "seen": 1794571223.114051,
+    "ast_hash": "4b992c1f689defa29331c3aafb3d87c4",
     "semantic_hash": ""
   },
   "evidence/accessibility-checklist.md": {
@@ -504,9 +504,9 @@
     "semantic_hash": ""
   },
   "evidence/changelog.md": {
-    "mtime": 1794567665.9846325,
-    "seen": 1794568312.6529028,
-    "ast_hash": "8b85d7d218c180f48ab1f81464042b55",
+    "mtime": 1794570726.7172594,
+    "seen": 1794571223.114051,
+    "ast_hash": "1de57e210091b6e08595aeca2cdde9cd",
     "semantic_hash": ""
   },
   "evidence/link-test-record-v1.0.md": {
@@ -516,9 +516,9 @@
     "semantic_hash": ""
   },
   "evidence/sources-and-dates.md": {
-    "mtime": 1794567669.3315024,
-    "seen": 1794568312.6529028,
-    "ast_hash": "01f88db2f982bbc89616cb59595a53ac",
+    "mtime": 1794570758.5499492,
+    "seen": 1794571223.114051,
+    "ast_hash": "35a9c246b6bde0042fce2611d5f931ae",
     "semantic_hash": ""
   },
   "evidence/testing/protocol.md": {
@@ -1302,9 +1302,9 @@
     "semantic_hash": ""
   },
   "evidence/testing/issues.md": {
-    "mtime": 1794568865.0398545,
-    "seen": 1794569878.8414803,
-    "ast_hash": "0a5de49afa41725c6782b92f84f24541",
+    "mtime": 1794570653.5967267,
+    "seen": 1794571223.114051,
+    "ast_hash": "fc6df112a71924010e83d19d1167973d",
     "semantic_hash": ""
   },
   "evidence/verification/README.md": {
@@ -1320,9 +1320,9 @@
     "semantic_hash": ""
   },
   "report/REPORT.md": {
-    "mtime": 1794569063.2716231,
-    "seen": 1794569878.8414803,
-    "ast_hash": "92c233568c6f8a56bb58c7e06c66224c",
+    "mtime": 1794570726.7187626,
+    "seen": 1794571223.114051,
+    "ast_hash": "730500fe591326d4396e97b13d699aa5",
     "semantic_hash": ""
   },
   "evidence/verification/v01a-dw-app-paused.png": {
@@ -1512,9 +1512,9 @@
     "semantic_hash": ""
   },
   "evidence/link-test-record-v1.1.md": {
-    "mtime": 1794568184.7241719,
-    "seen": 1794568312.6529028,
-    "ast_hash": "08a6d0da743f26d4bdc5160bb5d908ca",
+    "mtime": 1794570831.6589732,
+    "seen": 1794571223.114051,
+    "ast_hash": "03cd79bcbad4a83101662a3fc41698ae",
     "semantic_hash": ""
   },
   "evidence/screens/revisions-v1.1/after/r1-guide1-bedtime-link-390.png": {
@@ -1830,9 +1830,9 @@
     "semantic_hash": ""
   },
   "scripts/export-report.mjs": {
-    "mtime": 1794569185.9896753,
-    "seen": 1794569878.8414803,
-    "ast_hash": "e097f28058178eaf07ef27609045f461",
+    "mtime": 1794569904.8369727,
+    "seen": 1794569942.9540753,
+    "ast_hash": "cfaef4d506f97c991030698505c03c09",
     "semantic_hash": ""
   },
   "evidence/testing/form-responses.md": {
@@ -1848,45 +1848,51 @@
     "semantic_hash": ""
   },
   "report/REPORT.html": {
-    "mtime": 1794569190.3577702,
-    "seen": 1794569878.8414803,
-    "ast_hash": "a691b7e6cd612a622b8976a5d0a03505",
+    "mtime": 1794571172.6416798,
+    "seen": 1794571223.114051,
+    "ast_hash": "21161894316840dca1d4123abf8bb374",
     "semantic_hash": ""
   },
   "evidence/guides/g1.pdf": {
-    "mtime": 1794569197.4982998,
-    "seen": 1794569878.8414803,
-    "ast_hash": "3aa25b6249f8b606ef2ba70de72dee15",
+    "mtime": 1794571178.3410814,
+    "seen": 1794571223.114051,
+    "ast_hash": "3518dbd06dcfe0a54f460ebc810d951f",
     "semantic_hash": ""
   },
   "evidence/guides/g2.pdf": {
-    "mtime": 1794569201.7018673,
-    "seen": 1794569878.8414803,
-    "ast_hash": "45512c7e8f1bba0907c612096f942361",
+    "mtime": 1794571181.8607416,
+    "seen": 1794571223.114051,
+    "ast_hash": "6a2e7df38d645dc833b19f6586b27f2a",
     "semantic_hash": ""
   },
   "evidence/guides/g3.pdf": {
-    "mtime": 1794569203.5280893,
-    "seen": 1794569878.8414803,
-    "ast_hash": "a9f575bfe3ddcf3180b449d7fb8d6429",
+    "mtime": 1794571183.1836948,
+    "seen": 1794571223.114051,
+    "ast_hash": "ef3ae41096b8a1d462aa5304b76f0621",
     "semantic_hash": ""
   },
   "evidence/guides/g4.pdf": {
-    "mtime": 1794569204.9053392,
-    "seen": 1794569878.8414803,
-    "ast_hash": "0f1390f59cc2ec5e05a3016c2b522ac4",
+    "mtime": 1794571184.231135,
+    "seen": 1794571223.114051,
+    "ast_hash": "9281797d6c5441711d1f5d40f70de271",
     "semantic_hash": ""
   },
   "evidence/guides/g5.pdf": {
-    "mtime": 1794569206.3260868,
-    "seen": 1794569878.8414803,
-    "ast_hash": "128768a10d98c13fffed76e47ff70883",
+    "mtime": 1794571185.3066332,
+    "seen": 1794571223.114051,
+    "ast_hash": "c2615ff2af2780e92dbf960bbe0a6bd5",
     "semantic_hash": ""
   },
   "report/REPORT.pdf": {
-    "mtime": 1794569191.7637272,
-    "seen": 1794569878.8414803,
-    "ast_hash": "bb6360550ca170f271c2c0d01ea09d67",
+    "mtime": 1794571173.4927917,
+    "seen": 1794571223.114051,
+    "ast_hash": "e3593c3ca8255a956a72cda2821e66e8",
+    "semantic_hash": ""
+  },
+  "evidence/screens/revisions-v1.2/after/r10-guide1-hidden-app-note-390.png": {
+    "mtime": 1794570726.63243,
+    "seen": 1794571223.114051,
+    "ast_hash": "51b3801f4e80a8bbbaa004399012e18d",
     "semantic_hash": ""
   },
   "package-lock.json": {

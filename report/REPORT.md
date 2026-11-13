@@ -1,6 +1,6 @@
 # Unscroll: a digital wellness resource hub for Indian college students
 
-**Student:** [STUDENT NAME] · **Course:** [COURSE NAME AND CODE] · **Date:** 13 November 2026
+**Student:** Vivek Mishra · **Course:** Digital Wellness (HUL 307) · **Date:** 13 November 2026
 
 **Website:** https://unscroll-pi.vercel.app · **Evidence pack:** https://unscroll-pi.vercel.app/evidence
 
@@ -172,7 +172,7 @@ Version 1.0 was tagged before testing (`v1.0-pre-testing`) and version 1.1 after
 
 After the changes, every check was re-run: 0 broken links, 0 serious or critical axe issues, contrast 38/38, and all unit and browser tests passing (25 unit tests, including the 6 Finder personas, and 4 Tool Finder browser tests). One mistake was caught in my own review: the first version of R5 counted the device questions separately, so the total jumped from "of 8" to "of 6". I fixed it before tagging.
 
-**Still open:** two problems came from the form, which I read after v1.1 was finished. Moving Guide 1's "find the hidden app" help above the steps (medium) and LeechBlock's option overload (low) are listed in `issues.md` as open.
+**After v1.1 (v1.2):** two more problems came from the form, which I read after v1.1 was finished. **R10:** the Guide 1 tester struggled to find the hidden Digital Wellbeing app because the help was in Troubleshooting, after the steps. I moved my own Troubleshooting text to a note directly above step 1 (medium). The LeechBlock tester found its many block-set options confusing (low). I chose not to change that, because the guide deliberately fills only the options you need.
 
 ## 9. Reflection
 
@@ -191,7 +191,6 @@ After the changes, every check was re-run: 0 broken links, 0 serious or critical
 - I couldn't test the iPhone or Mac paths myself.
 
 **Future work.**
-- Fix the two open issues.
 - Run a structured second round of testing with the three planned tasks and timings.
 - Re-check prices and features each term.
 - Add guides for iPhone Screen Time and Firefox.
