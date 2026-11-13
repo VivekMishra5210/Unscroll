@@ -40,4 +40,72 @@ Tagged `v1.0-pre-testing` in git on 2026-11-13: all five guides published (teste
 
 ## Version 1.1: after user testing
 
-Not started. Filled in from the real test sessions.
+Made on 13 Nov 2026 from the 4 test sessions (see `evidence/testing/feedback-anonymised.md` and `issues.md`). Tagged `v1.1-post-testing`. Full-page screenshots of key pages: `evidence/screens/v1.0/` (before) and `evidence/screens/v1.1/` (after). Close-ups of each change: `evidence/screens/revisions-v1.1/` (light theme, made from the `v1.0-pre-testing` and v1.1 builds).
+
+After all changes: 0 broken links (`link-test-record-v1.1.md`), 0 serious or critical axe issues, all 38 contrast pairs pass, 25 unit tests and 4 Tool Finder browser tests pass.
+
+### Revision R4: "Set up Bedtime mode" skipped how to open Digital Wellbeing (2026-11-13)
+
+| | |
+|---|---|
+| Problem | The Home button links to step 7 of Guide 1 (#bedtime). Someone who doesn't scroll up never sees steps 1–6, which show how to open Digital Wellbeing. |
+| Found by | T4, user testing, 13 Nov 2026 (issue 1) |
+| Severity | High: can stop the task |
+| Change | Kept the link to step 7, and added a note above it: "First, open Digital Wellbeing (steps 1–6)", linking to step 1. Every other step that can be linked to directly got the same kind of note (Guide 1 steps 5 and 11, Guide 2 step 6, Guide 5 step 5). The build now fails if a linkable step has no note. |
+| Check | Note is a normal underlined link with an arrow icon (not colour alone); hidden when printing. |
+| Before / after | `evidence/screens/revisions-v1.1/before/r1-guide1-bedtime-link-390.png` → `evidence/screens/revisions-v1.1/after/r1-guide1-bedtime-link-390.png` |
+
+### Revision R5: Tool Finder: separate phone, laptop and browser questions, plus "When is it worst?" (2026-11-13)
+
+| | |
+|---|---|
+| Problem | Question 2 mixed phones, laptops and browsers in one list. The quiz also felt too general. |
+| Found by | T2, user testing, 13 Nov 2026 (issues 2 and 3) |
+| Severity | Medium (split) and Low (more questions) |
+| Change | Question 2 is now three: "Which phone?", "Which laptop?" and "Which browser?". Only the ones that match "Where's the problem?" are asked. New question "When is it worst?" (while studying / at night / all day): at night lifts tools with a bedtime or sleep setting; while studying lifts tools that can limit any app or site. Each lift is shown in "Why this fits you". Privacy questions skip it. 5 to 8 one-tap questions, so still under a minute. Links shared before v1.1 still work. |
+| Check | Unit tests for the new question and old links; browser test for the new question order; axe on the results page. |
+| Before / after | `evidence/screens/revisions-v1.1/before/r2-finder-question-2-390.png` → `evidence/screens/revisions-v1.1/after/r2-finder-question-2-390.png` |
+
+### Revision R6: Habits: 13 habits in five groups, every one with a source (2026-11-13)
+
+| | |
+|---|---|
+| Problem | Only 4 habit groups felt thin next to the rest of the site. |
+| Found by | T3, user testing, 13 Nov 2026 (issue 4) |
+| Severity | Medium |
+| Change | Rewrote /habits as 13 habits in five groups (Focus and study, Sleep, Eye strain, Notifications, Social media), with jump links to each group. Every habit has a numbered source with the date it was checked (14 sources). Tips with no source were removed (charging the phone out of reach, a separate alarm clock, bigger text instead of squinting). |
+| Check | All 14 source links return 200 in the v1.1 link record. Sources also listed on /evidence/sources. |
+| Before / after | `evidence/screens/revisions-v1.1/before/r4-habits-1280.png` → `evidence/screens/revisions-v1.1/after/r4-habits-1280.png` |
+
+### Revision R7: Evidence page wording for guides (2026-11-13)
+
+| | |
+|---|---|
+| Problem | "Setup guides (3 required, 5 planned)" is internal course wording on a public page. |
+| Found by | T4, user testing, 13 Nov 2026 (issue 5) |
+| Severity | Low |
+| Change | Now reads "Setup guides (5 published)". |
+| Check | Built page checked. |
+| Before / after | `evidence/screens/revisions-v1.1/before/r5-evidence-guides-row-1280.png` → `evidence/screens/revisions-v1.1/after/r5-evidence-guides-row-1280.png` |
+
+### Revision R8: Why A / A+ / A++? (2026-11-13)
+
+| | |
+|---|---|
+| Problem | A tester asked why the text-size buttons exist when Ctrl + "+" does. |
+| Found by | T4, user testing, 13 Nov 2026 (issue 6) |
+| Severity | Low |
+| Change | Kept the buttons. Added one line next to them: "A+ and A++ enlarge text on every page, even on phones with no Ctrl + "+"." It is linked to the text-size group with aria-describedby, so screen readers read it too. |
+| Check | axe 0 serious/critical; header still fits at 390px. |
+| Before / after | `evidence/screens/revisions-v1.1/before/r6-header-1280.png` → `evidence/screens/revisions-v1.1/after/r6-header-1280.png` |
+
+### Revision R9: Light visual polish (2026-11-13)
+
+| | |
+|---|---|
+| Problem | "UI could be a little more modern." |
+| Found by | T1, user testing, 13 Nov 2026 (issue 7) |
+| Severity | Low |
+| Change | Tighter heading letter-spacing, accent-coloured text selection, and a small lift with a soft shadow when you hover over buttons. No colours changed, so contrast is unchanged. The hover lift is off for people who turn on reduced motion. |
+| Check | Contrast report: 38/38 pass. axe 0 serious/critical. |
+| Before / after | `evidence/screens/revisions-v1.1/before/r7-home-1280.png` → `evidence/screens/revisions-v1.1/after/r7-home-1280.png` |
