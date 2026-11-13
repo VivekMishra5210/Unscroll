@@ -1,12 +1,16 @@
 ---
 // One guide step: short action (≤12 words) as the heading, optional detail and screenshot in the slot.
 // The "Done" checkbox is saved only in this browser (see the script on the guide page).
-interface Props { n: number; title: string; id?: string }
-const { n, title, id } = Astro.props;
+// `before`: for steps other pages link to (id), a pointer back to the steps that reach this screen.
+import Icon from '../Icon.astro';
+interface Props { n: number; title: string; id?: string; before?: string }
+const { n, title, id, before } = Astro.props;
+if (id && n > 1 && !before) throw new Error(`Step ${n} (#${id}) can be linked to directly, so it needs a "before" note pointing back to step 1`);
 const words = title.trim().split(/\s+/).length;
 if (words > 12) throw new Error(`Step ${n} title has ${words} words; keep it to 12 or fewer: "${title}"`);
 ---
 <li id={id ?? `step-${n}`} class="guide-step relative min-w-0 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+  {before && <p class="mb-3 flex items-center gap-2 rounded-lg border-l-4 border-accent bg-bg px-3 py-2 text-base print:hidden"><Icon name="arrow-up" class="size-4 text-accent" /><a href="#step-1">{before}</a></p>}
   <div class="flex flex-wrap items-start justify-between gap-3">
     <h3 class="min-w-0 text-xl font-bold [overflow-wrap:anywhere]"><span class="text-accent">Step {n}.</span> {title}</h3>
     <label class="step-done flex min-h-11 cursor-pointer items-center gap-2 text-base font-semibold print:hidden">
