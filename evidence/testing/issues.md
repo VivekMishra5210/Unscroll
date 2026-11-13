@@ -11,5 +11,7 @@ Problems from the anonymised feedback above, with a severity and a fix decision.
 | 5 | Evidence page shows "3 required, 5 planned": internal wording on a public page. | T4 | Low | Reword to "Setup guides (5 published)". | Fixed in v1.1 (R7) |
 | 6 | A / A+ / A++ text-size buttons seem redundant next to browser zoom (Ctrl + "+"). | T4 | Low | Keep the buttons (phones have no Ctrl + "+"). A help line was tried and removed as awkward. | Closed in v1.1: kept as is (R8) |
 | 7 | Design could look more modern. | T1 | Low | Light visual polish only; all accessibility checks must still pass. | Fixed in v1.1 (R9) |
+| 8 | Guide 1: the "can't find the Digital Wellbeing app" help sits in Troubleshooting after the steps; it should come before them. (Tester form) | Form T2 | Med | Not yet decided. | Open (found after v1.1) |
+| 9 | Guide 3: LeechBlock's block set page has many options; filling them all was confusing (the guide only fills what's needed). (Tester form) | Form T4 | Low | Not yet decided. | Open (found after v1.1) |
 
-Severities and fix decisions confirmed by the student on 13 Nov 2026. Details of each fix are in the changelog.
+Severities and fix decisions for issues 1–7 confirmed by the student on 13 Nov 2026. Issues 8–9 come from the tester form, read after v1.1 was finished. Details of each fix are in the changelog.
