@@ -9,7 +9,7 @@ Problems from the anonymised feedback above, with a severity and a fix decision.
 | 3 | The Tool Finder has too few questions to be specific. | T2 | Low | Add one question, "When is it worst?" (studying / at night / all day); keep the quiz under 1 minute. | Fixed in v1.1 (R5): one question added |
 | 4 | Only 4 healthy habits; would like more, grouped by category (focus, concentration, eye strain…). | T3 | Med | Expand to about 10–12 habits in five groups (Focus & study, Sleep, Eye strain, Notifications, Social media), with a source and date for every claim. | Fixed in v1.1 (R6) |
 | 5 | Evidence page shows "3 required, 5 planned": internal wording on a public page. | T4 | Low | Reword to "Setup guides (5 published)". | Fixed in v1.1 (R7) |
-| 6 | A / A+ / A++ text-size buttons seem redundant next to browser zoom (Ctrl + "+"). | T4 | Low | Keep the buttons; add a one-line help text explaining why. | Fixed in v1.1 (R8) |
+| 6 | A / A+ / A++ text-size buttons seem redundant next to browser zoom (Ctrl + "+"). | T4 | Low | Keep the buttons (phones have no Ctrl + "+"). A help line was tried and removed as awkward. | Closed in v1.1: kept as is (R8) |
 | 7 | Design could look more modern. | T1 | Low | Light visual polish only; all accessibility checks must still pass. | Fixed in v1.1 (R9) |
 
 Severities and fix decisions confirmed by the student on 13 Nov 2026. Details of each fix are in the changelog.

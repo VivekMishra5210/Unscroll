@@ -15,15 +15,17 @@ const icon = (svg: string) => svg.replace('<svg', '<svg aria-hidden="true" focus
 const dev = (list: Device[]) => list.map((d) => [d, DEVICE_LABEL[d]]);
 // Device questions write into `devices`; `group` is the slice of devices each one owns.
 const ALL_STEPS = [
-  { key: 'where', q: "Where's the problem?", options: [['phone', 'My phone'], ['laptop', 'My laptop'], ['both', 'Both']] },
-  { key: 'phone', q: 'Which phone?', group: PHONE_DEVICES, options: dev(PHONE_DEVICES), show: (d: Draft) => d.where !== 'laptop' },
-  { key: 'laptop', q: 'Which laptop?', group: COMPUTERS, options: dev(COMPUTERS), show: (d: Draft) => d.where !== 'phone' },
-  { key: 'browser', q: 'Which browser?', hint: 'Pick all you use.', group: BROWSERS, multi: true, options: dev(BROWSERS), show: (d: Draft) => d.where !== 'phone' },
-  { key: 'problem', q: 'What pulls you in the most?', options: Object.entries({ instagram: 'Instagram and Reels', youtube: 'YouTube and Shorts', notifications: 'Notifications', 'late-night': 'Late-night scrolling', everything: 'Everything, honestly', privacy: 'Privacy worries' }) },
-  { key: 'when', q: 'When is it worst?', options: Object.entries(WHEN_LABEL), show: (d: Draft) => d.problem !== 'privacy' },
-  { key: 'budget', q: "What's your budget?", options: [['free', 'Free only'], ['once', 'A small one-time payment is OK (under ₹100)'], ['paid', 'Paying is OK']] },
-  { key: 'strict', q: 'How strict should it be?', options: [['1', 'A gentle reminder'], ['2', 'A pause before opening'], ['3', "A hard block I can't easily undo"]] },
+  { key: 'where', num: 1, q: "Where's the problem?", options: [['phone', 'My phone'], ['laptop', 'My laptop'], ['both', 'Both']] },
+  { key: 'phone', num: 2, q: 'Which phone?', group: PHONE_DEVICES, options: dev(PHONE_DEVICES), show: (d: Draft) => d.where !== 'laptop' },
+  { key: 'laptop', num: 2, q: 'Which laptop?', group: COMPUTERS, options: dev(COMPUTERS), show: (d: Draft) => d.where !== 'phone' },
+  { key: 'browser', num: 2, q: 'Which browser?', hint: 'Pick all you use.', group: BROWSERS, multi: true, options: dev(BROWSERS), show: (d: Draft) => d.where !== 'phone' },
+  { key: 'problem', num: 3, q: 'What pulls you in the most?', options: Object.entries({ instagram: 'Instagram and Reels', youtube: 'YouTube and Shorts', notifications: 'Notifications', 'late-night': 'Late-night scrolling', everything: 'Everything, honestly', privacy: 'Privacy worries' }) },
+  { key: 'when', num: 4, q: 'When is it worst?', options: Object.entries(WHEN_LABEL) },
+  { key: 'budget', num: 5, q: "What's your budget?", options: [['free', 'Free only'], ['once', 'A small one-time payment is OK (under ₹100)'], ['paid', 'Paying is OK']] },
+  { key: 'strict', num: 6, q: 'How strict should it be?', options: [['1', 'A gentle reminder'], ['2', 'A pause before opening'], ['3', "A hard block I can't easily undo"]] },
 ] as const;
+// Phone, laptop and browser share number 2, so the total stays 6 whatever you answer first (testers saw "of 8" turn into "of 6").
+const TOTAL = ALL_STEPS[ALL_STEPS.length - 1].num;
 type Step = (typeof ALL_STEPS)[number];
 const has = <K extends string>(s: Step, k: K): s is Extract<Step, Record<K, unknown>> => k in s;
 
@@ -59,7 +61,6 @@ export default function ToolFinder({ tools, guides }: Props) {
         return { ...d, where: v as Answers['where'], devices: d.devices?.filter((x) => allowed.includes(x)) };
       }
       if (key === 'strict') return { ...d, strict: Number(v) as Answers['strict'] };
-      if (key === 'problem' && v === 'privacy') return { ...d, problem: v, when: undefined };
       return { ...d, [key]: v };
     });
   };
@@ -140,9 +141,9 @@ export default function ToolFinder({ tools, guides }: Props) {
   const errId = 'finder-error';
   return (
     <form onSubmit={next} noValidate>
-      <p class="font-semibold">Question {step + 1} of {STEPS.length}</p>
+      <p class="font-semibold">Question {s.num} of {TOTAL}</p>
       <div class="mt-2 h-2 rounded-full bg-border/40" aria-hidden="true">
-        <div class="h-2 rounded-full bg-accent transition-[width]" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
+        <div class="h-2 rounded-full bg-accent transition-[width]" style={{ width: `${(s.num / TOTAL) * 100}%` }} />
       </div>
       <fieldset class="mt-6" aria-describedby={error ? errId : undefined}>
         <legend ref={focusRef as any} tabIndex={-1} class="text-2xl font-bold">{s.q}</legend>

@@ -36,19 +36,21 @@ test('Tool Finder: shows an error when you skip a question, and works with the k
   await page.keyboard.press('ArrowDown');
   await expect(page.getByLabel('My laptop')).toBeChecked();
   await page.keyboard.press('Enter');
-  await expect(page.getByText('Question 2 of 7')).toBeVisible();
+  await expect(page.getByText('Question 2 of 6')).toBeVisible();
 });
 
-test('Tool Finder: laptop, then browser are separate questions; privacy skips "When is it worst?"', async ({ page }) => {
+test('Tool Finder: laptop, then browser are separate questions; the total stays 6', async ({ page }) => {
   await page.goto('/find/');
+  await expect(page.getByText('Question 1 of 6')).toBeVisible();
   await answer(page, 'My laptop');
   await expect(page.getByRole('group', { name: 'Which laptop?' })).toBeVisible();
   await answer(page, 'Windows laptop');
   await expect(page.getByRole('group', { name: 'Which browser?' })).toBeVisible();
+  await expect(page.getByText('Question 2 of 6')).toBeVisible();
   await answer(page, 'Firefox');
   await answer(page, 'Privacy worries');
-  await expect(page.getByRole('group', { name: "What's your budget?" })).toBeVisible();
-  await expect(page.getByText('Question 5 of 6')).toBeVisible();
+  await expect(page.getByRole('group', { name: 'When is it worst?' })).toBeVisible();
+  await expect(page.getByText('Question 4 of 6')).toBeVisible();
 });
 
 test('Tool Finder: a shared link opens straight to the results', async ({ page }) => {

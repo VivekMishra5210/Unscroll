@@ -62,7 +62,7 @@ After all changes: 0 broken links (`link-test-record-v1.1.md`), 0 serious or cri
 | Problem | Question 2 mixed phones, laptops and browsers in one list. The quiz also felt too general. |
 | Found by | T2, user testing, 13 Nov 2026 (issues 2 and 3) |
 | Severity | Medium (split) and Low (more questions) |
-| Change | Question 2 is now three: "Which phone?", "Which laptop?" and "Which browser?". Only the ones that match "Where's the problem?" are asked. New question "When is it worst?" (while studying / at night / all day): at night lifts tools with a bedtime or sleep setting; while studying lifts tools that can limit any app or site. Each lift is shown in "Why this fits you". Privacy questions skip it. 5 to 8 one-tap questions, so still under a minute. Links shared before v1.1 still work. |
+| Change | Question 2 is now three: "Which phone?", "Which laptop?" and "Which browser?". Only the ones that match "Where's the problem?" are asked. New question "When is it worst?" (while studying / at night / all day): at night lifts tools with a bedtime or sleep setting; while studying lifts tools that can limit any app or site. Each lift is shown in "Why this fits you". Always 6 numbered questions (the phone, laptop and browser parts are all "Question 2"), one tap each, so still under a minute. Links shared before v1.1 still work. A first version counted each part separately, so the total jumped from "of 8" to "of 6" after the first answer; the student spotted this and it was fixed before the tag. |
 | Check | Unit tests for the new question and old links; browser test for the new question order; axe on the results page. |
 | Before / after | `evidence/screens/revisions-v1.1/before/r2-finder-question-2-390.png` → `evidence/screens/revisions-v1.1/after/r2-finder-question-2-390.png` |
 
@@ -95,8 +95,8 @@ After all changes: 0 broken links (`link-test-record-v1.1.md`), 0 serious or cri
 | Problem | A tester asked why the text-size buttons exist when Ctrl + "+" does. |
 | Found by | T4, user testing, 13 Nov 2026 (issue 6) |
 | Severity | Low |
-| Change | Kept the buttons. Added one line next to them: "A+ and A++ enlarge text on every page, even on phones with no Ctrl + "+"." It is linked to the text-size group with aria-describedby, so screen readers read it too. |
-| Check | axe 0 serious/critical; header still fits at 390px. |
+| Change | Kept the buttons: phones have no Ctrl + "+", and the choice is remembered on every page. A one-line help text next to them was tried, but the student found it awkward in the header, so it was removed. The reason is given here and in the report instead. |
+| Check | Header unchanged from v1.0 apart from the polish in R9. |
 | Before / after | `evidence/screens/revisions-v1.1/before/r6-header-1280.png` → `evidence/screens/revisions-v1.1/after/r6-header-1280.png` |
 
 ### Revision R9: Light visual polish (2026-11-13)
