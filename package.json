@@ -9,6 +9,7 @@
     "test": "playwright test",
     "survey": "node scripts/survey.mjs",
     "export:comparison": "node scripts/export-comparison.mjs",
+    "export:report": "node scripts/export-report.mjs",
     "export:sources": "node --experimental-strip-types --no-warnings scripts/export-sources.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",

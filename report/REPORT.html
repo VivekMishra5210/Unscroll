@@ -1,0 +1,354 @@
+<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><title>Unscroll: report</title><style>
+@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('file:///C:/Users/vivek/OneDrive/Desktop/DW/unscroll/node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; }
+@page { size: A4; margin: 20mm 18mm; }
+body { font-family: 'Atkinson Hyperlegible Next', Calibri, sans-serif; font-size: 11pt; line-height: 1.5; color: #1a2233; max-width: 170mm; margin: 0 auto; }
+h1 { font-size: 22pt; color: #1f6f62; margin: 0 0 8pt; } h2 { font-size: 15pt; color: #1f6f62; margin-top: 18pt; break-after: avoid; } h3 { font-size: 12pt; break-after: avoid; }
+h2:first-of-type { break-before: page; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; break-inside: avoid; }
+th, td { border: 1px solid #8a8272; padding: 4pt 6pt; text-align: left; vertical-align: top; } th { background: #eef4f1; }
+figure { margin: 10pt 0; text-align: center; break-inside: avoid; } img { max-width: 100%; max-height: 120mm; border: 1px solid #ccc; }
+figcaption { font-size: 9pt; color: #4f5866; margin-top: 4pt; } code { font-size: 9.5pt; } a { color: #1f6f62; }
+</style></head><body><h1>Unscroll: a digital wellness resource hub for Indian college students</h1>
+<p><strong>Student:</strong> [STUDENT NAME] · <strong>Course:</strong> [COURSE NAME AND CODE] · <strong>Date:</strong> 13 November 2026</p>
+<p><strong>Website:</strong> <a href="https://unscroll-pi.vercel.app">https://unscroll-pi.vercel.app</a> · <strong>Evidence pack:</strong> <a href="https://unscroll-pi.vercel.app/evidence">https://unscroll-pi.vercel.app/evidence</a></p>
+<p><em>Tagline: &quot;Pick the right tool. Set it up in 5 minutes. Make it stick.&quot;</em></p>
+<h2>1. Introduction and aim</h2>
+<p>Most digital wellness websites are lists of links. They tell you that Forest, Freedom and Digital Wellbeing exist, but not which one fits <em>your</em> phone, <em>your</em> budget and <em>your</em> problem, or how to make it stick past the first week.</p>
+<p>My aim was a website that helps Indian college students <strong>choose</strong> a tool and <strong>set it up</strong>, not just discover it. It covers five areas: phone screen time, focus, laptop and browser blockers, notifications and bedtime, and privacy. It does this with three features:</p>
+<ul>
+<li>a <strong>Tool Finder</strong> quiz that recommends three tools and explains why each one fits;</li>
+<li>an <strong>honest comparison</strong> of 12 tools, where every fact has a source and a date checked;</li>
+<li><strong>five step-by-step setup guides</strong> with privacy-checked screenshots from my own phone and laptop.</li>
+</ul>
+<p>The site is static, has no trackers or cookies, and was built to meet WCAG 2.2 AA.</p>
+<figure><img src="../evidence/screens/v1.1/home-1280-light.png" alt="Figure 1: Unscroll home page (v1.1, laptop, light theme)" /><figcaption>Figure 1: Unscroll home page (v1.1, laptop, light theme)</figcaption></figure>
+<h2>2. Audience and needs</h2>
+<h3>2.1 Method</h3>
+<p>I ran an anonymous Google Form (13 questions) in my class group on 11 November 2026. It collected no names or emails. I removed timestamps and labelled answers R01, R02, and so on. One open answer contained promotional text for a third-party survey site, which I removed; the rest of that answer was kept. All results are shown as percentages of respondents.</p>
+<h3>2.2 Key findings</h3>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use Android</td>
+<td>88%</td>
+</tr>
+<tr>
+<td>Main browser is Chromium-based (Chrome, Brave, Edge)</td>
+<td>94%</td>
+</tr>
+<tr>
+<td>Phone 4 hours or more a day (not study)</td>
+<td>63%</td>
+</tr>
+<tr>
+<td>Phone in bed every or most nights</td>
+<td>88%</td>
+</tr>
+<tr>
+<td>Instagram is a top distraction</td>
+<td>88%</td>
+</tr>
+<tr>
+<td>Most distracted before sleeping</td>
+<td>63%</td>
+</tr>
+<tr>
+<td>Want free tools only</td>
+<td>56%</td>
+</tr>
+<tr>
+<td>Have already used Digital Wellbeing or Screen Time</td>
+<td>69%</td>
+</tr>
+<tr>
+<td>Use dark mode</td>
+<td>94%</td>
+</tr>
+</tbody>
+</table>
+<p>The most useful number was a cross-tab: <strong>73% of students who already use Digital Wellbeing or Screen Time still spend 4 or more hours a day on their phone.</strong> Knowing a tool exists is not the problem. Setting it up well, and keeping it on, is.</p>
+<p>In their own words, students worried about &quot;overuse&quot;, that technology was &quot;draining my concentration energy and precious time&quot;, and that it &quot;makes eyes weak&quot;.</p>
+<h3>2.3 How the findings shaped the hub</h3>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Design decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>88% Android, 94% Chromium</td>
+<td>Android-first guides; browser guides in Chrome (they also work in Brave and Edge)</td>
+</tr>
+<tr>
+<td>88% Instagram, 44% YouTube</td>
+<td>A dedicated Instagram guide; Unhook for YouTube Shorts</td>
+</tr>
+<tr>
+<td>63% distracted before sleep, 88% phone in bed</td>
+<td>A bedtime section on the home page; Bedtime mode (Guide 1) and Instagram Sleep mode (Guide 2)</td>
+</tr>
+<tr>
+<td>56% free only</td>
+<td>Honest cost labels; the free path is always shown first</td>
+</tr>
+<tr>
+<td>50% value privacy, 31% want no account</td>
+<td>&quot;Account needed?&quot; and &quot;Data collected&quot; are main comparison columns and filters</td>
+</tr>
+<tr>
+<td>94% dark mode</td>
+<td>The site follows the system theme, with a manual Light/Dark switch</td>
+</tr>
+<tr>
+<td>69% have tried built-in tools</td>
+<td>&quot;Make it stick&quot; tips on every tool and guide</td>
+</tr>
+</tbody>
+</table>
+<h3>2.4 Limitations</h3>
+<p>The survey covered one class at one university, so it is a convenience sample. Answers are self-reported; screen time in particular is usually underestimated. It describes my audience well, but it cannot be generalised to all Indian students.</p>
+<h2>3. Resource selection</h2>
+<h3>3.1 Categories and criteria</h3>
+<p>The 12 tools are grouped into five categories: phone screen time and app timers, focus tools, laptop and browser blockers, notifications and bedtime, and privacy and digital safety. Every tool is described with the same criteria: purpose, platforms, cost (free and paid parts, official price), open source and licence, account needed, data collected and permissions, the developer's accessibility statement, strictness (1 = gentle reminder, 2 = a pause, 3 = a hard block), limitations, best for, skip if, and &quot;make it stick&quot;.</p>
+<h3>3.2 Cost labels</h3>
+<p>Each tool has one of five labels: <strong>Built-in</strong>, <strong>Free</strong>, <strong>Free and open source</strong>, <strong>Freemium</strong> and <strong>Paid</strong>. Each label is shown as colour, text and an icon, never colour alone. My rule: <em>if a key feature a student would expect (scheduling, locking, blocking several apps) needs payment, the tool is Freemium, never Free.</em> That is why Cold Turkey and Freedom are labelled Freemium, even though both have a free version: their hard block is paid.</p>
+<h3>3.3 Why these 12</h3>
+<p>Within each category I preferred built-in, free and open-source options, because 56% of respondents only want free tools. I considered and left out StayFocusd and BlockSite (LeechBlock NG does the same job, is open source and collects no data), one sec (its free tier covers one app; ScreenZen covers this for free), f.lux (Windows Night light is built in), and paid-only blockers such as FocusMe (no respondent would pay a monthly subscription).</p>
+<h3>3.4 Verification</h3>
+<p>The 12 tools have <strong>66 dated sources</strong> in total. Each source is an official site, a store listing, or a check I did on my own device (Redmi Note 13 5G, HyperOS 3.0.4.0, Android 15; HP Omen 16, Windows 11, Chrome). Facts without a source are marked &quot;Unverified&quot; on the site, and none remain at v1.1. My own checks, with screenshots, are in <code>verification-log.md</code>.</p>
+<h2>4. Comparison summary</h2>
+<p>The full table is at <code>/compare</code>. Students can pick any three tools side by side and download a CSV. These insights are worked out from the tool data, not estimated:</p>
+<ol>
+<li><strong>One third of the list is already on your phone.</strong> 4 of the 12 tools are built in (Digital Wellbeing, iPhone Screen Time, Instagram's time tools, Google's Security and Privacy Checkup). With the 3 free tools and 1 free open-source tool, <strong>8 of 12 cost nothing</strong>. The other 4 are Freemium, and none is paid-only.</li>
+<li><strong>A free hard block exists, but mostly on a laptop.</strong> 4 tools can hard-block (strictness 3). For Freedom and Cold Turkey, the hard block is only in the paid version. The free hard blocks are LeechBlock NG (Chrome, Edge, Brave, Firefox) and iPhone Screen Time. Android users get a free timer and a pause, but not a lock they can't undo.</li>
+<li><strong>Half the tools need no account.</strong> 6 need none, 2 make it optional, and 4 require one (Freedom, Instagram, Bitwarden, Google).</li>
+<li><strong>No paid upgrade is cheap.</strong> The cheapest is Bitwarden Premium at $19.80 a year. Forest Plus is ₹1,299 a year, Cold Turkey Pro is ₹2,499 one-time, and Freedom is $39.99 a year. Since 31% would pay under ₹100 one-time, the Finder tells those students that its picks work for free.</li>
+<li><strong>Open source is rare.</strong> Only LeechBlock NG (MPL 2.0) and Bitwarden publish their code.</li>
+</ol>
+<figure><img src="../evidence/screens/v1.1/compare-1280-light.png" alt="Figure 2: The comparison page (v1.1)" /><figcaption>Figure 2: The comparison page (v1.1)</figcaption></figure>
+<h2>5. Setup guides</h2>
+<p>There are five guides, which is more than the three required:</p>
+<table>
+<thead>
+<tr>
+<th>Guide</th>
+<th>Tool</th>
+<th>Tested on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>Android Digital Wellbeing: app timer, Bedtime mode, Focus</td>
+<td>Redmi Note 13 5G, HyperOS 3.0.4.0, Android 15</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>Instagram daily limit and Sleep mode</td>
+<td>Same phone</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>LeechBlock NG</td>
+<td>HP Omen 16, Windows, Chrome</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>Unhook (YouTube)</td>
+<td>HP Omen 16, Windows, Chrome</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>Google Security Checkup and Have I Been Pwned</td>
+<td>Same phone and laptop</td>
+</tr>
+</tbody>
+</table>
+<p>Each guide has: what you need, numbered steps of 12 words or fewer, screenshots with the relevant control highlighted, a &quot;Done&quot; checkbox saved only in your browser, troubleshooting, how to undo it, and &quot;make it stick&quot; tips. Guides print cleanly; PDF copies are in <code>evidence/guides/</code>. I wrote the steps myself while doing them, and the site keeps my wording.</p>
+<p><strong>Screenshot privacy.</strong> I viewed every screenshot before publishing it, and each one is recorded in <code>screenshot-privacy-log.md</code>. Status bars are cropped, because notification icons show which apps someone uses. All metadata (EXIF, GPS, device details) is removed. Personal details are blurred: my name on the account screen, my Instagram username, other installed apps (which included banking and Aadhaar apps), and a sponsored post showing another person. Screenshots that revealed too much were not published, such as the full app drawer and my personal screen-time chart. The build fails if a screenshot hasn't been reviewed.</p>
+<h2>6. Design and accessibility</h2>
+<p><strong>Look and voice.</strong> The site follows the system's dark or light mode, because 94% of respondents use dark mode. The palette is a calm ink navy with warm off-white text and a sage/teal accent. The body font is Atkinson Hyperlegible, designed for readability; headings use Bricolage Grotesque. Both are self-hosted, so the site makes no calls to Google Fonts or other external services. Body text is at least 18px with a line height of 1.6. Copy is short and written student to student, without guilt or clichés. Prices are in ₹ where official.</p>
+<p><strong>Accessibility (WCAG 2.2 AA).</strong> Decisions included:</p>
+<ul>
+<li><strong>Colour is never the only signal:</strong> cost badges have text and an icon, links are underlined, and the strictness meter uses fill plus a bold label.</li>
+<li><strong>Contrast:</strong> all 38 colour pairs pass in both themes (lowest text pair 5.35:1).</li>
+<li><strong>Keyboard:</strong> every feature works with the keyboard, with a visible focus ring and a skip link. Focus moves to each new Finder question and to the results.</li>
+<li><strong>Text size:</strong> the A / A+ / A++ control enlarges text on every page, which matters on phones, where there is no Ctrl + &quot;+&quot;. Native radio buttons were used after TalkBack read the earlier toggle buttons badly.</li>
+<li><strong>Motion:</strong> animation is off under &quot;reduce motion&quot;.</li>
+<li><strong>Without JavaScript:</strong> a no-JavaScript fallback table of quick picks works on the Finder page.</li>
+</ul>
+<p><strong>Automated checks (v1.1).</strong> axe on all pages, in both themes and at 390px and 1280px: <strong>0 serious or critical issues</strong>. Link check: <strong>180 links, 0 broken</strong>. A 320px reflow test with the largest text size found no sideways scrolling. Automated tools catch only some problems, so the manual checklist (<code>accessibility-checklist.md</code>) records keyboard and TalkBack checks against 16 WCAG criteria.</p>
+<h2>7. User testing</h2>
+<h3>7.1 Protocol</h3>
+<p>The planned protocol was: 3–5 classmates who didn't help build the site, verbal consent, about 10–12 minutes each, three tasks (find a tool, follow a guide, compare two tools), then the System Usability Scale (SUS) and two open questions. The protocol is published at <code>/evidence/testing</code>.</p>
+<p>What actually happened was looser, and I report it that way. On 13 November 2026, <strong>4 classmates (T1–T4)</strong> looked through the live site and the guides while I watched and took notes. On the same day, <strong>5 people</strong> filled in the anonymous tester form: tasks, the SUS and open questions. The form's tester codes (T1–T5) were typed in by the people filling it in. They are <strong>not matched</strong> to my observation codes, so I treat the two as separate records.</p>
+<h3>7.2 Results</h3>
+<p><strong>Observation notes (T1–T4):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tester</th>
+<th>What they said</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>Fine overall; &quot;UI could be a little more modern&quot;.</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>The Tool Finder needs more questions; question 2 mixed devices and browsers.</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Only 4 habits felt thin; wanted more, grouped by category.</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Why show &quot;3 required, 5 planned&quot; on the Evidence page? Why A/A+/A++ when Ctrl + &quot;+&quot; exists? The &quot;Set up Bedtime mode&quot; link jumps to step 7, skipping how to open Digital Wellbeing.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tester form (5 responses):</strong></p>
+<ul>
+<li><strong>Task A (choose a tool):</strong> 4 finished it; 1 partly finished it.</li>
+<li><strong>Task B (follow a guide):</strong> all 5 finished their guide. Each guide was used once (G1–G5). Self-reported times ranged from 5 to 20 minutes.</li>
+<li><strong>Hardest guide:</strong> G1 took longest (20 minutes). That tester didn't know the Digital Wellbeing app is hidden from the app list. They found the fix in Troubleshooting, after the steps: &quot;Make that confusing part before the actual steps&quot;.</li>
+<li><strong>LeechBlock:</strong> the G3 tester found its many block-set options confusing, although &quot;the guide only fills enough to work&quot;.</li>
+</ul>
+<h3>7.3 SUS score</h3>
+<table>
+<thead>
+<tr>
+<th>Form tester</th>
+<th>T1</th>
+<th>T2</th>
+<th>T3</th>
+<th>T4</th>
+<th>T5</th>
+<th><strong>Mean</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SUS score</td>
+<td>67.5</td>
+<td>87.5</td>
+<td>75.0</td>
+<td>95.0</td>
+<td>80.0</td>
+<td><strong>81.0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A mean SUS of <strong>81.0</strong> is well above the usual average of 68. Four of the five scores are above 68, and the lowest (67.5) is just below it. With five responses this is an indication, not a precise measure.</p>
+<h2>8. Revisions (v1.0 → v1.1)</h2>
+<p>Version 1.0 was tagged before testing (<code>v1.0-pre-testing</code>) and version 1.1 after (<code>v1.1-post-testing</code>). Each problem was given a severity and a fix decision, which I confirmed. Before and after screenshots of every change are in <code>evidence/screens/revisions-v1.1/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem (tester)</th>
+<th>Severity</th>
+<th>Change in v1.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R4</td>
+<td>Bedtime link skips steps 1–6 (T4)</td>
+<td>High</td>
+<td>Kept the link to step 7; added &quot;First, open Digital Wellbeing (steps 1–6)&quot; above it, linking to step 1. The same note was added to every other step that can be linked to directly, and the build now fails if one is missing.</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Finder mixes devices and browsers; too few questions (T2)</td>
+<td>Medium / Low</td>
+<td>Separate &quot;Which phone?&quot;, &quot;Which laptop?&quot; and &quot;Which browser?&quot; questions, plus a new &quot;When is it worst?&quot; question (studying / at night / all day). It changes the ranking, and the reason is shown in &quot;Why this fits you&quot;. Always 6 numbered questions, under a minute. Old shared links still work.</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Habits feel thin (T3)</td>
+<td>Medium</td>
+<td>13 habits in five groups (Focus and study, Sleep, Eye strain, Notifications, Social media), each with a numbered source and the date checked. Tips with no source were removed.</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Internal wording on the Evidence page (T4)</td>
+<td>Low</td>
+<td>Now &quot;Setup guides (5 published)&quot;.</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Why A/A+/A++? (T4)</td>
+<td>Low</td>
+<td>Kept, because phones have no Ctrl + &quot;+&quot;. A one-line explanation was tried in the header, but I removed it because it looked awkward.</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>&quot;Could be more modern&quot; (T1)</td>
+<td>Low</td>
+<td>Light polish: tighter headings and a small lift on buttons when you hover (off under reduced motion). No colours changed.</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="../evidence/screens/revisions-v1.1/after/r1-guide1-bedtime-link-390.png" alt="Figure 3: R4 in v1.1: Guide 1 step 7 now points back to step 1 (the v1.0 &quot;before&quot; is in the evidence pack)" /><figcaption>Figure 3: R4 in v1.1: Guide 1 step 7 now points back to step 1 (the v1.0 &quot;before&quot; is in the evidence pack)</figcaption></figure>
+<p>After the changes, every check was re-run: 0 broken links, 0 serious or critical axe issues, contrast 38/38, and all unit and browser tests passing (25 unit tests, including the 6 Finder personas, and 4 Tool Finder browser tests). One mistake was caught in my own review: the first version of R5 counted the device questions separately, so the total jumped from &quot;of 8&quot; to &quot;of 6&quot;. I fixed it before tagging.</p>
+<p><strong>Still open:</strong> two problems came from the form, which I read after v1.1 was finished. Moving Guide 1's &quot;find the hidden app&quot; help above the steps (medium) and LeechBlock's option overload (low) are listed in <code>issues.md</code> as open.</p>
+<h2>9. Reflection</h2>
+<p><strong>What worked.</strong></p>
+<ul>
+<li>Starting from the survey gave every design decision a reason I could point to.</li>
+<li>Writing the guides on my own devices made them accurate, and showed problems no desk research would find.</li>
+<li>Holding every tool fact to &quot;source + date or it's marked Unverified&quot; kept the comparison honest. So did the Freemium rule, which stops a tool looking free when its key feature is paid.</li>
+</ul>
+<p><strong>Device fragmentation.</strong> This was the biggest real-world lesson. On my Redmi, the Digital Wellbeing app is hidden by default (on OPPO too), so it looked broken until I found the &quot;Show icon in the app list&quot; setting. ScreenZen lagged on the same phone. Testing confirmed this: the slowest guide (20 minutes) was the one where the tester couldn't find the hidden app. So the hub shows where to find each tool, and gives a Plan B for every Finder pick.</p>
+<p><strong>Limitations.</strong></p>
+<ul>
+<li>The survey is one class, and both the survey and the testing are self-reported.</li>
+<li>Testing was less structured than planned, and the two testing records can't be linked to each other.</li>
+<li>Five SUS responses is a small number.</li>
+<li>Tool features and prices change often. The dates checked show how fresh each fact is, but they will go out of date.</li>
+<li>I couldn't test the iPhone or Mac paths myself.</li>
+</ul>
+<p><strong>Future work.</strong></p>
+<ul>
+<li>Fix the two open issues.</li>
+<li>Run a structured second round of testing with the three planned tasks and timings.</li>
+<li>Re-check prices and features each term.</li>
+<li>Add guides for iPhone Screen Time and Firefox.</li>
+</ul>
+<h2>10. References</h2>
+<ul>
+<li>Brooke, J. (1996). SUS: a &quot;quick and dirty&quot; usability scale. In P. W. Jordan et al. (Eds.), <em>Usability Evaluation in Industry</em> (pp. 189–194). Taylor &amp; Francis.</li>
+<li>Sauro, J. (2011). <em>A Practical Guide to the System Usability Scale.</em> Measuring Usability LLC.</li>
+<li>W3C (2023). <em>Web Content Accessibility Guidelines (WCAG) 2.2.</em> <a href="https://www.w3.org/TR/WCAG22/">https://www.w3.org/TR/WCAG22/</a></li>
+<li>American Academy of Ophthalmology. <em>Eye Strain</em> (5 May 2023), checked 12 Nov 2026; <em>Computers, Digital Devices, and Eye Strain</em> (27 Jun 2024), checked 13 Nov 2026.</li>
+<li>Fitz, N., Kushlev, K., Jagannathan, R., Lewis, T., Paliwal, D., &amp; Ariely, D. (2019). Batching smartphone notifications can improve well-being. <em>Computers in Human Behavior, 101</em>, 84–94. Checked 13 Nov 2026.</li>
+<li>Ward, A. F., Duke, K., Gneezy, A., &amp; Bos, M. W. (2017). Brain drain: the mere presence of one's own smartphone reduces available cognitive capacity. <em>Journal of the Association for Consumer Research, 2</em>(2). Via UT Austin News, checked 13 Nov 2026.</li>
+<li>NHS. <em>Insomnia</em> (reviewed 19 Mar 2024), checked 13 Nov 2026.</li>
+<li>Google Android Help: Digital Wellbeing; Control notifications on Android. Instagram Help Centre: Set a daily time limit; Turn sleep mode on or off. YouTube Help: Take a break reminder. Microsoft Support: Night light. Checked 11–13 Nov 2026.</li>
+<li><strong>Tool sources:</strong> all 66 tool sources (official sites, store listings and my device checks), each with its date checked, are listed in <code>evidence/sources-and-dates.md</code> and at <a href="https://unscroll-pi.vercel.app/evidence/sources">https://unscroll-pi.vercel.app/evidence/sources</a>.</li>
+</ul>
+<h2>Appendices</h2>
+<p>All appendices are in the evidence pack (<a href="https://unscroll-pi.vercel.app/evidence">https://unscroll-pi.vercel.app/evidence</a>) and the <code>evidence/</code> folder of the project:</p>
+<ul>
+<li><strong>A. Survey:</strong> questions and full results (<code>survey-summary.md</code>, percentages only).</li>
+<li><strong>B. Link test records:</strong> <code>link-test-record-v1.0.md</code> and <code>link-test-record-v1.1.md</code>.</li>
+<li><strong>C. Accessibility:</strong> <code>accessibility-checklist.md</code>, <code>accessibility-axe-report.md</code>, <code>contrast-report.md</code>.</li>
+<li><strong>D. Testing materials:</strong> <code>testing/protocol.md</code>, <code>testing/feedback-anonymised.md</code>, <code>testing/form-responses.md</code>, <code>testing/sus-results.md</code>, <code>testing/issues.md</code>, and <code>tools/create_tester_form.gs</code>.</li>
+<li><strong>E. Revisions:</strong> <code>changelog.md</code> and the before/after screenshots in <code>screens/</code>.</li>
+<li><strong>F. Resource comparison:</strong> <code>resource-comparison.csv</code> and <code>.md</code>.</li>
+<li><strong>G. Guides as PDFs:</strong> <code>guides/g1.pdf</code> to <code>guides/g5.pdf</code>.</li>
+<li><strong>H. Screenshot privacy log:</strong> <code>screenshot-privacy-log.md</code>.</li>
+</ul>
+</body></html>

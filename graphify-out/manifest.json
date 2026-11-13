@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1794524512.4487877,
-    "seen": 1794563986.8638873,
-    "ast_hash": "571b6c5da2c1b387e6474de5ff9b5ece",
+    "mtime": 1794569129.3753345,
+    "seen": 1794569878.8414803,
+    "ast_hash": "b4a090027631c65150b643a5ca2da6c1",
     "semantic_hash": ""
   },
   "scripts/check-contrast.mjs": {
@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "evidence/accessibility-axe-report.md": {
-    "mtime": 1794568092.2024732,
-    "seen": 1794568312.6529028,
-    "ast_hash": "01065d85ebc28e192c6824348ae4a5c2",
+    "mtime": 1794569869.7814977,
+    "seen": 1794569878.8414803,
+    "ast_hash": "7d9f7077be6e93c5feffb5967f283e21",
     "semantic_hash": ""
   },
   "evidence/resource-comparison.md": {
@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "scripts/sus.mjs": {
-    "mtime": 1794481262.8832505,
-    "seen": 1794483881.8435054,
-    "ast_hash": "aa4c16a6aae278be2d2034c4675dc91d",
+    "mtime": 1794568850.7620049,
+    "seen": 1794569878.8414803,
+    "ast_hash": "f18ff8762d740101a7f9e709ef213f5d",
     "semantic_hash": ""
   },
   "src/components/EvidenceDoc.astro": {
@@ -474,9 +474,9 @@
     "semantic_hash": ""
   },
   "src/pages/evidence/testing.astro": {
-    "mtime": 1794563992.5335042,
-    "seen": 1794566012.9786148,
-    "ast_hash": "9b59503b6010f5e19ffeb1d71d4710dc",
+    "mtime": 1794568865.0388544,
+    "seen": 1794569878.8414803,
+    "ast_hash": "ab633374d090a593d11ce7fae75f2a91",
     "semantic_hash": ""
   },
   "tests/sus.test.mjs": {
@@ -1302,9 +1302,9 @@
     "semantic_hash": ""
   },
   "evidence/testing/issues.md": {
-    "mtime": 1794567665.9856331,
-    "seen": 1794568312.6529028,
-    "ast_hash": "a04055016c7e67a21e55cfb7de01572c",
+    "mtime": 1794568865.0398545,
+    "seen": 1794569878.8414803,
+    "ast_hash": "0a5de49afa41725c6782b92f84f24541",
     "semantic_hash": ""
   },
   "evidence/verification/README.md": {
@@ -1320,9 +1320,9 @@
     "semantic_hash": ""
   },
   "report/REPORT.md": {
-    "mtime": 1794524685.8341336,
-    "seen": 1794563986.8638873,
-    "ast_hash": "82f588f4506c95627cffc10d2d332986",
+    "mtime": 1794569063.2716231,
+    "seen": 1794569878.8414803,
+    "ast_hash": "92c233568c6f8a56bb58c7e06c66224c",
     "semantic_hash": ""
   },
   "evidence/verification/v01a-dw-app-paused.png": {
@@ -1827,6 +1827,66 @@
     "mtime": 1794568237.0655277,
     "seen": 1794568312.653912,
     "ast_hash": "3f1adc2312a86dd7dc587612cebe46ec",
+    "semantic_hash": ""
+  },
+  "scripts/export-report.mjs": {
+    "mtime": 1794569185.9896753,
+    "seen": 1794569878.8414803,
+    "ast_hash": "e097f28058178eaf07ef27609045f461",
+    "semantic_hash": ""
+  },
+  "evidence/testing/form-responses.md": {
+    "mtime": 1794568853.2239647,
+    "seen": 1794569878.8414803,
+    "ast_hash": "26fba53d981d1b8ae2eb4ebf801bc878",
+    "semantic_hash": ""
+  },
+  "evidence/testing/sus-results.md": {
+    "mtime": 1794568853.222455,
+    "seen": 1794569878.8414803,
+    "ast_hash": "74db372643830c4e00e8b94ab156b374",
+    "semantic_hash": ""
+  },
+  "report/REPORT.html": {
+    "mtime": 1794569190.3577702,
+    "seen": 1794569878.8414803,
+    "ast_hash": "a691b7e6cd612a622b8976a5d0a03505",
+    "semantic_hash": ""
+  },
+  "evidence/guides/g1.pdf": {
+    "mtime": 1794569197.4982998,
+    "seen": 1794569878.8414803,
+    "ast_hash": "3aa25b6249f8b606ef2ba70de72dee15",
+    "semantic_hash": ""
+  },
+  "evidence/guides/g2.pdf": {
+    "mtime": 1794569201.7018673,
+    "seen": 1794569878.8414803,
+    "ast_hash": "45512c7e8f1bba0907c612096f942361",
+    "semantic_hash": ""
+  },
+  "evidence/guides/g3.pdf": {
+    "mtime": 1794569203.5280893,
+    "seen": 1794569878.8414803,
+    "ast_hash": "a9f575bfe3ddcf3180b449d7fb8d6429",
+    "semantic_hash": ""
+  },
+  "evidence/guides/g4.pdf": {
+    "mtime": 1794569204.9053392,
+    "seen": 1794569878.8414803,
+    "ast_hash": "0f1390f59cc2ec5e05a3016c2b522ac4",
+    "semantic_hash": ""
+  },
+  "evidence/guides/g5.pdf": {
+    "mtime": 1794569206.3260868,
+    "seen": 1794569878.8414803,
+    "ast_hash": "128768a10d98c13fffed76e47ff70883",
+    "semantic_hash": ""
+  },
+  "report/REPORT.pdf": {
+    "mtime": 1794569191.7637272,
+    "seen": 1794569878.8414803,
+    "ast_hash": "bb6360550ca170f271c2c0d01ea09d67",
     "semantic_hash": ""
   },
   "package-lock.json": {
