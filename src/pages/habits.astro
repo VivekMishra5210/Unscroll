@@ -2,62 +2,44 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ExternalLink from '../components/ExternalLink.astro';
-import { HABIT_SOURCES as S } from '../lib/habits';
+import { HABIT_SOURCES as S, HABIT_GROUPS, type HabitSource } from '../lib/habits';
 import { formatDate } from '../lib/labels';
+
+// Footnote numbers follow first use on the page.
+const order = [...new Set(HABIT_GROUPS.flatMap((g) => g.habits.flatMap((h) => h.src)))] as HabitSource[];
+const num = (k: HabitSource) => order.indexOf(k) + 1;
+const count = HABIT_GROUPS.reduce((n, g) => n + g.habits.length, 0);
 ---
-<Base title="Healthy habits" description="Small habits that make tools work: a notification diet, a bedtime routine, eye breaks and focused study blocks.">
+<Base title="Healthy habits" description="Small, sourced habits that make tools work: focus and study, sleep, eye strain, notifications and social media.">
   <h1 class="text-4xl font-bold">Healthy habits</h1>
-  <p class="mt-3 max-w-[70ch]">Tools work better with a few habits around them. These are general tips, not medical advice. If something worries you, like eye pain or poor sleep, talk to a doctor.</p>
+  <p class="mt-3 max-w-[70ch]">Tools work better with a few habits around them. Here are {count}, in five groups, each with its source. These are general tips, not medical advice. If something worries you, like eye pain or poor sleep, talk to a doctor.</p>
+
+  <nav aria-label="Habit groups" class="mt-6">
+    <ul class="flex flex-wrap gap-2">
+      {HABIT_GROUPS.map((g) => <li><a href={`#${g.id}`} class="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 font-semibold no-underline"><Icon name={g.icon} class="size-4 text-accent" />{g.title}</a></li>)}
+    </ul>
+  </nav>
 
   <div class="mt-8 grid gap-6 lg:grid-cols-2">
-    <section aria-labelledby="notif" class="rounded-xl border border-border bg-surface p-6">
-      <h2 id="notif" class="flex items-center gap-2 text-2xl font-bold"><Icon name="bell-off" class="text-accent" />Notification diet</h2>
-      <ul class="mt-3 list-disc pl-5 space-y-2">
-        <li>Turn off notifications that don't come from a person: suggestions, "you might like", likes, streaks, offers.</li>
-        <li>Keep calls and messages from real people.</li>
-        <li>Check the rest in batches, a few times a day, instead of every time your phone buzzes.</li>
-        <li>On Instagram, switch off suggested content notifications (see Guide 2, coming soon).</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="bed" class="rounded-xl border border-border bg-surface p-6">
-      <h2 id="bed" class="flex items-center gap-2 text-2xl font-bold"><Icon name="moon" class="text-accent" />Bedtime routine</h2>
-      <ul class="mt-3 list-disc pl-5 space-y-2">
-        <li>Charge your phone out of arm's reach, so scrolling in bed takes effort.</li>
-        <li>Turn on <a href="/tools/digital-wellbeing">Bedtime mode</a>: on a schedule your screen turns grayscale and Do Not Disturb can switch on.<sup><a href="#s-dw">1<span class="sr-only"> (source: Google Android Help)</span></a></sup></li>
-        <li>Turn on Instagram <a href="/tools/instagram-time-tools">Sleep mode</a> to mute its notifications during your sleep hours.<sup><a href="#s-ig">2<span class="sr-only"> (source: Instagram Help Centre)</span></a></sup></li>
-        <li>Use a cheap alarm clock, so "I need my phone for the alarm" isn't a reason to keep it by your bed.</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="eyes" class="rounded-xl border border-border bg-surface p-6">
-      <h2 id="eyes" class="flex items-center gap-2 text-2xl font-bold"><Icon name="eye" class="text-accent" />Eyes</h2>
-      <ul class="mt-3 list-disc pl-5 space-y-2">
-        <li><strong>The 20-20-20 rule:</strong> every 20 minutes, look at something at least 20 feet away for at least 20 seconds.<sup><a href="#s-aao">3<span class="sr-only"> (source: American Academy of Ophthalmology)</span></a></sup></li>
-        <li>The American Academy of Ophthalmology says eye strain "does not injure the eye and does not cause permanent damage", and that a room that's too bright or too dark can also tire your eyes.<sup><a href="#s-aao">3<span class="sr-only"> (source: American Academy of Ophthalmology)</span></a></sup></li>
-        <li>On Windows, turn on <strong>Night light</strong> (Settings → System → Display) and schedule it from sunset to sunrise to warm the screen colours at night.<sup><a href="#s-nl">4<span class="sr-only"> (source: Microsoft Support)</span></a></sup></li>
-        <li>If you squint, make the text bigger instead of leaning in. This site has a text-size button at the top.</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="study" class="rounded-xl border border-border bg-surface p-6">
-      <h2 id="study" class="flex items-center gap-2 text-2xl font-bold"><Icon name="book-open" class="text-accent" />Study sessions</h2>
-      <ul class="mt-3 list-disc pl-5 space-y-2">
-        <li>Work in short blocks, for example 25 minutes of focus then a 5-minute break.</li>
-        <li>Put your phone in another room, not just face down.</li>
-        <li>On your laptop, use <a href="/tools/leechblock-ng">LeechBlock NG</a> with Lockdown for the length of your study block.</li>
-        <li>If YouTube is the problem, <a href="/tools/unhook">Unhook</a> hides Shorts and recommendations so you can watch just the lecture.</li>
-      </ul>
-    </section>
+    {HABIT_GROUPS.map((g) => (
+      <section id={g.id} aria-labelledby={`${g.id}-h`} class="rounded-2xl border border-border bg-surface p-6">
+        <h2 id={`${g.id}-h`} class="flex items-center gap-2 text-2xl font-bold"><Icon name={g.icon} class="text-accent" />{g.title}</h2>
+        <ul class="mt-4 space-y-4">
+          {g.habits.map((h) => (
+            <li class="border-l-4 border-accent/60 pl-4">
+              <h3 class="font-bold">{h.title}</h3>
+              <p class="mt-1"><Fragment set:html={h.text} /><sup>{h.src.map((k, i) => <>{i > 0 && ', '}<a href={`#s-${k}`}>{num(k)}<span class="sr-only"> (source: {S[k].label.split(/[:(]/)[0].trim()})</span></a></>)}</sup></p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
 
   <section aria-labelledby="sources" class="mt-12">
     <h2 id="sources" class="text-2xl font-bold">Sources</h2>
     <ol class="mt-3 list-decimal pl-6 space-y-2">
-      <li id="s-dw"><ExternalLink href={S.dw.url}>{S.dw.label}</ExternalLink>, checked {formatDate(S.dw.checked)}</li>
-      <li id="s-ig"><ExternalLink href={S.igSleep.url}>{S.igSleep.label}</ExternalLink>, checked {formatDate(S.igSleep.checked)}</li>
-      <li id="s-aao"><ExternalLink href={S.aao.url}>{S.aao.label}</ExternalLink>, checked {formatDate(S.aao.checked)}</li>
-      <li id="s-nl"><ExternalLink href={S.nightLight.url}>{S.nightLight.label}</ExternalLink>, checked {formatDate(S.nightLight.checked)}</li>
+      {order.map((k) => <li id={`s-${k}`}><ExternalLink href={S[k].url}>{S[k].label}</ExternalLink>, checked {formatDate(S[k].checked)}</li>)}
     </ol>
   </section>
 </Base>
