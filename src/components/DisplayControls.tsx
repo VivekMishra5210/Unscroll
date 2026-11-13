@@ -62,7 +62,7 @@ export default function DisplayControls() {
           </label>
         ))}
       </fieldset>
-      <fieldset class="flex gap-1">
+      <fieldset class="flex gap-1" aria-describedby="size-help">
         <legend class="sr-only">Text size</legend>
         {SIZES.map((s, i) => (
           <label class={option}>
@@ -71,6 +71,8 @@ export default function DisplayControls() {
           </label>
         ))}
       </fieldset>
+      {/* Testers asked why these exist when Ctrl + "+" does: phones have no Ctrl key, and the choice sticks on every page. */}
+      <p id="size-help" class="w-full text-sm text-muted sm:w-auto">A+ and A++ enlarge text on every page, even on phones with no Ctrl + "+".</p>
     </div>
   );
 }

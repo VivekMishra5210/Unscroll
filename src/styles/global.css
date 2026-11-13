@@ -127,3 +127,15 @@ body::before {
 .table-wrap th { background: var(--glass-inner); }
 .table-wrap td { min-width: 10ch; overflow-wrap: break-word; }
 .table-wrap td a, .table-wrap td code { overflow-wrap: anywhere; }
+
+/* ---- v1.1 light polish (T1: "UI could be a little more modern") ----
+   Tighter display headings, accent text selection, and a small lift on buttons and button-style links.
+   No colour tokens change, so the contrast report stays valid. Lift is off under reduced motion. */
+h1 { letter-spacing: -0.02em; }
+h2 { letter-spacing: -0.01em; }
+::selection { background: var(--accent); color: var(--on-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  button, a.no-underline { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  button:hover, a.no-underline:hover { transform: translateY(-1px); box-shadow: 0 6px 18px var(--glass-shadow); }
+  button:active, a.no-underline:active { transform: translateY(0); box-shadow: none; }
+}
